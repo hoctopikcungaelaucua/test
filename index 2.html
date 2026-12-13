@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Seoul Korean 2A-4B" />
+  <title>Seoul National University Korean (2A – 4B) • iPad Study Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      background-color: #f4f6fb;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .kr { font-family: 'Noto Sans KR', sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    canvas { touch-action: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER & KEEP-TRACK BAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-4 md:px-8 py-3 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Breadcrumb Navigation -->
+      <div class="flex items-center gap-2 text-sm md:text-base font-bold">
+        <button onclick="goHome()" class="flex items-center gap-2 text-indigo-600 hover:bg-indigo-50 px-3 py-1.5 rounded-xl transition">
+          <span class="text-xl">🇰🇷</span>
+          <span>Thư viện Sách (6 cuốn)</span>
+        </button>
+        <span id="nav-sep-1" class="text-slate-400 hidden">/</span>
+        <button id="nav-book-btn" onclick="goBook()" class="text-slate-700 hover:text-indigo-600 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 hidden transition"></button>
+        <span id="nav-sep-2" class="text-slate-400 hidden">/</span>
+        <span id="nav-lesson-title" class="text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl hidden truncate max-w-[200px] md:max-w-xs"></span>
+      </div>
+
+      <!-- Keep-track & Friends Stats -->
+      <div class="flex flex-wrap items-center gap-2 md:gap-2.5">
+        <button onclick="toggleFriendsModal()" class="flex items-center gap-1.5 bg-purple-50 border border-purple-200 text-purple-700 hover:bg-purple-100 px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold transition">
+          <span>👥</span>
+          <span id="header-username">Học nhóm</span>
+        </button>
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold">
+          <span>🔥</span>
+          <span id="stat-streak">1 ngày</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold">
+          <span>⚡</span>
+          <span id="stat-xp">0 XP</span>
+          <span class="text-xs bg-indigo-600 text-white px-2 py-0.5 rounded-full ml-1" id="stat-level">Lv.1</span>
+        </div>
+        <button onclick="toggleMistakeModal()" class="flex items-center gap-1.5 bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold transition">
+          <span>🎯 Câu sai</span>
+          <span id="stat-mistakes" class="bg-rose-600 text-white text-xs px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="toggleScratchpad()" class="flex items-center gap-1.5 bg-slate-800 text-white hover:bg-slate-700 px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold transition">
+          <span>✏️ Nháp</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+
+    <!-- VIEW 1: CHỌN SÁCH (2A, 2B, 3A, 3B, 4A, 4B) -->
+    <section id="view-books" class="space-y-8">
+      <div class="text-center max-w-3xl mx-auto pt-1">
+        <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800">Giáo trình Seoul National University Korean (2A – 4B)</h1>
+        <p class="text-slate-500 mt-1 text-sm md:text-base">Trọn bộ 6 cuốn giáo trình (54 bài học) • Từ vựng cốt lõi & mở rộng • Tục ngữ & Ngữ pháp chuyên sâu</p>
+      </div>
+
+      <!-- LEVEL 2 -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">SƠ TRUNG CẤP • LEVEL 2</span>
+          <span class="text-xs text-slate-400 font-semibold">18 bài học • Nền tảng giao tiếp & đời sống</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div onclick="selectBook('2A')" class="group cursor-pointer bg-white rounded-3xl p-6 border-2 border-slate-200 hover:border-indigo-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-indigo-50 text-indigo-700 font-extrabold px-3 py-1 rounded-full text-xs">TẬP 1 • BÀI 1 – 9</span>
+                <span class="text-2xl group-hover:scale-110 transition-transform">📘</span>
+              </div>
+              <h2 class="text-2xl font-black text-slate-800 group-hover:text-indigo-600 transition">서울대 한국어 2A</h2>
+              <p class="text-slate-500 text-sm mt-1">Gặp gỡ, Sở thích, Giao thông, Mua sắm, Du lịch, Thời tiết, Cuộc hẹn</p>
+            </div>
+            <div class="mt-6">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-500">Tiến độ sách 2A</span>
+                <span id="prog-2a-text" class="text-indigo-600">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="prog-2a-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div onclick="selectBook('2B')" class="group cursor-pointer bg-white rounded-3xl p-6 border-2 border-slate-200 hover:border-sky-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-sky-50 text-sky-700 font-extrabold px-3 py-1 rounded-full text-xs">TẬP 2 • BÀI 10 – 18</span>
+                <span class="text-2xl group-hover:scale-110 transition-transform">📘</span>
+              </div>
+              <h2 class="text-2xl font-black text-slate-800 group-hover:text-sky-600 transition">서울대 한국어 2B</h2>
+              <p class="text-slate-500 text-sm mt-1">Cảm xúc, Nhà cửa, Nghề nghiệp, Sức khỏe, Lễ hội, Kỷ niệm & Tương lai</p>
+            </div>
+            <div class="mt-6">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-500">Tiến độ sách 2B</span>
+                <span id="prog-2b-text" class="text-sky-600">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="prog-2b-bar" class="h-full bg-sky-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL 3 -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">TRUNG CẤP • LEVEL 3</span>
+          <span class="text-xs text-slate-400 font-semibold">18 bài học • Gián tiếp, Tục ngữ, Quán dụng ngữ & Xã hội</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div onclick="selectBook('3A')" class="group cursor-pointer bg-white rounded-3xl p-6 border-2 border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-emerald-50 text-emerald-700 font-extrabold px-3 py-1 rounded-full text-xs">TẬP 1 • BÀI 1 – 9</span>
+                <span class="text-2xl group-hover:scale-110 transition-transform">📗</span>
+              </div>
+              <h2 class="text-2xl font-black text-slate-800 group-hover:text-emerald-600 transition">서울대 한국어 3A</h2>
+              <p class="text-slate-500 text-sm mt-1">Đại học, Thói quen, Thiên tai, Ẩm thực, Tiêu dùng, Sự cố & Ngày kỷ niệm</p>
+            </div>
+            <div class="mt-6">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-500">Tiến độ sách 3A</span>
+                <span id="prog-3a-text" class="text-emerald-600">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="prog-3a-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div onclick="selectBook('3B')" class="group cursor-pointer bg-white rounded-3xl p-6 border-2 border-slate-200 hover:border-teal-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-teal-50 text-teal-700 font-extrabold px-3 py-1 rounded-full text-xs">TẬP 2 • BÀI 10 – 18</span>
+                <span class="text-2xl group-hover:scale-110 transition-transform">📗</span>
+              </div>
+              <h2 class="text-2xl font-black text-slate-800 group-hover:text-teal-600 transition">서울대 한국어 3B</h2>
+              <p class="text-slate-500 text-sm mt-1">Hôn nhân, Công sở, Thể chất, Trang phục, Nỗi nhớ quê, Tin đồn & Mê tín</p>
+            </div>
+            <div class="mt-6">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-500">Tiến độ sách 3B</span>
+                <span id="prog-3b-text" class="text-teal-600">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="prog-3b-bar" class="h-full bg-teal-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL 4 -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800">TRUNG CAO CẤP • LEVEL 4</span>
+          <span class="text-xs text-slate-400 font-semibold">18 bài học • Văn viết, Nghị luận, Kinh tế, Khoa học & Thành ngữ Hán Hàn</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div onclick="selectBook('4A')" class="group cursor-pointer bg-white rounded-3xl p-6 border-2 border-slate-200 hover:border-amber-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-amber-50 text-amber-800 font-extrabold px-3 py-1 rounded-full text-xs">TẬP 1 • BÀI 1 – 9</span>
+                <span class="text-2xl group-hover:scale-110 transition-transform">📙</span>
+              </div>
+              <h2 class="text-2xl font-black text-slate-800 group-hover:text-amber-600 transition">서울대 한국어 4A</h2>
+              <p class="text-slate-500 text-sm mt-1">Ấn tượng, Bất động sản, Lễ nghi, Thích nghi, Tài chính, Tin tức & Công nghệ</p>
+            </div>
+            <div class="mt-6">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-500">Tiến độ sách 4A</span>
+                <span id="prog-4a-text" class="text-amber-600">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="prog-4a-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div onclick="selectBook('4B')" class="group cursor-pointer bg-white rounded-3xl p-6 border-2 border-slate-200 hover:border-rose-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-rose-50 text-rose-700 font-extrabold px-3 py-1 rounded-full text-xs">TẬP 2 • BÀI 10 – 18</span>
+                <span class="text-2xl group-hover:scale-110 transition-transform">📕</span>
+              </div>
+              <h2 class="text-2xl font-black text-slate-800 group-hover:text-rose-600 transition">서울대 한국어 4B</h2>
+              <p class="text-slate-500 text-sm mt-1">Di sản, Sinh thái, Nghệ thuật, Giáo dục, Dân số, Kinh tế & Xã hội tương lai</p>
+            </div>
+            <div class="mt-6">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-500">Tiến độ sách 4B</span>
+                <span id="prog-4b-text" class="text-rose-600">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="prog-4b-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEEP-TRACK ACTIVITY HEATMAP -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-extrabold text-slate-800 text-lg">📊 Nhật ký chuyên cần (Keep-Track 12 tuần)</h3>
+            <p class="text-xs text-slate-500">Mỗi thẻ từ thuộc (+5 XP) và mỗi câu luyện tập đúng (+10 XP) sẽ thắp sáng ô hoạt động hôm nay</p>
+          </div>
+          <div class="flex items-center gap-4 text-sm font-bold">
+            <span class="text-slate-600">Từ đã thuộc: <strong id="total-vocab-mastered" class="text-indigo-600">0</strong></span>
+            <span class="text-slate-600">Câu hoàn thành: <strong id="total-ex-done" class="text-emerald-600">0</strong></span>
+          </div>
+        </div>
+        <div id="heatmap-grid" class="grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto py-2"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CHỌN BÀI HỌC TRONG SÁCH ĐÃ CHỌN -->
+    <section id="view-lessons" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 id="book-header-title" class="text-2xl font-black text-slate-800"></h2>
+          <p id="book-header-sub" class="text-sm text-slate-500"></p>
+        </div>
+        <button onclick="goHome()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition">
+          ← Đổi sách khác
+        </button>
+      </div>
+
+      <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- VIEW 3: KHÔNG GIAN HỌC TẬP CỦA BÀI ĐÃ CHỌN -->
+    <section id="view-workspace" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span id="ws-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700"></span>
+            <h2 id="ws-title" class="text-2xl font-black text-slate-800 mt-1"></h2>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="shareLessonChallenge()" class="px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold rounded-xl text-sm transition">
+              🔗 Gửi thử thách bài này
+            </button>
+            <button onclick="goBook()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition">
+              ← Chọn bài khác
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs: Flashcard Từ vựng + Ngữ pháp -->
+        <div id="ws-tabs" class="grid grid-cols-2 md:grid-cols-5 gap-2.5"></div>
+      </div>
+
+      <!-- TAB PANEL A: FLASHCARD TỪ VỰNG -->
+      <div id="panel-vocab" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col items-center">
+            <!-- Filter & Controls -->
+            <div class="w-full flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-slate-500 mb-4">
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs">
+                <button onclick="setVocabFilter('all')" id="vfilter-all" class="px-2.5 py-1 rounded-lg bg-white text-indigo-700 shadow-sm">Tất cả</button>
+                <button onclick="setVocabFilter('core')" id="vfilter-core" class="px-2.5 py-1 rounded-lg text-slate-600">Cốt lõi</button>
+                <button onclick="setVocabFilter('ext')" id="vfilter-ext" class="px-2.5 py-1 rounded-lg text-slate-600">Mở rộng & Tục ngữ</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="fc-counter">Thẻ 1 / 10</span>
+                <button onclick="shuffleFlashcards()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700 text-xs">🔀 Xáo</button>
+                <button onclick="speakCurrentCard()" class="px-2.5 py-1 bg-indigo-100 hover:bg-indigo-200 rounded-lg text-indigo-700 text-xs">🔊 Nghe</button>
+              </div>
+            </div>
+
+            <div onclick="flipCard()" class="w-full h-72 md:h-80 perspective-1000 cursor-pointer">
+              <div id="fc-inner" class="relative w-full h-full transform-style-3d">
+                <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-indigo-50 to-white border-2 border-indigo-200 rounded-3xl flex flex-col items-center justify-center p-6 text-center shadow-inner">
+                  <span id="fc-type-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-600 mb-3">TỪ CỐT LÕI</span>
+                  <div id="fc-front-kr" class="kr text-2xl md:text-4xl font-black text-slate-800 leading-snug"></div>
+                  <button onclick="event.stopPropagation(); speakCurrentCard();" class="mt-5 w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl shadow-md hover:bg-indigo-700">
+                    🔊
+                  </button>
+                </div>
+                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-50 to-white border-2 border-emerald-200 rounded-3xl flex flex-col items-center justify-center p-6 text-center shadow-inner">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2">Nghĩa tiếng Việt</span>
+                  <div id="fc-back-vi" class="text-xl md:text-2xl font-extrabold text-slate-800"></div>
+                  <div id="fc-back-ex" class="kr mt-4 text-sm md:text-base text-slate-600 bg-white/80 px-4 py-2.5 rounded-xl border border-emerald-100"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full grid grid-cols-3 gap-3 mt-6">
+              <button onclick="prevCard()" class="py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition">← Trước</button>
+              <button onclick="markCardMastered()" id="fc-master-btn" class="py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl shadow-sm transition">✓ Đã thuộc (+5 XP)</button>
+              <button onclick="nextCard()" class="py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl transition">Tiếp →</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-extrabold text-slate-800 mb-3 flex items-center justify-between">
+              <span>📋 Danh sách từ vựng bài này</span>
+              <span id="lesson-vocab-count" class="text-xs bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">0 thuộc</span>
+            </h3>
+            <div id="vocab-list-container" class="divide-y divide-slate-100 max-h-[420px] overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL B: LUYỆN NGỮ PHÁP (3 CHẶNG × 10 CÂU = 30 CÂU) -->
+      <div id="panel-grammar" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex-1 min-w-[260px]">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Công thức ngữ pháp</span>
+              <h3 id="gr-title" class="kr text-2xl md:text-3xl font-black text-slate-800 mt-2"></h3>
+              <p id="gr-meaning" class="text-slate-600 font-medium mt-1"></p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 max-w-md">
+              <div class="text-xs font-bold text-slate-400 mb-1">Ví dụ chuẩn:</div>
+              <div id="gr-example-kr" class="kr font-bold text-slate-800"></div>
+              <div id="gr-example-vi" class="text-sm text-slate-500 mt-0.5"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 mt-6 pt-5 border-t border-slate-100">
+            <button onclick="selectExCategory('make')" id="subtab-make" class="py-3 px-3 rounded-2xl font-bold text-xs md:text-sm border-2 transition text-center">✍️ 1. Đặt câu (10 câu)</button>
+            <button onclick="selectExCategory('kr2vi')" id="subtab-kr2vi" class="py-3 px-3 rounded-2xl font-bold text-xs md:text-sm border-2 transition text-center">🇰🇷→🇻🇳 2. Dịch Hàn-Việt (10 câu)</button>
+            <button onclick="selectExCategory('vi2kr')" id="subtab-vi2kr" class="py-3 px-3 rounded-2xl font-bold text-xs md:text-sm border-2 transition text-center">🇻🇳→🇰🇷 3. Dịch Việt-Hàn (10 câu)</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <span id="ex-progress-badge" class="text-sm font-extrabold text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-xl">Câu 1 / 10</span>
+            <div id="ex-dots" class="flex gap-1.5"></div>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div id="ex-instruction" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"></div>
+            <div id="ex-prompt" class="kr text-lg md:text-2xl font-bold text-slate-800 leading-relaxed"></div>
+            <div id="ex-hint" class="text-sm text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl mt-3 hidden"></div>
+          </div>
+
+          <div>
+            <textarea id="ex-user-input" rows="2" placeholder="Nhập câu trả lời của bạn tại đây (hoặc mở Bảng nháp Apple Pencil ở góc trên)..." class="kr w-full p-4 text-lg rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none transition"></textarea>
+          </div>
+
+          <div id="ex-feedback" class="hidden p-4 rounded-2xl border-2 space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="ex-feedback-status" class="font-extrabold text-base"></span>
+              <button onclick="speakAnswer()" class="text-xs font-bold bg-white px-3 py-1.5 rounded-lg border shadow-sm hover:bg-slate-50">🔊 Nghe câu mẫu</button>
+            </div>
+            <div class="text-sm text-slate-600">Đáp án chuẩn:</div>
+            <div id="ex-answer-text" class="kr text-lg font-extrabold text-slate-900"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="flex gap-2">
+              <button onclick="prevQuestion()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition">← Câu trước</button>
+              <button onclick="toggleHint()" class="px-4 py-3 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold rounded-2xl border border-amber-200 transition">💡 Gợi ý</button>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="checkAnswer()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-sm transition">Kiểm tra & Chấm điểm</button>
+              <button onclick="nextQuestion()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl transition">Câu tiếp →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- APPLE PENCIL SCRATCHPAD DRAWER -->
+  <div id="scratchpad-drawer" class="fixed bottom-4 right-4 z-40 w-[92vw] max-w-md bg-white rounded-3xl shadow-2xl border-2 border-slate-800 p-4 hidden">
+    <div class="flex items-center justify-between mb-2">
+      <span class="font-extrabold text-sm text-slate-800">✏️ Bảng nháp luyện viết Hangul (Apple Pencil)</span>
+      <div class="flex gap-2">
+        <button onclick="clearCanvas()" class="text-xs bg-rose-100 text-rose-700 font-bold px-2.5 py-1 rounded-lg">Xóa</button>
+        <button onclick="toggleScratchpad()" class="text-xs bg-slate-200 text-slate-800 font-bold px-2.5 py-1 rounded-lg">Đóng</button>
+      </div>
+    </div>
+    <canvas id="pencil-canvas" width="400" height="190" class="w-full h-44 bg-slate-50 rounded-2xl border border-dashed border-slate-300 cursor-crosshair"></canvas>
+  </div>
+
+  <!-- MISTAKE BANK MODAL -->
+  <div id="mistake-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b">
+        <h3 class="text-xl font-black text-slate-800">🎯 Kho câu hay sai (Ôn tập phục thù)</h3>
+        <button onclick="toggleMistakeModal()" class="px-3 py-1.5 bg-slate-100 rounded-xl font-bold text-sm">Đóng</button>
+      </div>
+      <div id="mistake-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 my-4"></div>
+    </div>
+  </div>
+
+  <!-- FRIENDS & SHARE LEADERBOARD MODAL -->
+  <div id="friends-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 max-h-[88vh] flex flex-col shadow-2xl space-y-5 overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b">
+        <h3 class="text-xl font-black text-slate-800">👥 Hồ sơ & Bảng xếp hạng bạn bè</h3>
+        <button onclick="toggleFriendsModal()" class="px-3 py-1.5 bg-slate-100 rounded-xl font-bold text-sm">Đóng</button>
+      </div>
+
+      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+        <div class="text-xs font-extrabold uppercase text-slate-400">Hồ sơ của bạn</div>
+        <div class="flex gap-2">
+          <select id="profile-avatar" onchange="saveProfile()" class="text-2xl bg-white border border-slate-200 rounded-xl px-2">
+            <option value="🦊">🦊</option>
+            <option value="🐰">🐰</option>
+            <option value="🐯">🐯</option>
+            <option value="🐼">🐼</option>
+            <option value="🐨">🐨</option>
+            <option value="🦁">🦁</option>
+          </select>
+          <input id="profile-name" type="text" placeholder="Nhập tên của bạn..." onchange="saveProfile()" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 font-bold text-sm" />
+          <button onclick="copyShareCode()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shrink-0">
+            📋 Sao chép mã khoe điểm
+          </button>
+        </div>
+        <p id="share-toast" class="text-xs text-emerald-600 font-bold hidden">✓ Đã sao chép thẻ thành tích! Hãy dán gửi cho bạn bè qua Zalo/Messenger.</p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-extrabold uppercase text-slate-400">Thêm mã thành tích của bạn bè</div>
+        <div class="flex gap-2">
+          <input id="friend-code-input" type="text" placeholder="Dán mã của bạn bè vào đây (VD: SNU2:...)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          <button onclick="importFriendCode()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shrink-0">
+            + Thêm bạn
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-extrabold uppercase text-slate-400 mb-2">Bảng xếp hạng thi đua</div>
+        <div id="leaderboard-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CURRICULUM = [{"id": "2A-1", "num": 1, "book": "2A", "title": "Bài 1: Gặp gỡ & Giới thiệu", "krTitle": "처음 뵙겠습니다", "vocab": [{"kr": "고향", "vi": "Quê hương", "ex": "제 고향은 하노이예요.", "type": "core"}, {"kr": "전공", "vi": "Chuyên ngành", "ex": "제 전공은 한국어예요.", "type": "core"}, {"kr": "성격", "vi": "Tính cách", "ex": "성격이 아주 좋아요.", "type": "core"}, {"kr": "외모", "vi": "Ngoại hình", "ex": "외모가 단정해요.", "type": "core"}, {"kr": "친절하다", "vi": "Thân thiện, tử tế", "ex": "선생님이 정말 친절해요.", "type": "core"}, {"kr": "활발하다", "vi": "Hoạt bát, năng động", "ex": "동생은 성격이 활발해요.", "type": "core"}, {"kr": "조용하다", "vi": "Trầm tính, yên tĩnh", "ex": "저는 좀 조용한 편이에요.", "type": "core"}, {"kr": "꼼꼼하다", "vi": "Tỉ mỉ, cẩn thận", "ex": "일을 아주 꼼꼼하게 해요.", "type": "core"}, {"kr": "부지런하다", "vi": "Chăm chỉ, siêng năng", "ex": "매일 아침 일찍 일어나는 부지런한 사람이에요.", "type": "core"}, {"kr": "게으르다", "vi": "Lười biếng", "ex": "주말에는 조금 게을러져요.", "type": "core"}, {"kr": "자기소개", "vi": "Tự giới thiệu bản thân", "ex": "처음 만나서 자기소개를 했어요.", "type": "ext"}, {"kr": "별명", "vi": "Biệt danh", "ex": "친구들이 부르는 별명이 있어요.", "type": "ext"}, {"kr": "혈액형", "vi": "Nhóm máu", "ex": "혈액형이 뭐예요?", "type": "ext"}, {"kr": "별자리", "vi": "Cung hoàng đạo", "ex": "별자리 운세를 자주 봐요.", "type": "ext"}, {"kr": "성격이 맞다 / 안 맞다", "vi": "Hợp tính / Không hợp tính", "ex": "그 친구와 성격이 잘 맞아요.", "type": "ext"}, {"kr": "말이 통하다", "vi": "Nói chuyện hợp nhau, hiểu ý nhau", "ex": "서로 말이 잘 통해서 금방 친해졌어요.", "type": "ext"}, {"kr": "유머러스하다", "vi": "Có tính hài hước", "ex": "유머러스한 사람을 좋아해요.", "type": "ext"}, {"kr": "낙천적이다", "vi": "Lạc quan", "ex": "항상 밝고 낙천적인 성격이에요.", "type": "ext"}, {"kr": "비관적이다", "vi": "Bi quan", "ex": "너무 비관적으로 생각하지 마세요.", "type": "ext"}, {"kr": "소심하다", "vi": "Nhút nhát, hay để bụng", "ex": "저는 조금 소심한 편이에요.", "type": "ext"}, {"kr": "대범하다", "vi": "Bạo dạn, rộng lượng", "ex": "작은 일에 신경 쓰지 않고 대범해요.", "type": "ext"}, {"kr": "낯을 가리다", "vi": "Lạ người, nhút nhát trước người lạ", "ex": "어렸을 때 낯을 많이 가렸어요.", "type": "ext"}, {"kr": "분위기를 띄우다", "vi": "Khuấy động không khí", "ex": "노래를 불러서 모임 분위기를 띄웠어요.", "type": "ext"}, {"kr": "첫눈에 반하다", "vi": "Yêu từ cái nhìn đầu tiên", "ex": "그녀를 보자마자 첫눈에 반했어요.", "type": "ext"}, {"kr": "인상이 깊다", "vi": "Ấn tượng sâu sắc", "ex": "첫 만남이 인상이 깊었어요.", "type": "ext"}, {"kr": "솔직히", "vi": "Thành thật mà nói", "ex": "솔직히 말해서 처음엔 좀 무서웠어요.", "type": "ext"}, {"kr": "의외로", "vi": "Ngoài dự đoán, bất ngờ là", "ex": "의외로 성격이 아주 부드러워요.", "type": "ext"}, {"kr": "원래", "vi": "Vốn dĩ, ban đầu", "ex": "원래 조용한 곳을 좋아해요.", "type": "ext"}], "grammars": [{"id": "2A-1-1", "code": "-아/어지다", "meaning": "Trở nên, trở thành (sự thay đổi trạng thái của tính từ).", "exampleKr": "한국 생활에 익숙해서 성격이 활발해졌어요.", "exampleVi": "Vì quen cuộc sống ở Hàn nên tính cách tôi đã trở nên hoạt bát hơn."}, {"id": "2A-1-2", "code": "-(으)ㄹ 줄 알다/모르다", "meaning": "Biết / Không biết cách làm gì (năng lực, kỹ năng).", "exampleKr": "저는 한국 음식을 만들 줄 알아요.", "exampleVi": "Tôi biết cách nấu món ăn Hàn Quốc."}, {"id": "2A-1-3", "code": "-(으)면서", "meaning": "Vừa... vừa... (hai hành động xảy ra đồng thời).", "exampleKr": "음악을 들으면서 한국어를 공부해요.", "exampleVi": "Tôi vừa nghe nhạc vừa học tiếng Hàn."}]}, {"id": "2A-2", "num": 2, "book": "2A", "title": "Bài 2: Sở thích", "krTitle": "취미가 뭐예요?", "vocab": [{"kr": "취미", "vi": "Sở thích", "ex": "제 취미는 등산이에요.", "type": "core"}, {"kr": "등산하다", "vi": "Leo núi", "ex": "주말마다 친구들과 등산해요.", "type": "core"}, {"kr": "낚시하다", "vi": "Câu cá", "ex": "아버지는 낚시하는 것을 좋아하세요.", "type": "core"}, {"kr": "공연을 보다", "vi": "Xem biểu diễn", "ex": "주말에 콘서트 공연을 봤어요.", "type": "core"}, {"kr": "전시회를 보다", "vi": "Xem triển lãm", "ex": "미술관에서 전시회를 봐요.", "type": "core"}, {"kr": "악기를 연주하다", "vi": "Chơi nhạc cụ", "ex": "피아노 같은 악기를 연주할 줄 알아요.", "type": "core"}, {"kr": "사진을 찍다", "vi": "Chụp ảnh", "ex": "여행 가서 사진을 많이 찍었어요.", "type": "core"}, {"kr": "수집하다", "vi": "Sưu tầm", "ex": "우표나 인형을 수집해요.", "type": "core"}, {"kr": "스트레스가 풀리다", "vi": "Giải tỏa căng thẳng", "ex": "운동을 하면 스트레스가 풀려요.", "type": "core"}, {"kr": "기분이 전환되다", "vi": "Thay đổi tâm trạng", "ex": "산책을 하면 기분이 전환돼요.", "type": "core"}, {"kr": "여가 활동", "vi": "Hoạt động giải trí lúc rảnh", "ex": "주말에 다양한 여가 활동을 즐겨요.", "type": "ext"}, {"kr": "취미 생활", "vi": "Đời sống sở thích", "ex": "건강을 위해 취미 생활을 시작했어요.", "type": "ext"}, {"kr": "캠핑을 가다", "vi": "Đi cắm trại", "ex": "가족들과 산으로 캠핑을 갔어요.", "type": "ext"}, {"kr": "자전거를 타다", "vi": "Đạp xe đạp", "ex": "한강공원에서 자전거를 타요.", "type": "ext"}, {"kr": "수영을 하다", "vi": "Bơi lội", "ex": "아침마다 수영장에서 수영을 해요.", "type": "ext"}, {"kr": "요가를 하다", "vi": "Tập yoga", "ex": "퇴근 후에 요가를 배우고 있어요.", "type": "ext"}, {"kr": "헬스장에 다니다", "vi": "Đi tập gym", "ex": "체력을 기르려고 헬스장에 다녀요.", "type": "ext"}, {"kr": "뜨개질을 하다", "vi": "Đan len", "ex": "겨울에 목도리를 뜨개질했어요.", "type": "ext"}, {"kr": "원예 (식물 키우기)", "vi": "Làm vườn, trồng cây", "ex": "베란다에서 식물을 키우고 있어요.", "type": "ext"}, {"kr": "우표를 모으다", "vi": "Sưu tầm tem", "ex": "어렸을 때 세계 우표를 모았어요.", "type": "ext"}, {"kr": "영화를 감상하다", "vi": "Thưởng thức phim ảnh", "ex": "집에서 조용히 영화를 감상해요.", "type": "ext"}, {"kr": "집중력이 높아지다", "vi": "Tăng khả năng tập trung", "ex": "독서를 하면 집중력이 높아져요.", "type": "ext"}, {"kr": "창의력이 생기다", "vi": "Nảy sinh óc sáng tạo", "ex": "그림을 그리면 창의력이 생겨요.", "type": "ext"}, {"kr": "활력을 얻다", "vi": "Nhận được nguồn năng lượng", "ex": "운동을 통해 생활의 활력을 얻어요.", "type": "ext"}, {"kr": "피로가 풀리다", "vi": "Tan biến mệt mỏi", "ex": "따뜻한 물로 샤워하면 피로가 풀려요.", "type": "ext"}, {"kr": "틈틈이", "vi": "Tranh thủ lúc rảnh", "ex": "바빠도 틈틈이 책을 읽어요.", "type": "ext"}, {"kr": "꾸준히", "vi": "Đều đặn, kiên trì", "ex": "매일 꾸준히 연습해야 실력이 늘어요.", "type": "ext"}, {"kr": "어느새", "vi": "Lúc nào không hay", "ex": "재미있게 놀다 보니 어느새 밤이 되었어요.", "type": "ext"}], "grammars": [{"id": "2A-2-1", "code": "-는 것", "meaning": "Danh từ hóa động từ (việc làm gì).", "exampleKr": "저는 사진 찍는 것을 좋아해요.", "exampleVi": "Tôi thích việc chụp ảnh."}, {"id": "2A-2-2", "code": "-기 전에 / -(으)ㄴ 후에", "meaning": "Trước khi / Sau khi làm gì.", "exampleKr": "자기 전에 음악을 들어요.", "exampleVi": "Trước khi đi ngủ tôi nghe nhạc."}, {"id": "2A-2-3", "code": "-(으)ㄹ 때", "meaning": "Khi, lúc làm gì.", "exampleKr": "스트레스를 받을 때 등산해요.", "exampleVi": "Khi bị căng thẳng tôi đi leo núi."}]}, {"id": "2A-3", "num": 3, "book": "2A", "title": "Bài 3: Giao thông & Đường phố", "krTitle": "어떻게 가요?", "vocab": [{"kr": "교통수단", "vi": "Phương tiện giao thông", "ex": "서울은 교통수단이 편리해요.", "type": "core"}, {"kr": "지하철역", "vi": "Ga tàu điện ngầm", "ex": "집에서 지하철역까지 5분 걸려요.", "type": "core"}, {"kr": "버스 정류장", "vi": "Trạm xe buýt", "ex": "버스 정류장에서 친구를 기다려요.", "type": "core"}, {"kr": "횡단보도", "vi": "Vạch sang đường", "ex": "횡단보도를 건너세요.", "type": "core"}, {"kr": "육교", "vi": "Cầu vượt đi bộ", "ex": "육교를 건너서 오른쪽으로 가세요.", "type": "core"}, {"kr": "지하도", "vi": "Đường hầm đi bộ", "ex": "지하도로 내려가세요.", "type": "core"}, {"kr": "사거리", "vi": "Ngã tư", "ex": "사거리에서 왼쪽으로 가세요.", "type": "core"}, {"kr": "갈아타다 (환승하다)", "vi": "Chuyển tuyến, đổi xe", "ex": "2호선으로 갈아타세요.", "type": "core"}, {"kr": "길이 막히다", "vi": "Tắc đường", "ex": "출근 시간에는 길이 많이 막혀요.", "type": "core"}, {"kr": "지나가다", "vi": "Đi qua", "ex": "은행을 지나가면 약국이 있어요.", "type": "core"}, {"kr": "교통 상황", "vi": "Tình hình giao thông", "ex": "라디오로 교통 상황을 확인했어요.", "type": "ext"}, {"kr": "교통사고", "vi": "Tai nạn giao thông", "ex": "눈길에 교통사고가 많이 나요.", "type": "ext"}, {"kr": "교통 법규", "vi": "Luật lệ giao thông", "ex": "운전할 때 교통 법규를 잘 지켜야 해요.", "type": "ext"}, {"kr": "신호등", "vi": "Đèn tín hiệu giao thông", "ex": "신호등을 보고 길을 건너세요.", "type": "ext"}, {"kr": "파란불 / 빨간불", "vi": "Đèn xanh / Đèn đỏ", "ex": "파란불로 바뀌면 건너가세요.", "type": "ext"}, {"kr": "종점", "vi": "Trạm cuối (bến cuối)", "ex": "이 버스의 종점은 서울역이에요.", "type": "ext"}, {"kr": "첫차 / 막차", "vi": "Chuyến đầu tiên / Chuyến cuối cùng", "ex": "막차를 놓쳐서 택시를 탔어요.", "type": "ext"}, {"kr": "배차 간격", "vi": "Khoảng cách thời gian giữa các chuyến", "ex": "이 노선은 배차 간격이 10분이에요.", "type": "ext"}, {"kr": "교통카드", "vi": "Thẻ giao thông", "ex": "교통카드로 환승 할인을 받았어요.", "type": "ext"}, {"kr": "충전하다", "vi": "Nạp tiền (vào thẻ)", "ex": "편의점에서 교통카드를 충전했어요.", "type": "ext"}, {"kr": "잔액이 부족하다", "vi": "Thiếu số dư", "ex": "카드 잔액이 부족해서 못 탔어요.", "type": "ext"}, {"kr": "주차 위반", "vi": "Vi phạm đỗ xe", "ex": "주차 위반으로 딱지를 떼였어요.", "type": "ext"}, {"kr": "견인되다", "vi": "Bị xe cẩu kéo đi", "ex": "금지 구역에 세웠다가 차가 견인됐어요.", "type": "ext"}, {"kr": "우회하다", "vi": "Đi đường vòng", "ex": "공사 중이라서 다른 길로 우회했어요.", "type": "ext"}], "grammars": [{"id": "2A-3-1", "code": "-(으)려면", "meaning": "Nếu định, nếu muốn làm gì.", "exampleKr": "서울역에 가려면 1호선을 타세요.", "exampleVi": "Nếu định đi ga Seoul hãy đi tuyến số 1."}, {"id": "2A-3-2", "code": "-아/어야 되다/하다", "meaning": "Phải làm gì.", "exampleKr": "사거리에서 버스를 갈아타야 돼요.", "exampleVi": "Bạn phải đổi xe buýt ở ngã tư."}, {"id": "2A-3-3", "code": "-거나", "meaning": "Hoặc (liệt kê lựa chọn).", "exampleKr": "지하철을 타거나 걸어가요.", "exampleVi": "Tôi đi tàu điện ngầm hoặc đi bộ."}]}, {"id": "2A-4", "num": 4, "book": "2A", "title": "Bài 4: Mua sắm & Trang phục", "krTitle": "옷이 좀 큰 것 같아요", "vocab": [{"kr": "옷가게", "vi": "Cửa hàng quần áo", "ex": "명동 옷가게에서 코트를 샀어요.", "type": "core"}, {"kr": "치수 (사이즈)", "vi": "Kích cỡ", "ex": "한 치수 큰 거로 보여 주세요.", "type": "core"}, {"kr": "디자인", "vi": "Thiết kế", "ex": "이 원피스는 디자인이 예뻐요.", "type": "core"}, {"kr": "색깔", "vi": "Màu sắc", "ex": "더 밝은 색깔은 없어요?", "type": "core"}, {"kr": "유행하다", "vi": "Thịnh hành, hợp mốt", "ex": "요즘 유행하는 스타일이에요.", "type": "core"}, {"kr": "어울리다", "vi": "Hợp, vừa vặn", "ex": "그 안경이 아주 잘 어울려요.", "type": "core"}, {"kr": "환불하다", "vi": "Hoàn tiền", "ex": "마음에 안 들면 환불해 주세요.", "type": "core"}, {"kr": "교환하다", "vi": "Đổi hàng", "ex": "다른 색깔로 교환하고 싶어요.", "type": "core"}, {"kr": "영수증", "vi": "Hóa đơn", "ex": "교환하려면 영수증이 필요해요.", "type": "core"}, {"kr": "계산대", "vi": "Quầy thanh toán", "ex": "계산대에서 계산하세요.", "type": "core"}, {"kr": "의류", "vi": "Quần áo, hàng may mặc", "ex": "백화점 3층은 여성 의류 매장입니다.", "type": "ext"}, {"kr": "반팔 / 긴팔", "vi": "Áo ngắn tay / Áo dài tay", "ex": "날씨가 더워서 반팔 티셔츠를 입었어요.", "type": "ext"}, {"kr": "반바지 / 긴바지", "vi": "Quần short / Quần dài", "ex": "운동할 때는 반바지가 편해요.", "type": "ext"}, {"kr": "정장 / 캐주얼", "vi": "Đồ vest / Trang phục thường ngày", "ex": "면접 볼 때는 정장을 입어야 해요.", "type": "ext"}, {"kr": "원단 (소재)", "vi": "Chất liệu vải", "ex": "이 셔츠는 원단이 아주 부드러워요.", "type": "ext"}, {"kr": "면 / 울 / 가죽 / 실크", "vi": "Cotton / Len / Da / Lụa", "ex": "여름에는 시원한 면 옷이 좋아요.", "type": "ext"}, {"kr": "세탁하다 / 드라이클리닝", "vi": "Giặt giũ / Giặt khô", "ex": "코트는 세탁소에 드라이클리닝을 맡겼어요.", "type": "ext"}, {"kr": "다림질하다", "vi": "Là (ủi) quần áo", "ex": "구겨진 와이셔츠를 깨끗이 다림질했어요.", "type": "ext"}, {"kr": "수선하다", "vi": "Sửa quần áo (bóp, cắt gấu)", "ex": "바지 길이가 길어서 조금 수선했어요.", "type": "ext"}, {"kr": "탈의실 (피팅룸)", "vi": "Phòng thử đồ", "ex": "저쪽 탈의실에서 입어 보세요.", "type": "ext"}, {"kr": "매진되다 (품절되다)", "vi": "Hết hàng", "ex": "인기 상품이라서 벌써 품절됐어요.", "type": "ext"}, {"kr": "신상품", "vi": "Hàng mới về", "ex": "이번 주에 들어온 신상품이에요.", "type": "ext"}, {"kr": "덤으로 주다", "vi": "Tặng kèm thêm", "ex": "단골이라서 양말을 덤으로 주셨어요.", "type": "ext"}, {"kr": "충동구매를 하다", "vi": "Mua sắm bốc đồng", "ex": "세일 기간에 충동구매를 했어요.", "type": "ext"}], "grammars": [{"id": "2A-4-1", "code": "-는 게 어때요?", "meaning": "Làm gì đó thì thế nào? (gợi ý).", "exampleKr": "이 옷을 한번 입어 보는 게 어때요?", "exampleVi": "Bạn thử mặc chiếc áo này xem sao?"}, {"id": "2A-4-2", "code": "-아/어 보다", "meaning": "Thử làm gì.", "exampleKr": "신발을 신어 봐도 돼요?", "exampleVi": "Tôi đi thử giày có được không?"}, {"id": "2A-4-3", "code": "-는데 / -(으)ㄴ데", "meaning": "Nhưng, mà, vì (dẫn nhập bối cảnh).", "exampleKr": "디자인은 예쁜데 좀 비싸요.", "exampleVi": "Thiết kế thì đẹp nhưng hơi đắt."}]}, {"id": "2A-5", "num": 5, "book": "2A", "title": "Bài 5: Du lịch", "krTitle": "어디에 가면 좋을까요?", "vocab": [{"kr": "여행지", "vi": "Địa điểm du lịch", "ex": "제주도는 유명한 여행지예요.", "type": "core"}, {"kr": "관광지", "vi": "Điểm tham quan", "ex": "한국의 관광지를 구경했어요.", "type": "core"}, {"kr": "숙소", "vi": "Chỗ ở, nơi lưu trú", "ex": "바다 근처에 숙소를 잡았어요.", "type": "core"}, {"kr": "예약하다", "vi": "Đặt trước", "ex": "미리 호텔을 예약해야 해요.", "type": "core"}, {"kr": "짐을 싸다", "vi": "Đóng gói hành lý", "ex": "어젯밤에 여행 짐을 쌌어요.", "type": "core"}, {"kr": "짐을 풀다", "vi": "Dỡ hành lý", "ex": "호텔에 도착해서 짐을 풀었어요.", "type": "core"}, {"kr": "기념품", "vi": "Quà lưu niệm", "ex": "친구들에게 줄 기념품을 샀어요.", "type": "core"}, {"kr": "경치가 좋다", "vi": "Phong cảnh đẹp", "ex": "설악산은 경치가 정말 좋아요.", "type": "core"}, {"kr": "안내소", "vi": "Quầy hướng dẫn", "ex": "관광 안내소에서 지도를 받았어요.", "type": "core"}, {"kr": "표를 예매하다", "vi": "Đặt mua vé trước", "ex": "인터넷으로 기차표를 예매했어요.", "type": "core"}, {"kr": "패키지여행 / 자유 여행", "vi": "Du lịch trọn gói / Du lịch tự túc", "ex": "부모님과 함께 패키지여행을 갔어요.", "type": "ext"}, {"kr": "배낭여행", "vi": "Du lịch bụi (ba lô)", "ex": "방학 때 유럽으로 배낭여행을 떠났어요.", "type": "ext"}, {"kr": "성수기 / 비수기", "vi": "Mùa cao điểm / Mùa thấp điểm", "ex": "성수기에는 숙박비가 아주 비싸요.", "type": "ext"}, {"kr": "여행사 / 가이드", "vi": "Công ty du lịch / Hướng dẫn viên", "ex": "가이드가 친절하게 설명해 주었어요.", "type": "ext"}, {"kr": "관광 명소 / 유적지", "vi": "Danh lam thắng cảnh / Di tích lịch sử", "ex": "경주는 유명한 역사 유적지가 많아요.", "type": "ext"}, {"kr": "온천 / 해수욕장", "vi": "Suối nước nóng / Bãi biển", "ex": "겨울에는 따뜻한 온천 여행이 최고예요.", "type": "ext"}, {"kr": "국립공원", "vi": "Công viên quốc gia", "ex": "주말에 국립공원으로 산책을 갔어요.", "type": "ext"}, {"kr": "탑승수속 (체크인)", "vi": "Làm thủ tục lên máy bay / nhận phòng", "ex": "출발 2시간 전에 탑승수속을 했어요.", "type": "ext"}, {"kr": "출국 / 입국", "vi": "Xuất cảnh / Nhập cảnh", "ex": "출국 심사를 마치고 면세점에 갔어요.", "type": "ext"}, {"kr": "수하물 / 면세 한도", "vi": "Hành lý ký gửi / Hạn mức miễn thuế", "ex": "수하물 무게가 20kg을 넘었어요.", "type": "ext"}, {"kr": "현지 음식", "vi": "Ẩm thực địa phương", "ex": "여행 가면 꼭 현지 음식을 먹어 봐요.", "type": "ext"}, {"kr": "야경이 아름답다", "vi": "Cảnh đêm đẹp", "ex": "남산에서 보는 서울 야경이 아름다워요.", "type": "ext"}, {"kr": "길을 헤매다", "vi": "Lạc đường, loay hoay tìm đường", "ex": "지도가 없어서 한참 길을 헤맸어요.", "type": "ext"}], "grammars": [{"id": "2A-5-1", "code": "-(으)ㄹ까요?", "meaning": "Nhỉ? nhé? (hỏi ý kiến hoặc rủ rê).", "exampleKr": "이번 방학에 어디에 갈까요?", "exampleVi": "Kỳ nghỉ này chúng ta đi đâu nhỉ?"}, {"id": "2A-5-2", "code": "-아/어 있다", "meaning": "Đang ở trạng thái...", "exampleKr": "안내소 문이 열려 있어요.", "exampleVi": "Cửa quầy hướng dẫn đang mở."}, {"id": "2A-5-3", "code": "-(으)ㄴ 적이 있다/없다", "meaning": "Đã từng / Chưa từng làm gì.", "exampleKr": "부산에 가 본 적이 있어요.", "exampleVi": "Tôi đã từng đi Busan rồi."}]}, {"id": "2A-6", "num": 6, "book": "2A", "title": "Bài 6: Bưu điện & Ngân hàng", "krTitle": "비행기로 보내면 얼마예요?", "vocab": [{"kr": "우체국", "vi": "Bưu điện", "ex": "소포를 보내려고 우체국에 갔어요.", "type": "core"}, {"kr": "소포 (택배)", "vi": "Bưu kiện, hàng gửi", "ex": "고향에 소포를 보냈어요.", "type": "core"}, {"kr": "편지", "vi": "Thư", "ex": "부모님께 편지를 썼어요.", "type": "core"}, {"kr": "우표", "vi": "Tem thư", "ex": "봉투에 우표를 붙였어요.", "type": "core"}, {"kr": "주소", "vi": "Địa chỉ", "ex": "여기에 주소를 쓰세요.", "type": "core"}, {"kr": "우편번호", "vi": "Mã bưu chính", "ex": "우편번호를 꼭 써야 해요.", "type": "core"}, {"kr": "은행", "vi": "Ngân hàng", "ex": "은행에서 통장을 만들었어요.", "type": "core"}, {"kr": "통장", "vi": "Sổ tài khoản", "ex": "통장과 신분증을 가져오세요.", "type": "core"}, {"kr": "계좌 이체", "vi": "Chuyển khoản", "ex": "인터넷으로 계좌 이체를 했어요.", "type": "core"}, {"kr": "환전하다", "vi": "Đổi tiền", "ex": "달러를 한국 돈으로 환전했어요.", "type": "core"}, {"kr": "우편물", "vi": "Bưu phẩm", "ex": "우편함에 우편물이 도착해 있어요.", "type": "ext"}, {"kr": "국제 특급 우편 (EMS)", "vi": "Chuyển phát nhanh quốc tế", "ex": "급한 서류는 EMS로 보내세요.", "type": "ext"}, {"kr": "착불 / 선불", "vi": "Người nhận trả cước / Người gửi trả", "ex": "택배비는 선불로 계산했습니다.", "type": "ext"}, {"kr": "파손 주의", "vi": "Hàng dễ vỡ, xin nhẹ tay", "ex": "유리컵이라서 파손 주의 스티커를 붙였어요.", "type": "ext"}, {"kr": "부재중 / 반송되다", "vi": "Vắng nhà / Bị hoàn trả lại", "ex": "집에 사람이 없어서 소포가 반송됐어요.", "type": "ext"}, {"kr": "예금 / 적금", "vi": "Tiền gửi tiết kiệm / Gửi góp định kỳ", "ex": "매달 50만 원씩 적금을 붓고 있어요.", "type": "ext"}, {"kr": "대출 / 이자", "vi": "Vay vốn / Tiền lãi", "ex": "은행에서 주택 자금 대출을 받았어요.", "type": "ext"}, {"kr": "환율", "vi": "Tỷ giá hối đoái", "ex": "오늘 달러 환율이 많이 올랐어요.", "type": "ext"}, {"kr": "잔액 조회", "vi": "Kiểm tra số dư", "ex": "스마트폰 앱으로 잔액 조회를 했어요.", "type": "ext"}, {"kr": "공과금을 납부하다", "vi": "Đóng tiền điện nước, sinh hoạt phí", "ex": "은행에서 공과금을 납부했어요.", "type": "ext"}, {"kr": "번호표를 뽑다 / 창구", "vi": "Rút số thứ tự / Quầy giao dịch", "ex": "번호표를 뽑고 3번 창구로 가세요.", "type": "ext"}, {"kr": "신분증을 제시하다", "vi": "Xuất trình giấy tờ tùy thân", "ex": "통장을 만들 때 신분증을 제시해야 해요.", "type": "ext"}, {"kr": "분실 신고를 하다", "vi": "Báo mất (thẻ, sổ)", "ex": "카드를 잃어버려서 바로 분실 신고를 했어요.", "type": "ext"}], "grammars": [{"id": "2A-6-1", "code": "-(으)로", "meaning": "Bằng, về phía, sang (phương tiện, hướng).", "exampleKr": "비행기로 보내면 3일쯤 걸려요.", "exampleVi": "Nếu gửi bằng máy bay thì mất khoảng 3 ngày."}, {"id": "2A-6-2", "code": "-아/어 주다 (드리다)", "meaning": "Làm gì cho ai.", "exampleKr": "제가 주소를 써 드릴게요.", "exampleVi": "Để tôi viết địa chỉ giúp bạn."}, {"id": "2A-6-3", "code": "-(으)면 되다", "meaning": "Chỉ cần làm gì là được.", "exampleKr": "여기에 서명하면 돼요.", "exampleVi": "Chỉ cần ký tên vào đây là được."}]}, {"id": "2A-7", "num": 7, "book": "2A", "title": "Bài 7: Cuộc sống sinh hoạt", "krTitle": "규칙을 지켜야 해요", "vocab": [{"kr": "규칙", "vi": "Quy tắc", "ex": "기숙사 규칙을 잘 지켜야 해요.", "type": "core"}, {"kr": "예절", "vi": "Phép lịch sự, lễ nghi", "ex": "한국의 식사 예절을 배웠어요.", "type": "core"}, {"kr": "공공장소", "vi": "Nơi công cộng", "ex": "공공장소에서는 조용히 해야 해요.", "type": "core"}, {"kr": "금연", "vi": "Cấm hút thuốc", "ex": "이 건물은 금연 구역이에요.", "type": "core"}, {"kr": "주차 금지", "vi": "Cấm đỗ xe", "ex": "여기는 주차 금지 구역입니다.", "type": "core"}, {"kr": "떠들다", "vi": "Làm ồn", "ex": "도서관에서 크게 떠들면 안 돼요.", "type": "core"}, {"kr": "쓰레기를 버리다", "vi": "Vứt rác", "ex": "길에 쓰레기를 버리지 마세요.", "type": "core"}, {"kr": "새치기하다", "vi": "Chen ngang", "ex": "줄을 설 때 새치기하면 안 돼요.", "type": "core"}, {"kr": "자리를 양보하다", "vi": "Nhường chỗ", "ex": "할머니께 자리를 양보했어요.", "type": "core"}, {"kr": "질서를 지키다", "vi": "Giữ trật tự", "ex": "모두 질서를 잘 지킵시다.", "type": "core"}, {"kr": "공동생활", "vi": "Đời sống tập thể", "ex": "기숙사는 공동생활이라서 배려가 필요해요.", "type": "ext"}, {"kr": "층간 소음", "vi": "Tiếng ồn giữa các tầng chung cư", "ex": "밤늦게 뛰면 층간 소음이 생겨요.", "type": "ext"}, {"kr": "노약자석 / 임산부 배려석", "vi": "Ghế ưu tiên người già / phụ nữ mang thai", "ex": "지하철 노약자석은 비워 두어야 해요.", "type": "ext"}, {"kr": "에티켓", "vi": "Phép lịch sự, quy tắc ứng xử", "ex": "공연장에서는 휴대폰을 끄는 게 에티켓이에요.", "type": "ext"}, {"kr": "민폐를 끼치다", "vi": "Gây phiền phức cho người khác", "ex": "남에게 민폐를 끼치지 않도록 조심하세요.", "type": "ext"}, {"kr": "양해를 구하다", "vi": "Xin sự thông cảm, lượng thứ", "ex": "미리 이웃에게 양해를 구하고 공사를 했어요.", "type": "ext"}, {"kr": "규칙을 어기다 / 벌금을 내다", "vi": "Phá vỡ quy tắc / Nộp tiền phạt", "ex": "교통 규칙을 어겨서 벌금을 냈어요.", "type": "ext"}, {"kr": "경고하다", "vi": "Cảnh cáo", "ex": "규칙을 계속 어기면 경고할 거예요.", "type": "ext"}, {"kr": "서로 존중하다", "vi": "Tôn trọng lẫn nhau", "ex": "서로 다른 문화를 존중해야 해요.", "type": "ext"}, {"kr": "함부로", "vi": "Một cách bừa bãi, tùy tiện", "ex": "남의 물건을 함부로 만지면 안 돼요.", "type": "ext"}], "grammars": [{"id": "2A-7-1", "code": "-지 말다", "meaning": "Đừng làm gì.", "exampleKr": "여기에서 사진을 찍지 마세요.", "exampleVi": "Đừng chụp ảnh ở đây."}, {"id": "2A-7-2", "code": "-아/어도 되다", "meaning": "Làm gì cũng được.", "exampleKr": "이 의자에 앉아도 돼요?", "exampleVi": "Tôi ngồi ở ghế này có được không?"}, {"id": "2A-7-3", "code": "-(으)면 안 되다", "meaning": "Không được làm gì.", "exampleKr": "교실에서 담배를 피우면 안 돼요.", "exampleVi": "Không được hút thuốc trong lớp học."}]}, {"id": "2A-8", "num": 8, "book": "2A", "title": "Bài 8: Thời tiết & Mùa", "krTitle": "날씨가 맑을 것 같아요", "vocab": [{"kr": "날씨", "vi": "Thời tiết", "ex": "오늘 날씨가 정말 좋네요.", "type": "core"}, {"kr": "기온", "vi": "Nhiệt độ", "ex": "내일은 기온이 많이 내려갈 거예요.", "type": "core"}, {"kr": "영상 / 영하", "vi": "Trên 0 độ / Dưới 0 độ", "ex": "겨울에는 영하 10도까지 내려가요.", "type": "core"}, {"kr": "습하다 / 건조하다", "vi": "Ẩm ướt / Khô ráo", "ex": "여름에는 덥고 습하고 가을에는 건조해요.", "type": "core"}, {"kr": "맑다 / 흐리다", "vi": "Trong xanh / Âm u", "ex": "하늘이 맑고 깨끗해요.", "type": "core"}, {"kr": "태풍", "vi": "Bão", "ex": "내일 태풍이 올 것 같아요.", "type": "core"}, {"kr": "일기예보", "vi": "Dự báo thời tiết", "ex": "아침에 일기예보를 봤어요.", "type": "core"}, {"kr": "계절의 변화", "vi": "Sự thay đổi của các mùa", "ex": "한국은 계절의 변화가 뚜렷해요.", "type": "ext"}, {"kr": "이상 기후", "vi": "Khí hậu bất thường", "ex": "지구 온난화로 이상 기후가 나타나요.", "type": "ext"}, {"kr": "폭염 / 한파", "vi": "Nắng nóng gay gắt / Đợt rét đậm", "ex": "폭염 주의보가 내려서 밖에 나가기 힘들어요.", "type": "ext"}, {"kr": "폭설 / 폭우", "vi": "Tuyết rơi dày / Mưa lớn xối xả", "ex": "갑작스러운 폭우로 길이 잠겼어요.", "type": "ext"}, {"kr": "가뭄 / 홍수", "vi": "Hạn hán / Lũ lụt", "ex": "오랫동안 비가 안 와서 가뭄이 들었어요.", "type": "ext"}, {"kr": "강수 확률", "vi": "Xác suất có mưa", "ex": "오늘 강수 확률은 80%입니다.", "type": "ext"}, {"kr": "체감 온도", "vi": "Nhiệt độ cảm nhận thực tế", "ex": "바람이 불어서 체감 온도가 더 낮아요.", "type": "ext"}, {"kr": "자외선 지수", "vi": "Chỉ số tia UV", "ex": "자외선 지수가 높으니 선크림을 바르세요.", "type": "ext"}, {"kr": "햇빛이 강하다 / 그늘", "vi": "Ánh nắng gay gắt / Bóng râm", "ex": "햇빛이 강해서 나무 그늘에서 쉬었어요.", "type": "ext"}, {"kr": "손발이 시리다", "vi": "Lạnh cóng tay chân", "ex": "날씨가 너무 추워서 손발이 시려요.", "type": "ext"}, {"kr": "단풍이 들다", "vi": "Lá chuyển màu (mùa thu)", "ex": "10월이 되면 산에 단풍이 예쁘게 들어요.", "type": "ext"}], "grammars": [{"id": "2A-8-1", "code": "-겠-", "meaning": "Sẽ, chắc là (dự đoán).", "exampleKr": "내일은 날씨가 아주 맑겠어요.", "exampleVi": "Ngày mai trời chắc sẽ rất trong xanh."}, {"id": "2A-8-2", "code": "-(으)ㄹ 것 같다", "meaning": "Có vẻ như, hình như là.", "exampleKr": "하늘이 흐려서 비가 올 것 같아요.", "exampleVi": "Trời nhiều mây nên hình như sắp mưa."}, {"id": "2A-8-3", "code": "-보다", "meaning": "Hơn (so sánh).", "exampleKr": "어제보다 오늘이 더 추워요.", "exampleVi": "Hôm nay lạnh hơn hôm qua."}]}, {"id": "2A-9", "num": 9, "book": "2A", "title": "Bài 9: Cuộc hẹn", "krTitle": "내일 만날까요?", "vocab": [{"kr": "약속", "vi": "Cuộc hẹn, lời hứa", "ex": "이번 주말에 친구와 약속이 있어요.", "type": "core"}, {"kr": "약속을 잡다 / 지키다", "vi": "Hẹn gặp / Giữ lời hẹn", "ex": "약속 시간을 꼭 지켜야 해요.", "type": "core"}, {"kr": "약속을 취소하다 / 미루다", "vi": "Hủy hẹn / Hoãn hẹn", "ex": "다음 주로 약속을 미뤘어요.", "type": "core"}, {"kr": "늦다 (지각하다)", "vi": "Đến muộn", "ex": "길이 막혀서 10분 늦었어요.", "type": "core"}, {"kr": "마중 나가다 / 배웅하다", "vi": "Ra đón / Tiễn", "ex": "공항에 친구를 마중 나갔어요.", "type": "core"}, {"kr": "연락하다", "vi": "Liên lạc", "ex": "도착하면 바로 연락할게요.", "type": "core"}, {"kr": "사정이 생기다", "vi": "Có việc bận đột xuất", "ex": "급한 사정이 생겨서 못 가요.", "type": "core"}, {"kr": "선약", "vi": "Cuộc hẹn có trước", "ex": "미안하지만 선약이 있어서 못 가요.", "type": "ext"}, {"kr": "모임 장소 / 약속 날짜", "vi": "Địa điểm tụ họp / Ngày hẹn", "ex": "모임 장소를 강남역으로 정했어요.", "type": "ext"}, {"kr": "일정을 조율하다", "vi": "Điều chỉnh, sắp xếp lịch trình", "ex": "서로 일정을 조율해서 날짜를 잡았어요.", "type": "ext"}, {"kr": "시간을 내다", "vi": "Dành thời gian", "ex": "바쁘시겠지만 잠깐 시간을 내 주세요.", "type": "ext"}, {"kr": "펑크를 내다 / 바람을 맞다", "vi": "Bùng kèo / Bị cho leo cây", "ex": "친구가 안 나와서 카페에서 바람을 맞았어요.", "type": "ext"}, {"kr": "핑계를 대다 / 변명하다", "vi": "Viện cớ / Biện minh", "ex": "늦을 때마다 자꾸 핑계를 대지 마세요.", "type": "ext"}, {"kr": "아쉬워하다", "vi": "Cảm thấy tiếc nuối", "ex": "일찍 헤어지게 되어서 다들 아쉬워했어요.", "type": "ext"}, {"kr": "다음을 기약하다", "vi": "Hẹn gặp lại lần sau", "ex": "아쉽지만 다음을 기약하며 헤어졌어요.", "type": "ext"}, {"kr": "연락이 닿다 / 끊기다", "vi": "Liên lạc được / Mất liên lạc", "ex": "졸업한 후에 친구와 연락이 끊겼어요.", "type": "ext"}, {"kr": "마침 / 어쩔 수 없이", "vi": "Đúng lúc / Đành phải", "ex": "마침 시간이 있어서 같이 점심을 먹었어요.", "type": "ext"}], "grammars": [{"id": "2A-9-1", "code": "-(으)ㄹ게요", "meaning": "Tôi sẽ... (hứa hẹn/quyết định).", "exampleKr": "제가 먼저 연락할게요.", "exampleVi": "Tôi sẽ liên lạc trước nhé."}, {"id": "2A-9-2", "code": "-(으)ㄹ래요", "meaning": "Muốn / Sẽ (ý định).", "exampleKr": "우리 몇 시에 만날래요?", "exampleVi": "Chúng ta gặp nhau lúc mấy giờ nhé?"}, {"id": "2A-9-3", "code": "-기로 하다", "meaning": "Quyết định làm gì.", "exampleKr": "내일 2시에 만나기로 했어요.", "exampleVi": "Chúng tôi đã quyết định gặp lúc 2 giờ ngày mai."}]}, {"id": "2B-10", "num": 10, "book": "2B", "title": "Bài 10: Hỏi thăm & Cảm xúc", "krTitle": "요즘 어떻게 지내요?", "vocab": [{"kr": "안부", "vi": "Sự hỏi thăm sức khỏe", "ex": "부모님께 안부 전해 주세요.", "type": "core"}, {"kr": "기쁘다 / 슬프다", "vi": "Vui mừng / Buồn bã", "ex": "시험에 합격해서 정말 기뻐요.", "type": "core"}, {"kr": "외롭다 / 우울하다", "vi": "Cô đơn / U sầu", "ex": "혼자 살아서 가끔 외로워요.", "type": "core"}, {"kr": "짜증이 나다", "vi": "Bực mình, cáu kỉnh", "ex": "날씨가 너무 더워서 짜증이 나요.", "type": "core"}, {"kr": "긴장되다", "vi": "Hồi hộp, căng thẳng", "ex": "면접 보기 전에 많이 긴장됐어요.", "type": "core"}, {"kr": "부럽다", "vi": "Ghen tị, ngưỡng mộ", "ex": "한국어를 잘하는 친구가 부러워요.", "type": "core"}, {"kr": "실망하다 / 안심하다", "vi": "Thất vọng / Yên tâm", "ex": "무사히 도착해서 안심했어요.", "type": "core"}, {"kr": "상실감 / 성취감", "vi": "Cảm giác mất mát / Cảm giác thành tựu", "ex": "목표를 이루고 큰 성취감을 느꼈어요.", "type": "ext"}, {"kr": "자부심 / 질투하다", "vi": "Lòng tự hào / Ghen tuông", "ex": "자기 일에 대한 자부심이 강해요.", "type": "ext"}, {"kr": "서운하다 / 섭섭하다", "vi": "Tủi thân, hụt hẫng / Luyến tiếc", "ex": "생일을 잊어버려서 친구에게 서운했어요.", "type": "ext"}, {"kr": "속이 상하다 / 마음이 놓이다", "vi": "Buồn lòng / Nhẹ nhõm yên tâm", "ex": "합격 소식을 듣고 이제야 마음이 놓여요.", "type": "ext"}, {"kr": "가슴이 두근거리다", "vi": "Tim đập thình thịch", "ex": "발표 순서를 기다리는데 가슴이 두근거려요.", "type": "ext"}, {"kr": "화를 풀다 / 기분을 풀다", "vi": "Nguôi giận / Giải tỏa tâm trạng", "ex": "맛있는 걸 먹고 기분을 풀었어요.", "type": "ext"}], "grammars": [{"id": "2B-10-1", "code": "-아/어서 (lý do)", "meaning": "Vì... nên...", "exampleKr": "친구를 만나서 반가웠어요.", "exampleVi": "Vì gặp bạn nên tôi rất vui."}, {"id": "2B-10-2", "code": "-(으)니까", "meaning": "Vì... nên... (dùng được với mệnh lệnh/rủ rê).", "exampleKr": "날씨가 추우니까 따뜻하게 입으세요.", "exampleVi": "Vì trời lạnh nên hãy mặc ấm vào nhé."}, {"id": "2B-10-3", "code": "-는 동안", "meaning": "Trong lúc, trong khoảng thời gian.", "exampleKr": "방학 동안 고향에 다녀왔어요.", "exampleVi": "Trong kỳ nghỉ tôi đã về thăm quê."}]}, {"id": "2B-11", "num": 11, "book": "2B", "title": "Bài 11: Nhà cửa & Tìm phòng", "krTitle": "주변이 조용해서 살기 좋아요", "vocab": [{"kr": "부동산", "vi": "Bất động sản, văn phòng môi giới", "ex": "학교 앞 부동산에 갔어요.", "type": "core"}, {"kr": "하숙집 / 자취방 / 원룸", "vi": "Nhà trọ bao ăn / Phòng tự túc / Phòng khép kín", "ex": "깨끗한 원룸을 구하고 있어요.", "type": "core"}, {"kr": "보증금 / 월세 / 전세", "vi": "Tiền cọc / Thuê tháng / Thuê khoán", "ex": "보증금 500만 원에 월세 40만 원이에요.", "type": "core"}, {"kr": "관리비", "vi": "Phí quản lý", "ex": "관리비는 한 달에 5만 원이에요.", "type": "core"}, {"kr": "계약하다 / 이사하다", "vi": "Ký hợp đồng / Chuyển nhà", "ex": "다음 주 토요일에 이사할 거예요.", "type": "core"}, {"kr": "단독주택 / 오피스텔", "vi": "Nhà riêng / Căn hộ văn phòng", "ex": "보안이 잘된 오피스텔에서 살아요.", "type": "ext"}, {"kr": "고시원 / 반지하 / 옥탑방", "vi": "Phòng trọ nhỏ / Bán hầm / Tầng thượng", "ex": "시험 준비를 하려고 고시원에 들어갔어요.", "type": "ext"}, {"kr": "중개 수수료 (복비)", "vi": "Phí môi giới nhà đất", "ex": "집을 계약하고 중개 수수료를 냈어요.", "type": "ext"}, {"kr": "계약을 연장하다 / 만기되다", "vi": "Gia hạn hợp đồng / Hết hạn hợp đồng", "ex": "다음 달에 집 계약이 만기돼요.", "type": "ext"}, {"kr": "난방 / 냉방 / 보일러", "vi": "Hệ thống sưởi / Làm mát / Bình nóng lạnh", "ex": "보일러가 고장 나서 따뜻한 물이 안 나와요.", "type": "ext"}, {"kr": "수압이 약하다 / 곰팡이가 피다", "vi": "Áp lực nước yếu / Bị mốc", "ex": "습기가 많아서 벽에 곰팡이가 피었어요.", "type": "ext"}], "grammars": [{"id": "2B-11-1", "code": "-(으)ㄴ/는/-(으)ㄹ (Định ngữ)", "meaning": "Bổ nghĩa cho danh từ.", "exampleKr": "어제 본 집이 마음에 들어요.", "exampleVi": "Tôi ưng ý căn nhà đã xem hôm qua."}, {"id": "2B-11-2", "code": "-기 때문에", "meaning": "Tại vì... nên...", "exampleKr": "역에서 가깝기 때문에 교통이 편리해요.", "exampleVi": "Vì gần nhà ga nên giao thông rất thuận tiện."}, {"id": "2B-11-3", "code": "-지요? (죠?)", "meaning": "Đúng không? Nhỉ?", "exampleKr": "이 집은 주변이 조용하지요?", "exampleVi": "Căn nhà này xung quanh yên tĩnh đúng không?"}]}, {"id": "2B-12", "num": 12, "book": "2B", "title": "Bài 12: Công việc & Nghề nghiệp", "krTitle": "무슨 일을 하세요?", "vocab": [{"kr": "직업 / 회사원 / 공무원", "vi": "Nghề nghiệp / Nhân viên VP / Công chức", "ex": "저는 무역 회사에 다니는 회사원이에요.", "type": "core"}, {"kr": "통역사 / 번역가", "vi": "Phiên dịch viên / Biên dịch viên", "ex": "한국어 통역사가 되고 싶어요.", "type": "core"}, {"kr": "취업하다 / 면접을 보다", "vi": "Đi làm / Phỏng vấn", "ex": "내일 오전 10시에 면접을 봐요.", "type": "core"}, {"kr": "이력서", "vi": "Sơ yếu lý lịch (CV)", "ex": "회사에 이력서를 제출했어요.", "type": "core"}, {"kr": "출근하다 / 퇴근하다", "vi": "Đi làm / Tan làm", "ex": "매일 아침 8시에 출근해요.", "type": "core"}, {"kr": "구인 광고 / 구직 활동", "vi": "Quảng cáo tuyển dụng / Tìm việc", "ex": "인터넷에서 구인 광고를 찾아봤어요.", "type": "ext"}, {"kr": "정규직 / 비정규직 / 인턴", "vi": "Nhân viên chính thức / Thời vụ / Thực tập", "ex": "인턴 기간이 끝나고 정규직이 되었어요.", "type": "ext"}, {"kr": "전공을 살리다 / 적성에 맞다", "vi": "Phát huy chuyên ngành / Hợp năng khiếu", "ex": "전공을 살려서 무역 회사에 취직했어요.", "type": "ext"}, {"kr": "연봉 / 보너스 / 복리후생", "vi": "Lương năm / Tiền thưởng / Phúc lợi", "ex": "이 회사는 복리후생이 아주 좋아요.", "type": "ext"}, {"kr": "승진하다 / 이직하다 / 퇴직하다", "vi": "Thăng chức / Chuyển việc / Nghỉ việc", "ex": "더 좋은 조건의 회사로 이직했어요.", "type": "ext"}, {"kr": "거래처", "vi": "Đối tác, khách hàng", "ex": "오후에 거래처 직원과 미팅이 있어요.", "type": "ext"}], "grammars": [{"id": "2B-12-1", "code": "-(으)려고 하다", "meaning": "Định, có ý định làm gì.", "exampleKr": "졸업한 후에 취직하려고 해요.", "exampleVi": "Sau khi tốt nghiệp tôi định đi xin việc."}, {"id": "2B-12-2", "code": "-아/어 가지고", "meaning": "Rồi, vì... nên... (văn nói).", "exampleKr": "이력서를 써 가지고 회사에 갔어요.", "exampleVi": "Tôi viết CV rồi mang đến công ty."}, {"id": "2B-12-3", "code": "-(으)ㄹ 수 있다/없다", "meaning": "Có thể / Không thể làm gì.", "exampleKr": "한국어로 통역할 수 있어요.", "exampleVi": "Tôi có thể phiên dịch bằng tiếng Hàn."}]}, {"id": "2B-13", "num": 13, "book": "2B", "title": "Bài 13: Sức khỏe & Bệnh viện", "krTitle": "운동을 좀 해 보는 게 어때요?", "vocab": [{"kr": "건강 / 증상", "vi": "Sức khỏe / Triệu chứng", "ex": "의사 선생님께 증상을 설명했어요.", "type": "core"}, {"kr": "열이 나다 / 기침을 하다", "vi": "Bị sốt / Ho", "ex": "감기에 걸려서 열이 나고 기침을 해요.", "type": "core"}, {"kr": "콧물이 나다 / 배탈이 나다", "vi": "Chảy nước mũi / Đau bụng", "ex": "찬 음식을 먹어서 배탈이 났어요.", "type": "core"}, {"kr": "소화가 안 되다", "vi": "Khó tiêu", "ex": "속이 답답하고 소화가 안 돼요.", "type": "core"}, {"kr": "진찰을 받다 / 처방전 / 약국", "vi": "Khám bệnh / Đơn thuốc / Hiệu thuốc", "ex": "약국에 처방전을 내고 약을 샀어요.", "type": "core"}, {"kr": "내과 / 외과 / 치과 / 안과", "vi": "Khoa nội / Ngoại / Nha khoa / Mắt", "ex": "배가 아파서 내과에 갔어요.", "type": "ext"}, {"kr": "이비인후과 / 피부과 / 정형외과", "vi": "Tai mũi họng / Da liễu / Chỉnh hình", "ex": "발목을 삐어서 정형외과에서 치료받았어요.", "type": "ext"}, {"kr": "응급실 / 건강검진", "vi": "Phòng cấp cứu / Khám tổng quát", "ex": "1년에 한 번씩 건강검진을 받아요.", "type": "ext"}, {"kr": "알레르기 / 식중독", "vi": "Dị ứng / Ngộ độc thực phẩm", "ex": "복숭아 알레르기가 있어서 못 먹어요.", "type": "ext"}, {"kr": "어지럽다 / 속이 쓰리다 / 체하다", "vi": "Chóng mặt / Xót ruột / Trúng thực", "ex": "급하게 먹었더니 체한 것 같아요.", "type": "ext"}, {"kr": "소독하다 / 연고를 바르다 / 파스", "vi": "Khử trùng / Bôi thuốc mỡ / Cao dán", "ex": "상처를 소독하고 연고를 발랐어요.", "type": "ext"}], "grammars": [{"id": "2B-13-1", "code": "-는 게 좋겠다", "meaning": "Nên làm gì thì tốt hơn.", "exampleKr": "병원에 가서 진찰을 받는 게 좋겠어요.", "exampleVi": "Bạn nên đến bệnh viện khám thì tốt hơn."}, {"id": "2B-13-2", "code": "-거나 하다", "meaning": "Làm gì đó hoặc tương tự vậy.", "exampleKr": "아플 때는 푹 쉬거나 약을 먹어요.", "exampleVi": "Khi ốm tôi nghỉ ngơi thật kỹ hoặc uống thuốc."}, {"id": "2B-13-3", "code": "-지 않다 / 안", "meaning": "Không (phủ định).", "exampleKr": "약을 먹어서 이제 아프지 않아요.", "exampleVi": "Vì uống thuốc rồi nên bây giờ không đau nữa."}]}, {"id": "2B-14", "num": 14, "book": "2B", "title": "Bài 14: Thất bại & Khuyên nhủ", "krTitle": "비행기를 놓칠 뻔했어요", "vocab": [{"kr": "실수하다 / 실패하다", "vi": "Mắc lỗi / Thất bại", "ex": "실패해도 포기하지 마세요.", "type": "core"}, {"kr": "잃어버리다 / 잊어버리다", "vi": "Đánh mất đồ / Quên mất việc", "ex": "지하철에서 지갑을 잃어버렸어요.", "type": "core"}, {"kr": "떨어지다 / 깨지다 / 고장이 나다", "vi": "Thi trượt / Bị vỡ / Bị hỏng", "ex": "시험에 떨어져서 속상해요.", "type": "core"}, {"kr": "위로하다 / 격려하다 / 조언하다", "vi": "An ủi / Khích lệ / Khuyên bảo", "ex": "슬퍼하는 친구를 위로해 주었어요.", "type": "core"}, {"kr": "시행착오", "vi": "Thử nghiệm và sai sót", "ex": "여러 번의 시행착오 끝에 성공했어요.", "type": "ext"}, {"kr": "좌절하다 / 낙담하다 / 자책하다", "vi": "Nản lòng / Thất vọng / Tự trách", "ex": "실패했다고 너무 자책하지 마세요.", "type": "ext"}, {"kr": "반성하다 / 교훈을 얻다", "vi": "Tự kiểm điểm / Rút ra bài học", "ex": "이번 실수를 통해 큰 교훈을 얻었어요.", "type": "ext"}, {"kr": "마음을 다잡다 / 기운을 내다", "vi": "Xốc lại tinh thần / Lấy lại sức lực", "ex": "다시 마음을 다잡고 공부를 시작했어요.", "type": "ext"}, {"kr": "용기를 북돋우다 / 편을 들다", "vi": "Tiếp thêm dũng khí / Bênh vực", "ex": "부모님이 항상 제 편을 들어 주세요.", "type": "ext"}, {"kr": "하마터면 / 깜빡하다", "vi": "Suýt chút nữa thì / Quên bẵng đi", "ex": "하마터면 지갑을 두고 내릴 뻔했어요.", "type": "ext"}], "grammars": [{"id": "2B-14-1", "code": "-(으)ㄹ 뻔하다", "meaning": "Suýt nữa thì...", "exampleKr": "늦잠을 자서 비행기를 놓칠 뻔했어요.", "exampleVi": "Vì ngủ dậy muộn nên tôi suýt nữa thì lỡ chuyến bay."}, {"id": "2B-14-2", "code": "-는 바람에", "meaning": "Tại vì... nên... (kết quả tiêu cực).", "exampleKr": "비가 오는 바람에 소풍을 못 갔어요.", "exampleVi": "Tại trời mưa nên chúng tôi không đi dã ngoại được."}, {"id": "2B-14-3", "code": "-아/어 버리다", "meaning": "Làm mất tiêu, làm xong hết.", "exampleKr": "지갑을 잃어버려서 돈이 하나도 없어요.", "exampleVi": "Vì làm mất tiêu cái ví nên tôi chẳng còn đồng nào."}]}, {"id": "2B-15", "num": 15, "book": "2B", "title": "Bài 15: Truyền thống & Lễ hội", "krTitle": "설날에는 밥 대신 떡국을 먹어요", "vocab": [{"kr": "명절 / 설날 / 추석", "vi": "Ngày lễ lớn / Tết Nguyên Đán / Trung Thu", "ex": "설날과 추석은 한국의 큰 명절이에요.", "type": "core"}, {"kr": "한복 / 세배하다 / 세뱃돈", "vi": "Hanbok / Lạy chúc Tết / Tiền lì xì", "ex": "어른들께 세배를 드리고 세뱃돈을 받았어요.", "type": "core"}, {"kr": "떡국 / 송편", "vi": "Canh bánh gạo / Bánh trung thu", "ex": "설날 아침에 떡국을 먹어요.", "type": "core"}, {"kr": "차례를 지내다 / 보름달", "vi": "Cúng tổ tiên / Trăng rằm", "ex": "추석 밤에 보름달을 보며 소원을 빌었어요.", "type": "core"}, {"kr": "세시 풍속", "vi": "Phong tục theo mùa/lễ tiết", "ex": "한국의 세시 풍속에 대해 배웠어요.", "type": "ext"}, {"kr": "성묘를 가다 / 벌초를 하다", "vi": "Đi tảo mộ / Cắt cỏ dọn mộ", "ex": "추석 전에 조상님 묘에 벌초를 해요.", "type": "ext"}, {"kr": "차례상을 차리다 / 전을 부치다", "vi": "Bày mâm cúng / Rán bánh xèo lễ", "ex": "명절에는 온 가족이 모여 전을 부쳐요.", "type": "ext"}, {"kr": "복주머니 / 덕담을 나누다", "vi": "Túi phúc / Trao lời chúc tốt đẹp", "ex": "새해에는 서로 덕담을 나누어요.", "type": "ext"}, {"kr": "씨름 / 그네뛰기 / 널뛰기", "vi": "Đấu vật / Đánh đu / Nhảy bập bênh", "ex": "명절에 전통 놀이를 즐겼어요.", "type": "ext"}, {"kr": "대보름 / 오곡밥 / 부럼을 깨다", "vi": "Rằm tháng Giêng / Cơm ngũ cốc / Cắn hạt cứng", "ex": "정월 대보름에는 오곡밥을 먹어요.", "type": "ext"}], "grammars": [{"id": "2B-15-1", "code": "-다고 하다 (Gián tiếp trần thuật)", "meaning": "Nghe nói là, bảo là...", "exampleKr": "한국에서는 설날에 떡국을 먹는다고 해요.", "exampleVi": "Nghe nói ở Hàn Quốc vào ngày Tết người ta ăn canh bánh gạo."}, {"id": "2B-15-2", "code": "-(으)라고 하다 (Gián tiếp mệnh lệnh)", "meaning": "Bảo là hãy làm gì...", "exampleKr": "어머니께서 일찍 오라고 하셨어요.", "exampleVi": "Mẹ bảo là hãy về sớm."}, {"id": "2B-15-3", "code": "-자고 하다 (Gián tiếp thỉnh dụ)", "meaning": "Rủ là cùng làm gì...", "exampleKr": "친구가 같이 한복을 입자고 했어요.", "exampleVi": "Bạn tôi rủ là cùng mặc Hanbok."}]}, {"id": "2B-16", "num": 16, "book": "2B", "title": "Bài 16: Đời sống văn hóa", "krTitle": "문화생활을 즐겨요", "vocab": [{"kr": "문화생활", "vi": "Đời sống văn hóa", "ex": "주말마다 다양한 문화생활을 즐겨요.", "type": "core"}, {"kr": "영화관 / 공연장", "vi": "Rạp chiếu phim / Nhà hát", "ex": "공연장 안에서는 휴대폰을 꺼야 해요.", "type": "core"}, {"kr": "미술관 / 박물관", "vi": "Bảo tàng mỹ thuật / Bảo tàng lịch sử", "ex": "국립중앙박물관에 가 봤어요.", "type": "core"}, {"kr": "예매하다 / 매진되다", "vi": "Đặt vé trước / Bán hết vé", "ex": "콘서트 표가 벌써 매진되었어요.", "type": "core"}, {"kr": "감동적이다 / 인상적이다", "vi": "Cảm động / Ấn tượng", "ex": "영화 내용이 정말 감동적이었어요.", "type": "core"}, {"kr": "독립 영화 / 개봉하다 / 상영하다", "vi": "Phim độc lập / Công chiếu / Chiếu phim", "ex": "다음 주에 새 영화가 개봉해요.", "type": "ext"}, {"kr": "관람하다 / 예매율 / 관객 수", "vi": "Xem thưởng lãm / Tỷ lệ đặt vé / Số khán giả", "ex": "이 영화는 예매율 1위를 기록했어요.", "type": "ext"}, {"kr": "평점 / 후기 (리뷰)", "vi": "Điểm đánh giá / Đánh giá sau khi xem", "ex": "평점이 좋아서 영화를 보러 갔어요.", "type": "ext"}, {"kr": "명장면 / 명대사", "vi": "Cảnh quay kinh điển / Lời thoại kinh điển", "ex": "그 드라마의 명대사가 아직도 기억나요.", "type": "ext"}, {"kr": "출연하다 / 연출하다 / 무대 인사", "vi": "Tham gia diễn / Đạo diễn / Chào khán giả", "ex": "주연 배우들이 무대 인사를 했어요.", "type": "ext"}], "grammars": [{"id": "2B-16-1", "code": "-냐고 하다 (Gián tiếp nghi vấn)", "meaning": "Hỏi là...", "exampleKr": "친구가 표를 예매했냐고 물어봤어요.", "exampleVi": "Bạn tôi hỏi là đã đặt vé trước chưa."}, {"id": "2B-16-2", "code": "-는 길이다", "meaning": "Đang trên đường đi đâu/làm gì.", "exampleKr": "지금 공연장에 가는 길이에요.", "exampleVi": "Bây giờ tôi đang trên đường đến nhà hát."}, {"id": "2B-16-3", "code": "-만에", "meaning": "Sau bao lâu thời gian.", "exampleKr": "1년 만에 영화관에 갔어요.", "exampleVi": "Sau 1 năm tôi mới lại đi rạp chiếu phim."}]}, {"id": "2B-17", "num": 17, "book": "2B", "title": "Bài 17: Tính cách & Ngoại hình", "krTitle": "저는 좀 조용한 편이에요", "vocab": [{"kr": "인상 / 첫인상", "vi": "Ấn tượng / Ấn tượng đầu tiên", "ex": "웃는 모습이 인상이 아주 좋아요.", "type": "core"}, {"kr": "날씬하다 / 통통하다", "vi": "Thon thả / Mũm mĩm", "ex": "운동을 열심히 해서 몸매가 날씬해요.", "type": "core"}, {"kr": "잘생기다 / 예쁘다", "vi": "Đẹp trai / Xinh đẹp", "ex": "눈이 크고 웃는 얼굴이 예뻐요.", "type": "core"}, {"kr": "솔직하다 / 배려심이 많다", "vi": "Thẳng thắn / Biết quan tâm", "ex": "다른 사람을 잘 도와주는 배려심이 많은 사람이에요.", "type": "core"}, {"kr": "체격 / 근육질 / 호리호리하다", "vi": "Vóc dáng / Cơ bắp / Mảnh khảnh", "ex": "운동을 많이 해서 체격이 아주 좋아요.", "type": "ext"}, {"kr": "듬직하다 / 세련되다 / 촌스럽다", "vi": "Vững chãi / Sành điệu / Quê mùa", "ex": "옷차림이 아주 세련됐어요.", "type": "ext"}, {"kr": "눈웃음을 짓다 / 보조개가 있다", "vi": "Cười tít mắt / Có má lúm đồng tiền", "ex": "웃을 때 보조개가 들어가서 귀여워요.", "type": "ext"}, {"kr": "쌍꺼풀이 있다 / 곱슬머리", "vi": "Có mắt hai mí / Tóc xoăn", "ex": "자연스러운 곱슬머리가 매력적이에요.", "type": "ext"}, {"kr": "눈치가 빠르다 / 입이 무겁다", "vi": "Nhanh ý / Kín miệng", "ex": "입이 무거워서 비밀을 잘 지켜 줘요.", "type": "ext"}, {"kr": "손이 크다 / 발이 넓다", "vi": "Hào phóng / Quan hệ rộng", "ex": "발이 넓어서 아는 사람이 정말 많아요.", "type": "ext"}], "grammars": [{"id": "2B-17-1", "code": "-아/어 보이다", "meaning": "Trông có vẻ...", "exampleKr": "오늘 기분이 아주 좋아 보이네요.", "exampleVi": "Hôm nay trông tâm trạng bạn rất tốt đấy."}, {"id": "2B-17-2", "code": "-(으)ㄴ 편이다", "meaning": "Thuộc diện, tương đối là...", "exampleKr": "저는 좀 조용한 편이에요.", "exampleVi": "Tôi thuộc tuýp người hơi trầm tính."}, {"id": "2B-17-3", "code": "-게", "meaning": "Một cách... (trạng từ hóa tính từ).", "exampleKr": "머리를 짧게 잘랐어요.", "exampleVi": "Tôi đã cắt tóc ngắn."}]}, {"id": "2B-18", "num": 18, "book": "2B", "title": "Bài 18: Kỷ niệm & Tương lai", "krTitle": "한국에 온 지 벌써 6개월이 되었어요", "vocab": [{"kr": "추억 / 기억", "vi": "Kỷ niệm / Ký ức", "ex": "친구들과 함께 좋은 추억을 많이 만들었어요.", "type": "core"}, {"kr": "졸업하다 / 입학하다", "vi": "Tốt nghiệp / Nhập học", "ex": "다음 달에 대학교를 졸업해요.", "type": "core"}, {"kr": "미래 / 꿈 / 계획 / 목표", "vi": "Tương lai / Ước mơ / Kế hoạch / Mục tiêu", "ex": "밝은 미래를 위해 열심히 준비해요.", "type": "core"}, {"kr": "노력하다 / 성공하다", "vi": "Nỗ lực / Thành công", "ex": "꿈을 이루기 위해 매일 노력해요.", "type": "core"}, {"kr": "학창 시절 / 어린 시절", "vi": "Thời học sinh sinh viên / Thời thơ ấu", "ex": "학창 시절의 추억이 가장 기억에 남아요.", "type": "ext"}, {"kr": "은사님 / 졸업 앨범 / 사진첩", "vi": "Thầy cô giáo cũ / Kỷ yếu / Album ảnh", "ex": "스승의 날에 은사님을 찾아뵈었어요.", "type": "ext"}, {"kr": "빛바랜 사진 / 생생하다 / 아련하다", "vi": "Ảnh phai màu / Sống động / Man mác", "ex": "그날의 기억이 아직도 생생해요.", "type": "ext"}, {"kr": "세월이 흐르다 / 철이 들다", "vi": "Thời gian trôi qua / Trưởng thành", "ex": "나이가 들면서 이제 조금 철이 든 것 같아요.", "type": "ext"}, {"kr": "진로 / 포부", "vi": "Con đường sự nghiệp / Hoài bão", "ex": "졸업 후 진로에 대해 진지하게 고민했어요.", "type": "ext"}, {"kr": "한발 다가서다 / 후회 없는 선택", "vi": "Tiến thêm một bước / Lựa chọn không hối tiếc", "ex": "꿈을 향해 한발 더 다가섰어요.", "type": "ext"}], "grammars": [{"id": "2B-18-1", "code": "-던 / -았/었던", "meaning": "Đã từng... (hồi tưởng quá khứ).", "exampleKr": "자주 가던 카페가 없어졌어요.", "exampleVi": "Quán cà phê tôi từng hay đến đã biến mất rồi."}, {"id": "2B-18-2", "code": "-(으)ㄹ 테니까", "meaning": "Chắc là... nên...", "exampleKr": "열심히 노력했으니까 꼭 성공할 거예요.", "exampleVi": "Vì bạn đã nỗ lực chăm chỉ nên chắc chắn sẽ thành công."}, {"id": "2B-18-3", "code": "-았/었으면 좋겠다", "meaning": "Ước gì, nếu mà... thì tốt biết mấy.", "exampleKr": "앞으로도 좋은 추억이 많았으면 좋겠어요.", "exampleVi": "Mong là sau này cũng sẽ có nhiều kỷ niệm đẹp."}]}, {"id": "3A-1", "num": 1, "book": "3A", "title": "Bài 1: Đời sống đại học", "krTitle": "신입생 환영회를 한다고 해요", "vocab": [{"kr": "입학식 / 오리엔테이션 / 졸업식", "vi": "Lễ nhập học / Định hướng / Lễ tốt nghiệp", "ex": "내일 대학교 입학식에 참석해요.", "type": "core"}, {"kr": "신입생 환영회 / 동아리 / 축제", "vi": "Tiệc chào đón tân SV / CLB / Lễ hội", "ex": "이번 주 금요일에 신입생 환영회를 해요.", "type": "core"}, {"kr": "강의 / 과목 / 전공 / 성적 / 학점", "vi": "Bài giảng / Môn học / Chuyên ngành / Điểm / Tín chỉ", "ex": "이번 학기에는 전공 과목을 많이 들어요.", "type": "core"}, {"kr": "장학금 / 지원하다 / 합격하다", "vi": "Học bổng / Ứng tuyển / Thi đỗ", "ex": "성적이 좋아서 장학금을 신청했어요.", "type": "core"}, {"kr": "학기 / 방학 / 계절학기", "vi": "Học kỳ / Kỳ nghỉ / Học kỳ hè (đông)", "ex": "방학 동안 계절학기를 들을 거예요.", "type": "ext"}, {"kr": "복학하다 / 휴학하다 / 자퇴하다", "vi": "Nhập học lại / Bảo lưu / Thôi học", "ex": "군대를 제대하고 이번 학기에 복학했어요.", "type": "ext"}, {"kr": "재수강하다 / 학점이 나오다", "vi": "Học lại cải thiện / Có điểm tổng kết", "ex": "성적이 안 좋아서 그 과목을 재수강했어요.", "type": "ext"}, {"kr": "출석하다 / 결석하다", "vi": "Có mặt (điểm danh) / Vắng mặt", "ex": "아파서 어제 수업에 결석했어요.", "type": "ext"}, {"kr": "학식 (학생 식당) / 동아리방", "vi": "Nhà ăn sinh viên / Phòng CLB", "ex": "점심시간에 친구들과 학식을 먹었어요.", "type": "ext"}, {"kr": "대동제 / MT (Membership Training)", "vi": "Lễ hội trường ĐH / Chuyến đi gắn kết", "ex": "학과 친구들과 1박 2일로 MT를 갔어요.", "type": "ext"}, {"kr": "인맥을 넓히다 / 유익하다 / 보람차다", "vi": "Mở rộng quan hệ / Bổ ích / Đầy ý nghĩa", "ex": "동아리 활동을 하면서 인맥을 넓혔어요.", "type": "ext"}], "grammars": [{"id": "3A-1-1", "code": "A-(으)ㄴ/V-는/(으)ㄹ N", "meaning": "Định ngữ bổ nghĩa cho danh từ phía sau.", "exampleKr": "어제 본 영화가 재미있었어요.", "exampleVi": "Bộ phim tôi xem hôm qua rất hay."}, {"id": "3A-1-2", "code": "V-는 길에 / N 길에", "meaning": "Trên đường làm gì / đi đâu đó.", "exampleKr": "집에 가는 길에 빵을 샀어요.", "exampleVi": "Trên đường về nhà tôi đã mua bánh mì."}, {"id": "3A-1-3", "code": "A-다(고) / V-ㄴ/는다(고) / N(이)라고 하다", "meaning": "Gián tiếp trần thuật: Nghe nói là, bảo là...", "exampleKr": "내일 비가 온다고 해요.", "exampleVi": "Nghe nói ngày mai trời mưa."}, {"id": "3A-1-4", "code": "V-(으)라고 하다", "meaning": "Gián tiếp mệnh lệnh: Bảo ai đó hãy làm gì.", "exampleKr": "선생님이 숙제를 꼭 하라고 하셨어요.", "exampleVi": "Giáo viên bảo nhất định phải làm bài tập."}]}, {"id": "3A-2", "num": 2, "book": "3A", "title": "Bài 2: Thói quen & Phàn nàn", "krTitle": "방을 바꿔 달라고 해 봐", "vocab": [{"kr": "손톱을 깨물다 / 다리를 떨다", "vi": "Cắn móng tay / Rung đùi", "ex": "긴장하면 손톱을 깨무는 버릇이 있어요.", "type": "core"}, {"kr": "코를 골다 / 잠꼬대를 하다 / 이를 갈다", "vi": "Ngáy / Nói mớ / Nghiến răng", "ex": "룸메이트가 밤마다 코를 심하게 골아요.", "type": "core"}, {"kr": "한숨을 쉬다 / 머리를 긁다 / 다리를 꼬다", "vi": "Thở dài / Gãi đầu / Vắt chéo chân", "ex": "걱정이 있는지 자꾸 한숨을 쉬네요.", "type": "core"}, {"kr": "불평을 하다 / 잔소리를 하다 / 야단을 치다", "vi": "Phàn nàn / Cằn nhằn / Mắng", "ex": "지각을 해서 선생님께 야단을 맞았어요.", "type": "core"}, {"kr": "습관이 들다 / 습관을 버리다", "vi": "Hình thành thói quen / Bỏ thói quen", "ex": "일찍 일어나는 좋은 습관이 들었어요.", "type": "ext"}, {"kr": "중독되다 / 게으름을 피우다 / 미루다", "vi": "Bị nghiện / Lười biếng / Trì hoãn", "ex": "해야 할 일을 내일로 미루지 마세요.", "type": "ext"}, {"kr": "눈치를 보다 / 짜증을 내다", "vi": "Nhìn sắc mặt dò xét / Nổi cáu", "ex": "화난 상사의 눈치를 보느라 힘들었어요.", "type": "ext"}, {"kr": "참다 / 견디다 / 양보하다 / 배려하다", "vi": "Nhịn / Chịu đựng / Nhường nhịn / Quan tâm", "ex": "서로 조금씩 양보하고 배려해야 해요.", "type": "ext"}, {"kr": "갈등이 생기다 / 해결하다 / 공감하다", "vi": "Nảy sinh mâu thuẫn / Giải quyết / Đồng cảm", "ex": "대화를 통해 친구와의 갈등을 해결했어요.", "type": "ext"}, {"kr": "작심삼일 (Thành ngữ)", "vi": "Quyết tâm ba ngày (cả thèm chóng chán)", "ex": "다이어트 결심이 늘 작심삼일로 끝나요.", "type": "ext"}, {"kr": "세 살 버릇 여든까지 간다 (Tục ngữ)", "vi": "Thói quen từ 3 tuổi theo đến tận 80 tuổi", "ex": "세 살 버릇 여든까지 간다고 하니 어릴 때 습관이 중요해요.", "type": "ext"}], "grammars": [{"id": "3A-2-1", "code": "A/V-잖아(요), N(이)잖아(요)", "meaning": "Chẳng phải là... sao (nhắc lại điều đã biết).", "exampleKr": "내일 시험이 있잖아요. 빨리 공부하세요.", "exampleVi": "Ngày mai chẳng phải có kỳ thi sao. Mau học bài đi."}, {"id": "3A-2-2", "code": "V-아/어 달라고 하다", "meaning": "Gián tiếp nhờ vả: Bảo/nhờ ai làm gì cho mình.", "exampleKr": "친구에게 사진을 찍어 달라고 했어요.", "exampleVi": "Tôi đã nhờ bạn chụp ảnh giúp mình."}, {"id": "3A-2-3", "code": "V-자고 하다", "meaning": "Gián tiếp rủ rê: Rủ/đề nghị cùng làm gì.", "exampleKr": "동생이 같이 영화를 보자고 했어요.", "exampleVi": "Em tôi rủ cùng đi xem phim."}, {"id": "3A-2-4", "code": "A-냐고 / V-느냐고 / N(이)냐고 하다", "meaning": "Gián tiếp nghi vấn: Hỏi là...", "exampleKr": "친구가 저에게 몇 시에 만나느냐고 했어요.", "exampleVi": "Bạn hỏi tôi mấy giờ gặp nhau."}]}, {"id": "3A-3", "num": 3, "book": "3A", "title": "Bài 3: Thời tiết & Thiên tai", "krTitle": "비가 이렇게 많이 올 줄 몰랐어요", "vocab": [{"kr": "소나기 / 폭우 / 폭설 / 태풍", "vi": "Mưa rào / Mưa bão / Tuyết dày / Bão", "ex": "갑자기 소나기가 내려서 비를 맞았어요.", "type": "core"}, {"kr": "홍수 / 가뭄 / 안개 / 천둥 / 번개", "vi": "Lũ lụt / Hạn hán / Sương mù / Sấm / Chớp", "ex": "어젯밤에 천둥이 치고 번개가 쳤어요.", "type": "core"}, {"kr": "쓰러지다 / 부서지다 / 무너지다", "vi": "Đổ rạp / Vỡ hư hại / Sụp đổ", "ex": "태풍 때문에 가로수가 쓰러졌어요.", "type": "core"}, {"kr": "기상청 / 일교차", "vi": "Cục khí tượng / Chênh lệch nhiệt độ ngày đêm", "ex": "환절기에는 일교차가 크니 감기 조심하세요.", "type": "ext"}, {"kr": "한파 / 폭염 / 열대야", "vi": "Rét đậm / Nắng nóng gay gắt / Đêm nhiệt đới", "ex": "여름밤 열대야 때문에 잠을 설쳤어요.", "type": "ext"}, {"kr": "가랑비 / 여우비 / 우박", "vi": "Mưa bụi / Mưa bóng mây / Mưa đá", "ex": "햇빛이 나는데 잠깐 여우비가 내렸어요.", "type": "ext"}, {"kr": "강풍이 불다 / 산사태 / 침수되다", "vi": "Gió giật mạnh / Sạt lở đất / Bị ngập lụt", "ex": "폭우로 인해 도로와 주택이 침수되었어요.", "type": "ext"}, {"kr": "대피하다 / 복구하다", "vi": "Sơ tán, lánh nạn / Khôi phục, khắc phục", "ex": "태풍 피해를 입은 지역을 빨리 복구해야 해요.", "type": "ext"}], "grammars": [{"id": "3A-3-1", "code": "V-다가", "meaning": "Đang làm hành động A thì chuyển sang hành động B.", "exampleKr": "공부를 하다가 잠이 들었어요.", "exampleVi": "Đang học bài thì tôi ngủ quên mất."}, {"id": "3A-3-2", "code": "A-(으)ㄴ/V-는/(으)ㄹ 줄 알다/모르다", "meaning": "Nghĩ là / Không ngờ là...", "exampleKr": "비가 이렇게 많이 올 줄 몰랐어요.", "exampleVi": "Tôi không ngờ mưa lại rơi nhiều thế này."}, {"id": "3A-3-3", "code": "A-아/어 보이다", "meaning": "Trông có vẻ, nhìn có vẻ.", "exampleKr": "오늘 피곤해 보여요.", "exampleVi": "Hôm nay trông bạn có vẻ mệt."}, {"id": "3A-3-4", "code": "A-아/어지다", "meaning": "Trở nên, trở thành.", "exampleKr": "날씨가 갑자기 추워졌어요.", "exampleVi": "Thời tiết đột nhiên trở lạnh."}]}, {"id": "3A-4", "num": 4, "book": "3A", "title": "Bài 4: Ẩm thực & Nấu nướng", "krTitle": "먹어 보니까 맛있던데요", "vocab": [{"kr": "간장 / 고추장 / 설탕 / 참기름 / 후추", "vi": "Nước tương / Tương ớt / Đường / Dầu mè / Tiêu", "ex": "비빔밥에 고추장과 참기름을 넣으세요.", "type": "core"}, {"kr": "다듬다 / 썰다 / 다지다 / 섞다 / 젓다", "vi": "Nhặt sơ chế / Thái / Băm / Trộn / Khuấy", "ex": "마늘을 잘게 다져서 양념에 넣었어요.", "type": "core"}, {"kr": "볶다 / 찌다 / 튀기다 / 삶다 / 부치다 / 굽다", "vi": "Xào / Hấp / Chiên / Luộc / Áp chảo / Nướng", "ex": "비 오는 날에는 파전을 부쳐 먹어요.", "type": "core"}, {"kr": "조리법 (레시피) / 식재료 / 손질하다", "vi": "Công thức nấu ăn / Nguyên liệu / Sơ chế", "ex": "인터넷에서 떡볶이 조리법을 찾아봤어요.", "type": "ext"}, {"kr": "껍질을 벗기다 / 씨를 빼다 / 채를 썰다", "vi": "Gọt vỏ / Bỏ hạt / Thái chỉ", "ex": "감자 껍질을 벗기고 얇게 채를 썰었어요.", "type": "ext"}, {"kr": "간을 맞추다 / 불을 줄이다", "vi": "Nêm nếm vừa ăn / Giảm lửa", "ex": "소금으로 국의 간을 맞추세요.", "type": "ext"}, {"kr": "뚜껑을 덮다 / 식히다 / 데우다", "vi": "Đậy nắp / Làm nguội / Hâm nóng", "ex": "식은 음식을 전자레인지에 데웠어요.", "type": "ext"}, {"kr": "유통기한 / 상하다 / 썩다", "vi": "Hạn sử dụng / Bị ôi thiu / Bị thối hỏng", "ex": "유통기한이 지나서 우유가 상했어요.", "type": "ext"}, {"kr": "입맛이 까다롭다 / 입이 짧다", "vi": "Kén ăn, khó tính / Ăn ít, kén ăn", "ex": "동생은 입이 짧아서 음식을 조금밖에 안 먹어요.", "type": "ext"}, {"kr": "손이 크다 (Quán dụng ngữ)", "vi": "Hào phóng, nấu ăn làm rất nhiều", "ex": "어머니는 손이 크셔서 항상 음식을 많이 하세요.", "type": "ext"}], "grammars": [{"id": "3A-4-1", "code": "V-(으)ㄹ 때", "meaning": "Khi làm gì đó (thời điểm).", "exampleKr": "밥을 먹을 때 이야기하지 마세요.", "exampleVi": "Khi ăn cơm đừng nói chuyện."}, {"id": "3A-4-2", "code": "V-아/어 보다", "meaning": "Thử làm gì đó (trải nghiệm).", "exampleKr": "이 김치를 한번 먹어 보세요.", "exampleVi": "Hãy ăn thử món kim chi này xem."}, {"id": "3A-4-3", "code": "A/V-던데요, N(이)던데요", "meaning": "Thấy là... (hồi tưởng trải nghiệm thực tế).", "exampleKr": "그 식당 음식이 아주 맛있던데요.", "exampleVi": "Tôi ăn thử rồi, đồ ăn quán đó ngon lắm đấy."}, {"id": "3A-4-4", "code": "V-는 동안(에) / N 동안(에)", "meaning": "Trong khoảng thời gian làm gì.", "exampleKr": "방학 동안에 아르바이트를 했어요.", "exampleVi": "Trong kỳ nghỉ tôi đã đi làm thêm."}]}, {"id": "3A-5", "num": 5, "book": "3A", "title": "Bài 5: Mua sắm & Thanh toán", "krTitle": "입어 보고 살걸 그랬어요", "vocab": [{"kr": "딱 맞다 / 꽉 끼다 / 적당하다 / 헐렁하다", "vi": "Vừa khít / Bó sát / Vừa vặn / Rộng thùng thình", "ex": "바지가 너무 꽉 끼어서 불편해요.", "type": "core"}, {"kr": "품이 크다 / 통이 넓다 / 굽이 높다", "vi": "Rộng ngang / Ống rộng / Gót cao", "ex": "굽이 높은 구두를 신었더니 발이 아파요.", "type": "core"}, {"kr": "할인 / 배송비 / 일시불 / 할부 / 반품하다", "vi": "Giảm giá / Phí ship / Trả 1 lần / Trả góp / Trả hàng", "ex": "비싼 가전제품은 3개월 할부로 결제해요.", "type": "core"}, {"kr": "소비자 / 판매자 / 가성비가 좋다", "vi": "Người tiêu dùng / Người bán / Ngon-bổ-rẻ", "ex": "이 제품은 가격에 비해 가성비가 아주 좋아요.", "type": "ext"}, {"kr": "품질이 좋다 / 유행에 민감하다", "vi": "Chất lượng tốt / Nhạy bén xu hướng", "ex": "젊은 사람들은 유행에 민감한 편이에요.", "type": "ext"}, {"kr": "단골가게 / 흥정하다 / 깎아 주다", "vi": "Quán quen / Mặc cả / Giảm giá cho", "ex": "단골가게라서 주인아저씨가 값을 깎아 주셨어요.", "type": "ext"}, {"kr": "재고가 있다 / 없다", "vi": "Còn hàng tồn / Hết hàng tồn", "ex": "죄송하지만 그 색상은 현재 재고가 없습니다.", "type": "ext"}, {"kr": "중고 물품 / 벼룩시장", "vi": "Đồ cũ / Chợ trời đồ cũ", "ex": "안 쓰는 물건은 벼룩시장에서 팔았어요.", "type": "ext"}, {"kr": "합리적인 소비 / 과소비하다 / 사치", "vi": "Tiêu dùng hợp lý / Tiêu quá mức / Xa hoa", "ex": "충동구매를 줄이고 합리적인 소비를 해야 해요.", "type": "ext"}, {"kr": "그림의 떡 (Tục ngữ)", "vi": "Bánh vẽ (thứ đẹp nhưng không thể có được)", "ex": "돈이 없어서 비싼 자동차는 나에게 그림의 떡이에요.", "type": "ext"}], "grammars": [{"id": "3A-5-1", "code": "A/V-거든요, N(이)거든요", "meaning": "Là vì... (giải thích lý do).", "exampleKr": "이 옷을 샀어요. 디자인이 예쁘거든요.", "exampleVi": "Tôi đã mua chiếc áo này. Vì thiết kế của nó đẹp mà."}, {"id": "3A-5-2", "code": "V-(으)ㄹ걸 그랬다", "meaning": "Biết thế đã... (hối tiếc quá khứ).", "exampleKr": "우산을 가지고 올걸 그랬어요.", "exampleVi": "Biết thế tôi đã mang theo ô."}, {"id": "3A-5-3", "code": "V-기 전에 / N 전에", "meaning": "Trước khi làm gì.", "exampleKr": "자기 전에 양치를 해요.", "exampleVi": "Trước khi ngủ tôi đánh răng."}, {"id": "3A-5-4", "code": "V-(으)ㄴ 후에 / N 후에", "meaning": "Sau khi làm gì.", "exampleKr": "수업이 끝난 후에 도서관에 갈 거예요.", "exampleVi": "Sau khi kết thúc tiết học tôi sẽ đến thư viện."}]}, {"id": "3A-6", "num": 6, "book": "3A", "title": "Bài 6: Địa điểm & Cuộc hẹn", "krTitle": "일요일에는 아무 약속도 없어요", "vocab": [{"kr": "한산하다 / 붐비다 / 깔끔하다 / 아늑하다", "vi": "Vắng vẻ / Đông đúc / Gọn gàng / Ấm cúng", "ex": "이 카페는 조용하고 아늑해서 공부하기 좋아요.", "type": "core"}, {"kr": "가격이 저렴하다 / 재료가 신선하다", "vi": "Giá phải chăng / Nguyên liệu tươi ngon", "ex": "학생 식당은 가격이 저렴하고 메뉴가 다양해요.", "type": "core"}, {"kr": "선약이 있다 / 코앞이다", "vi": "Có hẹn trước / Ngay trước mắt, rất gần", "ex": "시험이 이제 코앞으로 다가왔어요.", "type": "ext"}, {"kr": "바람을 맞다 / 맞히다", "vi": "Bị cho leo cây / Cho người khác leo cây", "ex": "친구가 약속을 잊어버려서 1시간이나 바람을 맞았어요.", "type": "ext"}, {"kr": "한눈에 찾다 / 길을 잃다", "vi": "Tìm ra trong nháy mắt / Bị lạc đường", "ex": "간판이 커서 가게를 한눈에 찾았어요.", "type": "ext"}, {"kr": "지름길 / 막다른 골목", "vi": "Đường tắt / Ngõ cụt", "ex": "지름길로 가면 10분 정도 시간을 아낄 수 있어요.", "type": "ext"}, {"kr": "이정표 / 표지판 / 노선도", "vi": "Cột mốc chỉ đường / Biển báo / Bản đồ tuyến", "ex": "지하철 노선도를 보고 갈아타는 역을 찾았어요.", "type": "ext"}, {"kr": "유턴하다 / 주차하다", "vi": "Quay đầu xe / Đỗ xe", "ex": "다음 사거리에서 유턴해서 직진하세요.", "type": "ext"}, {"kr": "발이 넓다 (Quán dụng ngữ)", "vi": "Giao thiệp rộng, quen biết nhiều", "ex": "민수 씨는 발이 넓어서 모르는 사람이 없어요.", "type": "ext"}], "grammars": [{"id": "3A-6-1", "code": "아무 N + (이)나 / 도", "meaning": "Bất cứ N nào / Không N nào cả.", "exampleKr": "일요일에는 아무 약속도 없어요.", "exampleVi": "Chủ nhật tôi không có bất cứ cuộc hẹn nào."}, {"id": "3A-6-2", "code": "V-(으)ㄹ까 하다", "meaning": "Đang phân vân định làm gì.", "exampleKr": "주말에 친구를 만날까 해요.", "exampleVi": "Cuối tuần tôi đang định gặp bạn."}, {"id": "3A-6-3", "code": "V-(으)러 가다/오다", "meaning": "Đi/đến để làm gì.", "exampleKr": "책을 빌리러 도서관에 갔어요.", "exampleVi": "Tôi đã đến thư viện để mượn sách."}, {"id": "3A-6-4", "code": "V-(으)면서", "meaning": "Vừa... vừa... (đồng thời).", "exampleKr": "음악을 들으면서 운동해요.", "exampleVi": "Tôi vừa nghe nhạc vừa tập thể dục."}]}, {"id": "3A-7", "num": 7, "book": "3A", "title": "Bài 7: Hỏng hóc & Sửa chữa", "krTitle": "껐다가 다시 켜 보세요", "vocab": [{"kr": "탈수가 안 되다 / 액정이 나가다 / 종이가 걸리다", "vi": "Không vắt khô / Hỏng màn hình / Kẹt giấy", "ex": "휴대폰을 떨어뜨려서 액정이 나갔어요.", "type": "core"}, {"kr": "빠뜨리다 / 떨어뜨리다 / 쏟다", "vi": "Làm rơi vào nước / Rơi xuống đất / Làm đổ", "ex": "키보드에 물을 쏟아서 고장이 났어요.", "type": "core"}, {"kr": "전원을 켜다/끄다 / 플러그를 꽂다/빼다", "vi": "Bật/tắt nguồn / Cắm/rút phích cắm", "ex": "외출할 때는 안 쓰는 전자제품 플러그를 빼세요.", "type": "core"}, {"kr": "오작동 / 불량품 / 수명이 다하다", "vi": "Lỗi vận hành / Hàng lỗi / Hết tuổi thọ", "ex": "새로 산 제품이 불량품이라서 교환했어요.", "type": "ext"}, {"kr": "방전되다 / 과열되다 / 누전되다", "vi": "Cạn sạch pin / Bị quá nhiệt / Rò rỉ điện", "ex": "날씨가 너무 추워서 배터리가 금방 방전됐어요.", "type": "ext"}, {"kr": "정전이 되다 / 단수가 되다", "vi": "Bị mất điện / Bị cắt nước", "ex": "태풍 때문에 아파트 전체가 정전이 되었어요.", "type": "ext"}, {"kr": "출장 수리 / 견적을 내다", "vi": "Sửa chữa tận nhà / Báo giá sửa chữa", "ex": "세탁기가 커서 출장 수리를 신청했어요.", "type": "ext"}, {"kr": "콘센트 / 멀티탭 / 조작법", "vi": "Ổ cắm tường / Ổ cắm nối dài / Cách vận hành", "ex": "멀티탭에 플러그를 너무 많이 꽂으면 위험해요.", "type": "ext"}], "grammars": [{"id": "3A-7-1", "code": "V-았/었다가", "meaning": "Làm xong hành động A rồi chuyển sang B.", "exampleKr": "컴퓨터를 껐다가 다시 켜 보세요.", "exampleVi": "Hãy thử tắt máy tính rồi bật lại xem."}, {"id": "3A-7-2", "code": "A/V-(으)면 되다", "meaning": "Chỉ cần... là được.", "exampleKr": "여기에 이름을 쓰면 돼요.", "exampleVi": "Chỉ cần viết tên vào đây là được."}, {"id": "3A-7-3", "code": "V-아/어 놓다 (두다)", "meaning": "Làm sẵn và giữ nguyên trạng thái kết quả.", "exampleKr": "손님이 오기 전에 음식을 만들어 놓았어요.", "exampleVi": "Tôi đã làm sẵn đồ ăn trước khi khách đến."}, {"id": "3A-7-4", "code": "A-(으)ㄴ/V-는 것 같다", "meaning": "Có vẻ như, hình như (phỏng đoán).", "exampleKr": "밖에 비가 오는 것 같아요.", "exampleVi": "Hình như bên ngoài trời đang mưa."}]}, {"id": "3A-8", "num": 8, "book": "3A", "title": "Bài 8: Tai nạn & Sự cố", "krTitle": "교통사고가 났다고요?", "vocab": [{"kr": "과속하다 / 신호를 위반하다 / 음주 운전", "vi": "Chạy quá tốc độ / Vượt đèn / Lái xe say rượu", "ex": "음주 운전은 정말 위험한 범죄예요.", "type": "core"}, {"kr": "갇히다 / 끼이다 / 미끄러지다", "vi": "Bị kẹt nhốt / Bị kẹt cửa / Trượt ngã", "ex": "정전이 되어서 엘리베이터에 갇혔어요.", "type": "core"}, {"kr": "삐다 / 부러지다 / 깁스를 하다 / 꿰매다", "vi": "Bong gân / Gãy xương / Bó bột / Khâu vết thương", "ex": "계단에서 넘어져서 발목을 삐었어요.", "type": "core"}, {"kr": "안전사고 / 추돌 사고 / 보행자", "vi": "Tai nạn an toàn / Đâm liên hoàn / Người đi bộ", "ex": "횡단보도에서는 보행자를 먼저 보호해야 해요.", "type": "ext"}, {"kr": "응급 처치 / 인공호흡 / 붕대를 감다", "vi": "Sơ cứu khẩn cấp / Hô hấp nhân tạo / Băng bó", "ex": "구급차가 오기 전에 응급 처치를 했어요.", "type": "ext"}, {"kr": "진단서 / 보험 처리를 하다 / 합의하다", "vi": "Giấy chẩn đoán / Xử lý bảo hiểm / Hòa giải", "ex": "병원에서 진단서를 발급받아 보험 처리를 했어요.", "type": "ext"}, {"kr": "소화기 / 비상구 / 방심하다", "vi": "Bình chữa cháy / Lối thoát hiểm / Mất cảnh giác", "ex": "잠깐 방심하는 사이에 사고가 날 수 있어요.", "type": "ext"}], "grammars": [{"id": "3A-8-1", "code": "A-다고요? / V-ㄴ/는다고요? / N(이)라고요?", "meaning": "Hả, bảo là... cơ à? (hỏi lại ngạc nhiên).", "exampleKr": "네? 교통사고가 났다고요?", "exampleVi": "Hả? Bạn bảo xảy ra tai nạn giao thông cơ à?"}, {"id": "3A-8-2", "code": "V-(으)려고 하다", "meaning": "Định làm gì (ý định, kế hoạch).", "exampleKr": "내년에 한국에 유학 가려고 해요.", "exampleVi": "Năm sau tôi định đi du học Hàn Quốc."}, {"id": "3A-8-3", "code": "A/V-아서/어서 그런지", "meaning": "Không biết có phải vì... không mà...", "exampleKr": "어제 늦게 자서 그런지 오늘 너무 졸려요.", "exampleVi": "Không biết có phải vì hôm qua ngủ muộn không mà hôm nay buồn ngủ quá."}, {"id": "3A-8-4", "code": "V-는 바람에", "meaning": "Vì/Do... (nguyên nhân dẫn đến kết quả xấu).", "exampleKr": "늦잠을 자는 바람에 지각했어요.", "exampleVi": "Vì ngủ dậy muộn nên tôi đã bị muộn học."}]}, {"id": "3A-9", "num": 9, "book": "3A", "title": "Bài 9: Ngày kỷ niệm & Văn hóa", "krTitle": "한글날에 대해 들어 봤어요?", "vocab": [{"kr": "어린이날 / 어버이날 / 스승의 날", "vi": "Ngày Thiếu nhi / Cha Mẹ / Nhà giáo", "ex": "어버이날에는 부모님께 카네이션을 달아 드려요.", "type": "core"}, {"kr": "한글날 / 광복절 / 개천절 / 삼일절", "vi": "Ngày Hangul / Quốc khánh / Lập quốc / Độc lập 1/3", "ex": "10월 9일은 세종대왕이 한글을 만든 한글날이에요.", "type": "core"}, {"kr": "기념하다 / 독립하다 / 국기를 달다", "vi": "Kỷ niệm / Độc lập / Treo quốc kỳ", "ex": "광복절에는 집집마다 태극기를 달아요.", "type": "core"}, {"kr": "귀성길 / 귀경길 / 정체되다", "vi": "Đường về quê Tết / Đường lên phố / Ùn tắc", "ex": "명절 연휴에는 고속도로가 심하게 정체돼요.", "type": "ext"}, {"kr": "조상 / 후손 / 제사를 지내다 / 제사상", "vi": "Tổ tiên / Con cháu / Cúng giỗ / Bàn thờ cúng", "ex": "명절 아침에 조상님께 차례를 지내요.", "type": "ext"}, {"kr": "강강술래 / 윷놀이", "vi": "Múa vòng tròn Trung thu / Chơi ném gậy Yut", "ex": "추석 밤에 보름달 아래서 강강술래를 해요.", "type": "ext"}, {"kr": "백성 / 과학적이다 / 독창적이다 / 우수성", "vi": "Bách tính / Mang tính khoa học / Độc đáo / Tính ưu việt", "ex": "한글은 배우기 쉽고 매우 과학적인 글자예요.", "type": "ext"}], "grammars": [{"id": "3A-9-1", "code": "N에 대해(서) / N에 대한 N", "meaning": "Về vấn đề/đối tượng gì.", "exampleKr": "한국의 명절에 대해서 발표할 거예요.", "exampleVi": "Tôi sẽ thuyết trình về ngày lễ truyền thống của Hàn Quốc."}, {"id": "3A-9-2", "code": "V-는 대신(에) / N 대신(에)", "meaning": "Thay vì / Bù lại.", "exampleKr": "커피를 마시는 대신에 녹차를 마셨어요.", "exampleVi": "Thay vì uống cà phê, tôi đã uống trà xanh."}, {"id": "3A-9-3", "code": "A/V-(으)ㄹ 뿐만 아니라, N뿐만 아니라", "meaning": "Không những... mà còn...", "exampleKr": "그 사람은 노래를 잘할 뿐만 아니라 춤도 잘 춰요.", "exampleVi": "Người đó không những hát hay mà còn nhảy đẹp nữa."}, {"id": "3A-9-4", "code": "V-기 위해(서) / N을/를 위해(서)", "meaning": "Để / Vì mục đích gì đó.", "exampleKr": "건강을 위해서 매일 운동해요.", "exampleVi": "Tôi tập thể dục mỗi ngày vì sức khỏe."}]}, {"id": "3B-10", "num": 10, "book": "3B", "title": "Bài 10: Tình yêu & Hôn nhân", "krTitle": "결혼하려면 아직 멀었어요", "vocab": [{"kr": "소개팅하다 / 선보다 / 고백하다 / 청혼하다", "vi": "Hẹn qua giới thiệu / Xem mắt / Tỏ tình / Cầu hôn", "ex": "친구 소개로 소개팅을 해서 사귀게 됐어요.", "type": "core"}, {"kr": "성격이 잘 맞다 / 말이 잘 통하다", "vi": "Hợp tính cách / Nói chuyện hợp nhau", "ex": "서로 말이 잘 통해서 시간 가는 줄 몰라요.", "type": "core"}, {"kr": "중매결혼 / 연애결혼 / 청첩장 / 예식장", "vi": "Hôn nhân mai mối / Tự do / Thiệp cưới / Lễ đường", "ex": "다음 달에 결혼하는 친구에게 청첩장을 받았어요.", "type": "core"}, {"kr": "눈이 높다 / 눈에 콩깍지가 씌다", "vi": "Kén chọn / Yêu mù quáng thấy gì cũng đẹp", "ex": "사랑에 빠지면 눈에 콩깍지가 씌기 마련이에요.", "type": "ext"}, {"kr": "밀당을 하다 / 권태기", "vi": "Kéo đẩy tình yêu / Giai đoạn chán nản", "ex": "오래 사귀다 보면 권태기가 올 수도 있어요.", "type": "ext"}, {"kr": "피로연 / 웨딩드레스 / 턱시도 / 부케", "vi": "Tiệc chiêu đãi / Váy cưới / Lễ phục / Hoa cưới", "ex": "결혼식에서 친한 친구의 부케를 받았어요.", "type": "ext"}, {"kr": "혼수 / 예물 / 예단 / 상견례", "vi": "Đồ sắm nhà mới / Quà đính hôn / Lễ vật / Gặp mặt 2 họ", "ex": "결혼 날짜를 잡기 전에 양가 부모님 상견례를 했어요.", "type": "ext"}, {"kr": "맞벌이 부부 / 전업주부 / 시댁 / 처가", "vi": "Vợ chồng cùng đi làm / Nội trợ / Nhà chồng / Nhà vợ", "ex": "요즘은 결혼 후에도 일하는 맞벌이 부부가 많아요.", "type": "ext"}, {"kr": "부부 싸움은 칼로 물 베기 (Tục ngữ)", "vi": "Vợ chồng cãi nhau như lấy dao chém nước", "ex": "부부 싸움은 칼로 물 베기라고 하니까 금방 화해할 거예요.", "type": "ext"}], "grammars": [{"id": "3B-10-1", "code": "V-(으)려면", "meaning": "Nếu định làm gì / Muốn làm gì thì...", "exampleKr": "한국 회사에 취직하려면 한국어를 잘해야 돼요.", "exampleVi": "Nếu muốn xin việc vào công ty Hàn Quốc thì phải giỏi tiếng Hàn."}, {"id": "3B-10-2", "code": "A-(으)ㄴ/V-는 편이다", "meaning": "Thuộc diện, thuộc tuýp, tương đối.", "exampleKr": "저는 음식을 가리지 않고 잘 먹는 편이에요.", "exampleVi": "Tôi thuộc tuýp ăn uống dễ tính, không kén chọn."}, {"id": "3B-10-3", "code": "N(이)라도", "meaning": "Dù chỉ là / Ít nhất thì cũng.", "exampleKr": "밥 먹을 시간이 없으면 빵이라도 드세요.", "exampleVi": "Nếu không có thời gian ăn cơm thì ăn tạm bánh mì đi."}, {"id": "3B-10-4", "code": "V-는 게 어때요? / A-(으)ㄴ 게 어때요?", "meaning": "Làm gì đó thì thế nào? (gợi ý).", "exampleKr": "피곤하면 좀 쉬는 게 어때요?", "exampleVi": "Nếu mệt thì nghỉ ngơi một chút xem sao?"}]}, {"id": "3B-11", "num": 11, "book": "3B", "title": "Bài 11: Công việc & Nơi làm việc", "krTitle": "언제든지 일할 수 있어요", "vocab": [{"kr": "시급 / 업무 / 성실하다 / 대인 관계", "vi": "Lương giờ / Nghiệp vụ / Chăm chỉ / Quan hệ xã hội", "ex": "무슨 일이든지 성실하게 하는 직원을 좋아해요.", "type": "core"}, {"kr": "부장 / 과장 / 대리 / 직장 상사 / 동료", "vi": "Trưởng phòng / Phó phòng / Trợ lý / Cấp trên / Đồng nghiệp", "ex": "직장 동료들과 사이좋게 지내는 게 중요해요.", "type": "core"}, {"kr": "채용 공고 / 서류 전형 / 적성 검사", "vi": "Thông báo tuyển dụng / Xét hồ sơ / Kiểm tra năng khiếu", "ex": "서류 전형에 합격해서 다음 주에 면접을 봐요.", "type": "ext"}, {"kr": "스펙을 쌓다 / 경력 사원", "vi": "Tích lũy hồ sơ năng lực / Nhân viên kinh nghiệm", "ex": "취업을 위해 자격증을 따면서 스펙을 쌓고 있어요.", "type": "ext"}, {"kr": "연차 / 휴가 / 병가 / 사표를 내다", "vi": "Nghỉ phép năm / Kỳ nghỉ / Nghỉ ốm / Nộp đơn nghỉ", "ex": "몸이 너무 아파서 회사에 병가를 냈어요.", "type": "ext"}, {"kr": "보람을 느끼다 / 업무량이 많다", "vi": "Cảm thấy ý nghĩa / Khối lượng công việc nhiều", "ex": "다른 사람을 돕는 일에서 큰 보람을 느껴요.", "type": "ext"}, {"kr": "눈코 뜰 새 없이 바쁘다 (Quán dụng ngữ)", "vi": "Bận tối mắt tối mũi", "ex": "연말이라서 회사 일이 눈코 뜰 새 없이 바빠요.", "type": "ext"}], "grammars": [{"id": "3B-11-1", "code": "언제든지 / 어디든지 / 무엇이든지 / 누구든지", "meaning": "Bất cứ khi nào / đâu / cái gì / ai.", "exampleKr": "도움이 필요하면 언제든지 연락하세요.", "exampleVi": "Nếu cần giúp đỡ hãy liên lạc bất cứ lúc nào."}, {"id": "3B-11-2", "code": "A/V-았/었으면 좋겠다", "meaning": "Ước gì, giá mà...", "exampleKr": "이번 시험에 꼭 합격했으면 좋겠어요.", "exampleVi": "Ước gì kỳ thi lần này tôi nhất định đỗ."}, {"id": "3B-11-3", "code": "V-기 마련이다 / A-(으)ㄴ 법이다", "meaning": "Đương nhiên là, ắt hẳn là...", "exampleKr": "열심히 노력하면 좋은 결과가 있기 마련이에요.", "exampleVi": "Nếu nỗ lực chăm chỉ thì đương nhiên sẽ có kết quả tốt."}, {"id": "3B-11-4", "code": "V-다 보면", "meaning": "Cứ tiếp tục làm gì đó thì...", "exampleKr": "한국 드라마를 자주 보다 보면 듣기 실력이 늘 거예요.", "exampleVi": "Cứ xem phim Hàn thường xuyên thì kỹ năng nghe sẽ tăng lên."}]}, {"id": "3B-12", "num": 12, "book": "3B", "title": "Bài 12: Sức khỏe & Thể dục", "krTitle": "운동을 했더니 몸이 좋아졌어요", "vocab": [{"kr": "목을 돌리다 / 가슴을 펴다 / 팔을 뻗다", "vi": "Xoay cổ / Ưỡn ngực / Duỗi tay", "ex": "양손을 허리에 대고 목을 천천히 돌리세요.", "type": "core"}, {"kr": "숨이 차다 / 쥐가 나다 / 기분이 상쾌하다", "vi": "Hụt hơi / Chuột rút / Sảng khoái", "ex": "준비 운동을 안 하고 수영하다가 쥐가 났어요.", "type": "core"}, {"kr": "유산소 운동 / 근력 운동 / 체력을 기르다", "vi": "Tập cardio / Tập cơ bắp / Tăng thể lực", "ex": "다이어트를 하려면 유산소 운동과 근력 운동을 같이 해야 해요.", "type": "ext"}, {"kr": "혈액 순환이 잘되다 / 신진대사", "vi": "Tuần hoàn máu tốt / Trao đổi chất", "ex": "반신욕을 하면 혈액 순환이 잘되고 피로가 풀려요.", "type": "ext"}, {"kr": "숙면을 취하다 / 불면증", "vi": "Ngủ sâu giấc / Chứng mất ngủ", "ex": "스트레스 때문에 요즘 불면증에 시달리고 있어요.", "type": "ext"}, {"kr": "식단 조절 / 균형 잡힌 식사 / 폭식하다", "vi": "Điều chỉnh thực đơn / Bữa ăn cân bằng / Ăn vô độ", "ex": "건강을 위해 식단 조절을 하면서 운동해요.", "type": "ext"}, {"kr": "예방 접종 / 생활 습관병 / 자세가 구부정하다", "vi": "Tiêm vắc-xin / Bệnh thói quen / Tư thế khom lưng", "ex": "컴퓨터를 오래 봐서 자세가 구부정해졌어요.", "type": "ext"}], "grammars": [{"id": "3B-12-1", "code": "V-았/었더니", "meaning": "Sau khi làm gì đó thì...", "exampleKr": "매일 운동을 했더니 몸이 가벼워졌어요.", "exampleVi": "Sau khi tập thể dục mỗi ngày thì cơ thể tôi đã nhẹ nhõm hơn."}, {"id": "3B-12-2", "code": "A/V-기는 하지만", "meaning": "Tuy là... nhưng mà...", "exampleKr": "이 옷이 예쁘기는 하지만 너무 비싸요.", "exampleVi": "Chiếc áo này tuy đẹp nhưng đắt quá."}, {"id": "3B-12-3", "code": "V-(으)ㄹ 뻔했다", "meaning": "Suýt nữa thì...", "exampleKr": "길이 미끄러워서 넘어질 뻔했어요.", "exampleVi": "Đường trơn nên tôi suýt nữa thì bị ngã."}, {"id": "3B-12-4", "code": "V-는 대로", "meaning": "Ngay sau khi / Theo như...", "exampleKr": "집에 도착하는 대로 전화할게요.", "exampleVi": "Ngay khi về đến nhà tôi sẽ gọi điện."}]}, {"id": "3B-13", "num": 13, "book": "3B", "title": "Bài 13: Trang phục & Buổi tiệc", "krTitle": "지금 입고 있는 양복이 잘 어울려요", "vocab": [{"kr": "집들이 / 돌잔치 / 송년회 / 송별회", "vi": "Tiệc tân gia / Thôi nôi / Tất niên / Chia tay", "ex": "주말에 이사한 친구 집들이에 초대받았어요.", "type": "core"}, {"kr": "차려입다 / 넥타이를 매다 / 반지를 끼다", "vi": "Ăn mặc chỉnh tề / Thắt cà vạt / Đeo nhẫn", "ex": "결혼식에 가려고 양복을 멋지게 차려입었어요.", "type": "core"}, {"kr": "복장 규정 / 유행을 타다 / 무난하다", "vi": "Quy định trang phục / Chạy theo mốt / An toàn dễ mặc", "ex": "검은색 정장은 어디에나 무난하게 어울려요.", "type": "ext"}, {"kr": "고급스럽다 / 유치하다", "vi": "Sang trọng cao cấp / Trẻ con sến súa", "ex": "디자인이 단순하지만 아주 고급스러워 보여요.", "type": "ext"}, {"kr": "저고리 / 치마 / 고름 (Hanbok)", "vi": "Áo khoác ngắn / Váy / Dải nơ buộc Hanbok", "ex": "한복은 저고리와 치마의 색깔 조화가 아름다워요.", "type": "ext"}, {"kr": "조의금 (부의금) / 결혼 피로연", "vi": "Tiền phúng điếu / Tiệc mừng đám cưới", "ex": "장례식장에 갈 때는 검은 옷을 입고 조의금을 준비해요.", "type": "ext"}, {"kr": "옷이 날개다 (Tục ngữ)", "vi": "Người đẹp vì lụa", "ex": "옷이 날개라고 하더니 양복을 입으니까 훨씬 멋있네요.", "type": "ext"}], "grammars": [{"id": "3B-13-1", "code": "V-고 있다 (Trạng thái đang mặc/đeo)", "meaning": "Đang mặc trang phục, đeo phụ kiện lên người.", "exampleKr": "저기 빨간 원피스를 입고 있는 사람이 제 동생이에요.", "exampleVi": "Người đang mặc chiếc váy liền màu đỏ đằng kia là em tôi."}, {"id": "3B-13-2", "code": "A/V-아/어 보이다 & A-(으)ㄴ가 보다/V-나 보다", "meaning": "Trông có vẻ / Hình như, có vẻ như.", "exampleKr": "사람들이 우산을 쓰고 있는 걸 보니까 밖에 비가 오나 봐요.", "exampleVi": "Nhìn mọi người đang che ô thì hình như bên ngoài trời đang mưa."}, {"id": "3B-13-3", "code": "N에 따라(서)", "meaning": "Tùy theo, phụ thuộc vào...", "exampleKr": "계절에 따라서 입는 옷이 달라져요.", "exampleVi": "Tùy theo mùa mà trang phục mặc sẽ khác đi."}, {"id": "3B-13-4", "code": "V-(으)ㄹ 만하다", "meaning": "Đáng để làm gì (xứng đáng trải nghiệm).", "exampleKr": "경주는 한 번쯤 가 볼 만한 곳이에요.", "exampleVi": "Gyeongju là nơi đáng để đi thử ít nhất một lần."}]}, {"id": "3B-14", "num": 14, "book": "3B", "title": "Bài 14: Nỗi nhớ quê & Cuộc sống xa nhà", "krTitle": "나이가 들면 들수록 고향이 그리워져요", "vocab": [{"kr": "활기차다 / 평화롭다 / 따분하다", "vi": "Sôi động / Yên bình / Buồn tẻ nhàm chán", "ex": "시골 생활은 조용하고 평화로워서 좋아요.", "type": "core"}, {"kr": "정원을 가꾸다 / 농사를 짓다 / 몰라보다", "vi": "Chăm sóc vườn / Làm nông / Không nhận ra", "ex": "고향이 하도 많이 변해서 몰라볼 정도예요.", "type": "core"}, {"kr": "타향살이 / 외로움을 타다 / 적응력", "vi": "Cuộc sống xa quê / Dễ cô đơn / Khả năng thích nghi", "ex": "외국에서 혼자 타향살이를 하다 보면 가족이 그리워요.", "type": "ext"}, {"kr": "문화 충격 / 고정관념 / 소외감을 느끼다", "vi": "Sốc văn hóa / Định kiến cố hữu / Cảm thấy lạc lõng", "ex": "서로 다른 문화를 이해하면 문화 충격을 줄일 수 있어요.", "type": "ext"}, {"kr": "효자 / 효녀 / 불효하다 / 세대 차이", "vi": "Con trai/gái hiếu thảo / Bất hiếu / Khoảng cách thế hệ", "ex": "부모님과 대화를 자주 하면 세대 차이를 줄일 수 있어요.", "type": "ext"}, {"kr": "눈에 넣어도 아프지 않다 (Quán dụng ngữ)", "vi": "Yêu thương hết mực (cho vào mắt cũng không đau)", "ex": "할머니께서는 손주를 눈에 넣어도 아프지 않다고 하세요.", "type": "ext"}], "grammars": [{"id": "3B-14-1", "code": "A/V-(으)면 -(으)ㄹ수록", "meaning": "Càng... càng...", "exampleKr": "한국어는 공부하면 할수록 재미있어요.", "exampleVi": "Tiếng Hàn càng học càng thấy thú vị."}, {"id": "3B-14-2", "code": "A/V-아/어지다 / V-게 되다", "meaning": "Trở nên / Được, bị.", "exampleKr": "한국에 온 지 1년이 되니까 이제 한국 음식도 잘 먹게 되었어요.", "exampleVi": "Đến Hàn Quốc được 1 năm nên giờ tôi cũng đã ăn được đồ ăn Hàn rồi."}, {"id": "3B-14-3", "code": "A-(으)ㄴ/V-는 척하다", "meaning": "Giả vờ làm gì.", "exampleKr": "모르는 데도 아는 척했어요.", "exampleVi": "Dù không biết nhưng tôi vẫn giả vờ là mình biết."}, {"id": "3B-14-4", "code": "N(이)나 마찬가지다", "meaning": "Cũng chẳng khác gì, coi như là...", "exampleKr": "준비를 다 했으니까 이제 끝난 거나 마찬가지예요.", "exampleVi": "Đã chuẩn bị xong hết rồi nên giờ coi như là đã hoàn thành."}]}, {"id": "3B-15", "num": 15, "book": "3B", "title": "Bài 15: Môi trường & Tiết kiệm", "krTitle": "전기를 아껴 쓰지 않으면 안 돼요", "vocab": [{"kr": "전기가 나가다 / 물이 새다 / 소음이 심하다", "vi": "Mất điện / Rò rỉ nước / Tiếng ồn lớn", "ex": "윗집 소음이 너무 심해서 잠을 잘 수가 없어요.", "type": "core"}, {"kr": "공과금 / 연체료 / 지출 / 저축하다", "vi": "Tiền điện nước / Phí trả chậm / Chi tiêu / Tiết kiệm", "ex": "불필요한 지출을 줄이고 매달 저축을 해요.", "type": "core"}, {"kr": "기후 변화 / 온실가스 / 사막화 / 생태계 파괴", "vi": "Biến đổi khí hậu / Khí nhà kính / Sa mạc hóa / Phá hủy sinh thái", "ex": "기후 변화를 막기 위해 에너지를 절약해야 해요.", "type": "ext"}, {"kr": "대체 에너지 / 태양광 / 풍력 / 친환경 제품", "vi": "Năng lượng thay thế / Mặt trời / Gió / Sản phẩm xanh", "ex": "환경을 위해 친환경 제품을 사용하는 사람들이 늘었어요.", "type": "ext"}, {"kr": "종량제 봉투 / 대기 전력", "vi": "Túi rác theo dung tích / Điện năng chế độ chờ", "ex": "대기 전력을 줄이려면 안 쓰는 플러그를 뽑아야 해요.", "type": "ext"}, {"kr": "티끌 모아 태산 (Tục ngữ)", "vi": "Góp gió thành bão (tích tiểu thành đại)", "ex": "티끌 모아 태산이라고 작은 돈도 모으면 큰돈이 돼요.", "type": "ext"}], "grammars": [{"id": "3B-15-1", "code": "A/V-지 않으면 안 되다", "meaning": "Không làm gì thì không được (bắt buộc).", "exampleKr": "환경을 보호하려면 일회용품을 줄이지 않으면 안 돼요.", "exampleVi": "Muốn bảo vệ môi trường thì bắt buộc phải giảm đồ dùng một lần."}, {"id": "3B-15-2", "code": "V-아/어 버리다", "meaning": "Làm mất, làm xong dứt điểm.", "exampleKr": "실수로 중요한 파일을 지워 버렸어요.", "exampleVi": "Tôi lỡ tay xóa mất tệp tin quan trọng rồi."}, {"id": "3B-15-3", "code": "A/V-는 바람에 / 탓에", "meaning": "Tại vì, do lỗi của...", "exampleKr": "늦잠을 자는 탓에 버스를 놓쳤어요.", "exampleVi": "Tại ngủ dậy muộn nên tôi đã lỡ chuyến xe buýt."}, {"id": "3B-15-4", "code": "V-(으)ㄹ 테니까", "meaning": "Vì tôi sẽ... nên hãy...", "exampleKr": "제가 청소를 할 테니까 당신은 설거지를 하세요.", "exampleVi": "Tôi sẽ dọn dẹp nên bạn hãy rửa bát đi."}]}, {"id": "3B-16", "num": 16, "book": "3B", "title": "Bài 16: Văn hóa nghệ thuật & Truyền thống", "krTitle": "가야금이 사람 키만 해요", "vocab": [{"kr": "마음이 설레다 / 신이 나다 / 튕기다", "vi": "Lòng xao xuyến / Phấn khởi / Gảy đàn", "ex": "가야금은 손가락으로 줄을 튕겨서 연주해요.", "type": "core"}, {"kr": "세모 / 네모 / 동그라미 / 마름모 / 울퉁불퉁하다", "vi": "Tam giác / Vuông / Tròn / Thoi / Gồ ghề", "ex": "한국의 전통 연은 네모나 마름모 모양이 많아요.", "type": "core"}, {"kr": "무형 문화재 / 국보 / 보물 / 전통 공예", "vi": "Di sản phi vật thể / Quốc bảo / Bảo vật / Thủ công", "ex": "판소리는 한국의 소중한 무형 문화재입니다.", "type": "ext"}, {"kr": "한지 / 수묵화 / 민화 / 서예", "vi": "Giấy truyền thống / Tranh thủy mặc / Tranh dân gian / Thư pháp", "ex": "한지는 질기고 오래가서 공예품을 만들 때 많이 써요.", "type": "ext"}, {"kr": "전석 매진 / 기립 박수 / 여운이 남다", "vi": "Bán hết sạch vé / Vỗ tay đứng / Đọng lại dư âm", "ex": "공연이 너무 감동적이어서 관객들이 기립 박수를 쳤어요.", "type": "ext"}, {"kr": "흥겹다 / 신명 나다 / 얼씨구 좋다", "vi": "Vui tươi rộn ràng / Hứng khởi / Câu cổ vũ Pansori", "ex": "사물놀이 장단에 맞춰 흥겹게 춤을 췄어요.", "type": "ext"}], "grammars": [{"id": "3B-16-1", "code": "N만 하다", "meaning": "To bằng, cao bằng, cỡ bằng N.", "exampleKr": "가야금이 사람 키만 해요.", "exampleVi": "Đàn Gayageum cao bằng chiều cao của một người."}, {"id": "3B-16-2", "code": "A-(으)ㄴ/V-는 데다가", "meaning": "Không những... mà còn...", "exampleKr": "이 식당은 음식이 맛있는 데다가 값도 싸요.", "exampleVi": "Quán ăn này đồ ăn không những ngon mà giá lại còn rẻ."}, {"id": "3B-16-3", "code": "V-(으)ㄹ 뻔하다 / V-(으)ㄹ 정도로", "meaning": "Suýt nữa thì / Đến mức độ mà...", "exampleKr": "배가 아플 정도로 많이 웃었어요.", "exampleVi": "Tôi đã cười nhiều đến mức đau cả bụng."}, {"id": "3B-16-4", "code": "A/V-더라고요", "meaning": "Tôi thấy là... (trải nghiệm trực tiếp).", "exampleKr": "어제 공연을 봤는데 정말 감동적이더라고요.", "exampleVi": "Hôm qua tôi xem buổi biểu diễn và thấy thực sự rất cảm động."}]}, {"id": "3B-17", "num": 17, "book": "3B", "title": "Bài 17: Tin đồn & Mối quan hệ", "krTitle": "두 사람이 연인 사이라니요?", "vocab": [{"kr": "소문이 퍼지다 / 그럴 리가 없다 / 틀림없다", "vi": "Tin đồn lan rộng / Không thể nào / Chắc chắn", "ex": "두 사람이 사귄다는 소문이 인터넷에 쫙 퍼졌어요.", "type": "core"}, {"kr": "오해하다 / 오해를 풀다 / 화해하다", "vi": "Hiểu lầm / Giải tỏa hiểu lầm / Làm hòa", "ex": "대화를 나누고 친구와 오해를 풀고 화해했어요.", "type": "core"}, {"kr": "입이 무겁다 / 입이 가볍다 / 귀가 얇다", "vi": "Kín miệng / Hay buôn chuyện / Nhẹ dạ cả tin", "ex": "귀가 얇아서 남의 말에 쉽게 속아 넘어가요.", "type": "ext"}, {"kr": "발 없는 말이 천 리 간다 (Tục ngữ)", "vi": "Tiếng lành đồn gần, tiếng dữ đồn xa", "ex": "발 없는 말이 천 리 간다고 하니 항상 말조심해야 해요.", "type": "ext"}, {"kr": "낮말은 새가 듣고 밤말은 쥐가 듣는다 (Tục ngữ)", "vi": "Tai vách mạch rừng", "ex": "비밀 이야기라도 언제 어디서 누가 들을지 몰라요.", "type": "ext"}, {"kr": "헛소문 / 과장하다 / 뒷담화를 하다 / 해명하다", "vi": "Tin đồn nhảm / Phóng đại / Nói xấu sau lưng / Giải trình", "ex": "근거 없는 헛소문에 대해 공식적으로 해명했어요.", "type": "ext"}], "grammars": [{"id": "3B-17-1", "code": "A-다니요? / V-ㄴ/는다니요? / N(이)라니요?", "meaning": "Bảo là... sao? Cái gì cơ, là... ư?", "exampleKr": "두 사람이 헤어진다니요? 믿을 수 없어요.", "exampleVi": "Bảo là hai người đó chia tay ư? Không thể tin nổi."}, {"id": "3B-17-2", "code": "A-(으)ㄴ/V-는 척하다 / 체하다", "meaning": "Giả bộ, làm ra vẻ.", "exampleKr": "바쁜 체하지 말고 좀 도와주세요.", "exampleVi": "Đừng giả bộ bận rộn nữa mà hãy giúp một tay đi."}, {"id": "3B-17-3", "code": "V-는 길에 / V-는 김에", "meaning": "Nhân tiện, nhân dịp làm gì đó.", "exampleKr": "백화점에 가는 김에 친구 선물도 샀어요.", "exampleVi": "Nhân tiện đi trung tâm thương mại, tôi đã mua luôn quà cho bạn."}, {"id": "3B-17-4", "code": "A-(으)ㄴ/V-는 셈이다", "meaning": "Coi như là, tính ra là...", "exampleKr": "이 정도면 시험을 잘 본 셈이에요.", "exampleVi": "Mức độ này thì coi như là đã thi tốt rồi."}]}, {"id": "3B-18", "num": 18, "book": "3B", "title": "Bài 18: Mê tín, Niềm tin & Sự cố nhỏ", "krTitle": "거울이 깨지고 말았어요", "vocab": [{"kr": "연극 / 무대 / 관객 / 대본 / 대사", "vi": "Vở kịch / Sân khấu / Khán giả / Kịch bản / Lời thoại", "ex": "배우들이 무대 위에서 실감 나게 대사를 해요.", "type": "core"}, {"kr": "들여다보다 / 숨기다 / 빼앗다 / 깨뜨리다", "vi": "Nhìn chăm chú / Giấu giếm / Cướp lấy / Làm vỡ", "ex": "실수로 소중한 거울을 떨어뜨려 깨뜨리고 말았어요.", "type": "core"}, {"kr": "미신을 믿다 / 징조 / 액땜하다", "vi": "Tin mê tín / Điềm báo / Giải hạn xua vận xui", "ex": "접시가 깨졌을 때 액땜했다고 긍정적으로 생각해요.", "type": "ext"}, {"kr": "점을 보다 / 사주를 보다 / 관상 / 손금", "vi": "Xem bói / Xem tử vi / Xem tướng / Xem chỉ tay", "ex": "새해가 되면 재미로 신년 운세나 사주를 봐요.", "type": "ext"}, {"kr": "돼지꿈을 꾸다 / 미역국을 먹다", "vi": "Mơ thấy lợn (phát tài) / Ăn canh rong biển (trượt thi)", "ex": "어젯밤에 돼지꿈을 꿨는데 복권이라도 살까요?", "type": "ext"}, {"kr": "엿을 먹다 / 찹쌀떡을 먹다", "vi": "Ăn kẹo mạch nha / Bánh nếp (cầu đỗ đạt)", "ex": "수능 날 선배들에게 합격하라고 찹쌀떡을 선물했어요.", "type": "ext"}, {"kr": "까마귀 날자 배 떨어진다 (Tục ngữ)", "vi": "Quạ vừa bay thì lê rụng (tình cờ dễ gây hiểu lầm)", "ex": "까마귀 날자 배 떨어진다고 괜히 오해를 받았어요.", "type": "ext"}], "grammars": [{"id": "3B-18-1", "code": "V-고 말다", "meaning": "Cuối cùng thì cũng, rốt cuộc thì đã...", "exampleKr": "조심했는데 결국 컵이 깨지고 말았어요.", "exampleVi": "Đã cẩn thận rồi nhưng cuối cùng chiếc cốc vẫn bị vỡ mất."}, {"id": "3B-18-2", "code": "A/V-아/어도", "meaning": "Cho dù... thì cũng... (nhượng bộ).", "exampleKr": "아무리 바빠도 아침은 꼭 먹어요.", "exampleVi": "Cho dù bận đến mấy thì tôi vẫn nhất định ăn sáng."}, {"id": "3B-18-3", "code": "V-(으)ㄹ까 봐 (서)", "meaning": "Sợ rằng, lo rằng... nên...", "exampleKr": "시험에 떨어질까 봐 밤새 공부했어요.", "exampleVi": "Vì sợ trượt kỳ thi nên tôi đã thức trắng đêm học bài."}, {"id": "3B-18-4", "code": "A/V-았/었더라면", "meaning": "Giá như lúc đó đã... (giả định quá khứ).", "exampleKr": "조금만 일찍 출발했더라면 기차를 놓치지 않았을 텐데요.", "exampleVi": "Giá như lúc đó xuất phát sớm một chút thì đã không bị lỡ tàu rồi."}]}, {"id": "4A-1", "num": 1, "book": "4A", "title": "Bài 1: Ấn tượng ban đầu & Tính cách", "krTitle": "첫인상이 아주 좋았어요", "vocab": [{"kr": "첫인상 / 인상이 깊다", "vi": "Ấn tượng ban đầu / Ấn tượng sâu sắc", "ex": "웃는 모습이 따뜻해서 첫인상이 아주 좋았어요.", "type": "core"}, {"kr": "말투 / 표정 / 행동 / 태도", "vi": "Giọng điệu / Biểu cảm / Hành động / Thái độ", "ex": "상냥한 말투 덕분에 금방 친해질 수 있었어요.", "type": "core"}, {"kr": "온화하다 / 냉정하다", "vi": "Ôn hòa, hiền hậu / Lạnh lùng, điềm tĩnh", "ex": "위기 상황에서도 냉정하게 판단을 내려요.", "type": "core"}, {"kr": "내성적이다 / 외향적이다", "vi": "Hướng nội / Hướng ngoại", "ex": "저는 내성적인 편이라 혼자 조용히 있는 걸 좋아해요.", "type": "core"}, {"kr": "다정다감하다 / 유머 감각이 있다", "vi": "Tình cảm ấm áp / Có khiếu hài hước", "ex": "다정다감한 성격이라 주변에 친구가 많아요.", "type": "core"}, {"kr": "선입견을 갖다 / 편견을 깨다", "vi": "Có thành kiến trước / Phá vỡ định kiến", "ex": "외모만 보고 사람에 대한 선입견을 가지면 안 돼요.", "type": "ext"}, {"kr": "호감을 사다 / 반감을 사다", "vi": "Chiếm thiện cảm / Gây ác cảm", "ex": "예의 바른 태도로 면접관의 호감을 샀어요.", "type": "ext"}, {"kr": "변덕이 심하다 / 우유부단하다", "vi": "Thất thường / Thiếu quyết đoán, do dự", "ex": "우유부단한 성격 때문에 결정을 빨리 못 내려요.", "type": "ext"}, {"kr": "신중하다 / 듬직하다", "vi": "Thận trọng chín chắn / Đáng tin cậy", "ex": "무슨 일이든 신중하게 생각하고 행동해요.", "type": "ext"}, {"kr": "싹싹하다 / 무뚝뚝하다", "vi": "Nhanh nhẹn lễ phép / Lạnh nhạt cộc lốc", "ex": "겉으로는 무뚝뚝해 보여도 속은 따뜻한 사람이에요.", "type": "ext"}, {"kr": "열 길 물속은 알아도 한 길 사람 속은 모른다 (Tục ngữ)", "vi": "Dò sông dò biển dễ dò, nào ai lấy thước mà đo lòng người", "ex": "사람의 진심은 겉모습만으로는 알기 어려워요.", "type": "ext"}], "grammars": [{"id": "4A-1-1", "code": "A/V-거든요, N(이)거든요", "meaning": "Mở đầu giải thích bối cảnh cho câu chuyện tiếp theo.", "exampleKr": "어제 새 직장에 출근했거든요. 그런데 동료들이 다 친절하더라고요.", "exampleVi": "Hôm qua tôi mới đi làm ở chỗ mới đấy. Thế mà đồng nghiệp ai cũng thân thiện."}, {"id": "4A-1-2", "code": "A-(으)ㄴ/V-는/(으)ㄹ 모양이다", "meaning": "Hình như là, có vẻ như là (suy đoán quan sát).", "exampleKr": "하늘이 어두워지는 걸 보니까 곧 비가 올 모양이에요.", "exampleVi": "Nhìn bầu trời tối sầm lại thì hình như sắp mưa rồi."}, {"id": "4A-1-3", "code": "N(이)라도", "meaning": "Dù chỉ là, chí ít thì cũng (lựa chọn thay thế).", "exampleKr": "시간이 없으면 커피라도 한잔 마시고 가세요.", "exampleVi": "Nếu không có thời gian thì chí ít cũng uống một ly cà phê rồi hãy đi."}, {"id": "4A-1-4", "code": "A-아/어하다", "meaning": "Cảm thấy... (diễn tả tâm lý ngôi thứ 3).", "exampleKr": "동생이 강아지를 아주 좋아해요.", "exampleVi": "Em tôi rất thích cún con."}]}, {"id": "4A-2", "num": 2, "book": "4A", "title": "Bài 2: Nhà ở & Môi trường sống", "krTitle": "그 집은 교통이 편리한 데다가 전망도 좋아요", "vocab": [{"kr": "주거 환경 / 전망이 트이다", "vi": "Môi trường sống / Tầm nhìn thoáng đãng", "ex": "높은 층이라서 거실 전망이 탁 트여 있어요.", "type": "core"}, {"kr": "채광이 좋다 / 통풍이 잘되다", "vi": "Đón nắng tốt / Thông gió thoáng khí", "ex": "남향집이라서 하루 종일 채광이 아주 좋아요.", "type": "core"}, {"kr": "방음이 잘되다 / 단열이 잘되다", "vi": "Cách âm tốt / Cách nhiệt tốt", "ex": "단열이 잘되어서 겨울에도 난방비가 적게 나와요.", "type": "core"}, {"kr": "계약을 체결하다 / 입주하다", "vi": "Ký kết hợp đồng / Dọn vào ở", "ex": "다음 달 초에 새 아파트에 입주할 예정이에요.", "type": "core"}, {"kr": "역세권 / 학군 / 조망권", "vi": "Gần ga tàu / Khu trường tốt / Quyền tầm nhìn", "ex": "역세권에 위치한 아파트라서 출퇴근이 편리해요.", "type": "ext"}, {"kr": "매매하다 / 임대하다 / 리모델링", "vi": "Mua bán / Cho thuê / Cải tạo lại nhà", "ex": "오래된 주택을 사서 깨끗하게 리모델링했어요.", "type": "ext"}, {"kr": "쾌적하다 / 넓직하다 / 북적거리다 / 한적하다", "vi": "Dễ chịu / Rộng rãi / Nhộn nhịp / Yên tĩnh", "ex": "주말에는 시장 골목이 사람들로 북적거려요.", "type": "ext"}, {"kr": "이웃사촌 (Tục ngữ)", "vi": "Hàng xóm láng giềng tối lửa tắt đèn có nhau", "ex": "먼 친척보다 가까운 이웃사촌이 더 큰 힘이 될 때가 있어요.", "type": "ext"}], "grammars": [{"id": "4A-2-1", "code": "A-(으)ㄴ/V-는/(으)ㄹ 데다가, N인 데다가", "meaning": "Không những... mà còn..., thêm vào đó...", "exampleKr": "이 집은 교통이 편리한 데다가 전망도 좋아요.", "exampleVi": "Ngôi nhà này giao thông không những thuận tiện mà tầm nhìn cũng đẹp."}, {"id": "4A-2-2", "code": "A/V-기는 하지만, N(이)기는 하지만", "meaning": "Tuy là... nhưng mà...", "exampleKr": "월세가 좀 비싸기는 하지만 학교에서 가까워서 좋아요.", "exampleVi": "Tiền thuê nhà tuy hơi đắt một chút nhưng gần trường nên cũng ổn."}, {"id": "4A-2-3", "code": "V-는 동안(에) / N 동안(에)", "meaning": "Trong suốt khoảng thời gian diễn ra hành động.", "exampleKr": "휴가를 다녀온 동안에 집 앞에 큰 마트가 생겼어요.", "exampleVi": "Trong thời gian tôi đi nghỉ mát thì trước nhà đã mọc lên một siêu thị lớn."}, {"id": "4A-2-4", "code": "A-(으)ㄴ/V-는 편이다", "meaning": "Thuộc diện, thuộc tuýp, tương đối...", "exampleKr": "우리 동네는 다른 곳에 비해 조용한 편이에요.", "exampleVi": "Khu phố của chúng tôi thuộc diện yên tĩnh so với những nơi khác."}]}, {"id": "4A-3", "num": 3, "book": "4A", "title": "Bài 3: Lễ nghi & Phép lịch sự", "krTitle": "웃어른께는 두 손으로 물건을 드려야 해요", "vocab": [{"kr": "웃어른 / 공손하다 / 정중하다", "vi": "Người lớn tuổi / Cung kính / Trịnh trọng", "ex": "웃어른께는 두 손으로 공손하게 물건을 드려야 해요.", "type": "core"}, {"kr": "격식을 차리다 / 식사 예절 / 호칭", "vi": "Giữ lễ nghi trang trọng / Lễ nghi bàn ăn / Xưng hô", "ex": "어른이 먼저 수저를 드신 후에 식사를 시작해요.", "type": "core"}, {"kr": "어긋나다 / 실례를 범하다", "vi": "Trái với quy tắc / Phạm sự thất lễ", "ex": "예절에 어긋나는 행동을 하지 않도록 조심하세요.", "type": "ext"}, {"kr": "눈살을 찌푸리다 (Quán dụng ngữ)", "vi": "Nhíu mày tỏ vẻ khó chịu", "ex": "공공장소에서 크게 통화하면 사람들이 눈살을 찌푸려요.", "type": "ext"}, {"kr": "체면을 세우다 / 구기다 / 장유유서", "vi": "Làm nở mày nở mặt / Mất thể diện / Kính trên nhường dưới", "ex": "한국은 예로부터 장유유서의 예절을 중요하게 여겼어요.", "type": "ext"}, {"kr": "관혼상제 / 조문을 가다 / 상주", "vi": "Bốn nghi lễ đời người / Đi viếng tang / Tang chủ", "ex": "장례식장에 조문을 가서 상주를 위로했어요.", "type": "ext"}, {"kr": "오는 말이 고와야 가는 말이 곱다 (Tục ngữ)", "vi": "Lời nói đi có đẹp thì lời nói lại mới hay", "ex": "내가 먼저 상대방을 존중해야 나도 존중받을 수 있어요.", "type": "ext"}], "grammars": [{"id": "4A-3-1", "code": "A/V-(으)ㄹ 뿐만 아니라, N뿐만 아니라", "meaning": "Không những... mà còn...", "exampleKr": "그 사람은 노래를 잘할 뿐만 아니라 춤도 잘 춰요.", "exampleVi": "Người đó không những hát hay mà còn nhảy đẹp nữa."}, {"id": "4A-3-2", "code": "V-는 대신(에) / N 대신(에)", "meaning": "Thay vì làm gì / Bù lại việc gì.", "exampleKr": "제가 청소를 하는 대신에 동생이 설거지를 하기로 했어요.", "exampleVi": "Thay vì tôi dọn dẹp thì em tôi quyết định sẽ rửa bát."}, {"id": "4A-3-3", "code": "V-(으)ㄹ 뻔하다", "meaning": "Suýt nữa thì...", "exampleKr": "예절을 몰라서 큰 실수를 할 뻔했어요.", "exampleVi": "Vì không biết lễ nghi nên tôi suýt nữa đã phạm sai lầm lớn."}, {"id": "4A-3-4", "code": "A-(으)ㄴ/V-는 척하다 (체하다)", "meaning": "Giả vờ, làm bộ như là...", "exampleKr": "모르는 데도 아는 척했어요.", "exampleVi": "Dù không biết nhưng tôi vẫn giả vờ là mình biết."}]}, {"id": "4A-4", "num": 4, "book": "4A", "title": "Bài 4: Thích nghi & Thay đổi cuộc sống", "krTitle": "한국 생활에 익숙해졌을 거예요", "vocab": [{"kr": "익숙해지다 / 적응하다 / 낯설다 / 어색하다", "vi": "Quen thuộc / Thích nghi / Lạ lẫm / Ngượng ngùng", "ex": "처음에는 낯설었지만 금방 한국 생활에 적응했어요.", "type": "core"}, {"kr": "서투르다 / 능숙하다 / 자리 잡다 / 정착하다", "vi": "Vụng về / Thành thạo / Ổn định / Định cư", "ex": "한국에 온 지 3년 만에 완전히 자리 잡았어요.", "type": "core"}, {"kr": "가치관 / 사고방식 / 극복하다", "vi": "Giá trị quan / Phương thức tư duy / Vượt qua", "ex": "문화 차이를 이해하고 어려움을 극복했어요.", "type": "core"}, {"kr": "이방인 / 향수 / 소속감 / 유대감", "vi": "Người xa lạ / Nỗi nhớ quê / Cảm giác thuộc về / Gắn bó", "ex": "동아리 활동을 하면서 학교에 대한 소속감이 생겼어요.", "type": "ext"}, {"kr": "수직적 문화 / 수평적 문화 / 정(情) 문화", "vi": "Văn hóa thứ bậc / Văn hóa bình đẳng / Văn hóa tình nghĩa", "ex": "요즘은 수평적 조직 문화를 가진 회사가 늘고 있어요.", "type": "ext"}, {"kr": "로마에 가면 로마법을 따르라 (Tục ngữ)", "vi": "Nhập gia tùy tục", "ex": "다른 나라에 가면 그 나라의 문화를 존중해야 해요.", "type": "ext"}, {"kr": "고생 끝에 낙이 온다 (Tục ngữ)", "vi": "Hết cơn bĩ cực tới hồi thái lai", "ex": "힘든 유학 생활을 잘 견디면 반드시 좋은 날이 올 거예요.", "type": "ext"}], "grammars": [{"id": "4A-4-1", "code": "A/V-았/었을 것이다 (거예요)", "meaning": "Chắc hẳn là đã... (phỏng đoán quá khứ).", "exampleKr": "처음에는 힘들었겠지만 이제 한국 생활에 익숙해졌을 거예요.", "exampleVi": "Ban đầu chắc vất vả nhưng giờ hẳn là bạn đã quen với cuộc sống ở Hàn Quốc rồi."}, {"id": "4A-4-2", "code": "V-다 보면", "meaning": "Cứ tiếp tục làm gì đó thì...", "exampleKr": "한국 친구들과 자주 이야기하다 보면 말하기 실력이 늘 거예요.", "exampleVi": "Cứ nói chuyện thường xuyên với bạn Hàn Quốc thì kỹ năng nói sẽ tiến bộ."}, {"id": "4A-4-3", "code": "A/V-아/어지다 & V-게 되다", "meaning": "Trở nên / Được, bị (biến đổi trạng thái).", "exampleKr": "한국에 온 지 1년이 되니까 매운 음식도 잘 먹게 되었어요.", "exampleVi": "Đến Hàn Quốc được 1 năm nên giờ tôi cũng đã ăn được đồ cay rồi."}, {"id": "4A-4-4", "code": "N에 따라(서)", "meaning": "Tùy theo, phụ thuộc vào...", "exampleKr": "나라에 따라서 인사하는 방법이 달라요.", "exampleVi": "Tùy theo từng quốc gia mà cách chào hỏi khác nhau."}]}, {"id": "4A-5", "num": 5, "book": "4A", "title": "Bài 5: Kinh tế & Tiêu dùng", "krTitle": "소비 습관을 바꿀 필요가 있어요", "vocab": [{"kr": "소비 습관 / 가계부 / 예산 / 투자하다", "vi": "Thói quen tiêu dùng / Sổ chi tiêu / Ngân sách / Đầu tư", "ex": "불필요한 지출을 막기 위해 매일 가계부를 써요.", "type": "core"}, {"kr": "경기 침체 / 호황 / 알뜰하다 / 검소하다", "vi": "Suy thoái / Hưng thịnh / Vén khéo / Giản dị", "ex": "경기 침체로 인해 소비를 줄이는 가정이 많아요.", "type": "core"}, {"kr": "재테크 / 주식 / 펀드 / 적자 / 흑자", "vi": "Quản lý tài chính / Cổ phiếu / Quỹ / Thâm hụt / Thặng dư", "ex": "월급의 절반을 저축하면서 재테크 공부를 하고 있어요.", "type": "ext"}, {"kr": "한도 초과 / 연체되다", "vi": "Vượt quá hạn mức / Bị quá hạn thanh toán", "ex": "신용카드 한도 초과로 결제가 안 됐어요.", "type": "ext"}, {"kr": "허리띠를 졸라매다 (Quán dụng ngữ)", "vi": "Thắt lưng buộc bụng", "ex": "내 집 마련을 위해 허리띠를 졸라매고 돈을 모았어요.", "type": "ext"}, {"kr": "배보다 배꼽이 더 크다 (Tục ngữ)", "vi": "Tiền phụ tốn hơn tiền chính", "ex": "무료로 받은 물건을 고치는 데 수리비가 더 많이 들었어요.", "type": "ext"}, {"kr": "빛 좋은 개살구 (Tục ngữ)", "vi": "Tốt gỗ hơn tốt nước sơn (chỉ được cái mã)", "ex": "겉모양만 화려하고 실속이 없어서 빛 좋은 개살구 같아요.", "type": "ext"}], "grammars": [{"id": "4A-5-1", "code": "V-(으)ㄹ 필요가 있다/없다", "meaning": "Cần thiết / Không cần thiết phải làm gì.", "exampleKr": "불필요한 지출을 줄이기 위해 가계부를 쓸 필요가 있어요.", "exampleVi": "Để giảm chi tiêu không cần thiết thì cần phải viết sổ chi tiêu."}, {"id": "4A-5-2", "code": "A/V-(으)면 -(으)ㄹ수록", "meaning": "Càng... càng...", "exampleKr": "돈은 모으면 모을수록 재미가 붙어요.", "exampleVi": "Tiền bạc càng tích góp lại càng thấy thú vị."}, {"id": "4A-5-3", "code": "V-는 바람에", "meaning": "Vì, tại... (nguyên nhân bất ngờ gây kết quả xấu).", "exampleKr": "충동구매를 하는 바람에 이번 달 생활비가 부족해요.", "exampleVi": "Vì mua sắm bốc đồng nên phí sinh hoạt tháng này bị thiếu hụt."}, {"id": "4A-5-4", "code": "A-(으)ㄴ/V-는 탓에, N 탓에", "meaning": "Tại vì, do lỗi của...", "exampleKr": "물가가 너무 오른 탓에 저축하기가 어려워졌어요.", "exampleVi": "Tại vật giá leo thang quá mức nên việc tiết kiệm trở nên khó khăn."}]}, {"id": "4A-6", "num": 6, "book": "4A", "title": "Bài 6: Công việc & Cân bằng cuộc sống", "krTitle": "일과 삶의 균형이 중요해요", "vocab": [{"kr": "워라밸 / 업무 효율 / 자기 계발", "vi": "Cân bằng công việc-cuộc sống / Hiệu suất / Phát triển bản thân", "ex": "요즘 젊은 직장인들은 워라밸을 가장 중요하게 생각해요.", "type": "core"}, {"kr": "재충전하다 / 번아웃 (탈진) / 유연 근무제", "vi": "Nạp năng lượng / Kiệt sức / Làm việc linh hoạt", "ex": "주말에 여행을 다녀오면서 에너지를 재충전했어요.", "type": "core"}, {"kr": "재택근무 / 정시 퇴근 / 야근 수당", "vi": "Làm tại nhà / Tan làm đúng giờ / Phụ cấp đêm", "ex": "우리 회사는 일주일에 두 번 재택근무를 해요.", "type": "core"}, {"kr": "일중독 (워커홀릭) / 정년퇴직 / 노후 준비", "vi": "Nghiện công việc / Nghỉ hưu / Chuẩn bị tuổi già", "ex": "은퇴 후를 위해 미리 노후 준비를 해야 해요.", "type": "ext"}, {"kr": "자영업 / 프리랜서 / 몰입하다 / 능률이 오르다", "vi": "Tự kinh doanh / Làm tự do / Đắm chìm / Tăng năng suất", "ex": "조용한 환경에서 일하면 업무 능률이 훨씬 올라요.", "type": "ext"}, {"kr": "소확행 (소소하지만 확실한 행복)", "vi": "Hạnh phúc nhỏ bé nhưng chắc chắn", "ex": "퇴근 후 시원한 맥주 한 잔이 저의 소확행이에요.", "type": "ext"}], "grammars": [{"id": "4A-6-1", "code": "V-기 위해(서) / N을/를 위해(서)", "meaning": "Để / Vì mục đích gì đó.", "exampleKr": "자기 계발을 위해서 퇴근 후에 학원에 다녀요.", "exampleVi": "Để phát triển bản thân, tôi đi học thêm ở trung tâm sau giờ tan làm."}, {"id": "4A-6-2", "code": "A/V-지 않으면 안 되다", "meaning": "Không làm gì thì không được (bắt buộc).", "exampleKr": "건강을 지키려면 스트레스를 풀지 않으면 안 돼요.", "exampleVi": "Muốn giữ gìn sức khỏe thì bắt buộc phải giải tỏa căng thẳng."}, {"id": "4A-6-3", "code": "V-아/어 놓다 (두다)", "meaning": "Làm sẵn cái gì đó và giữ nguyên kết quả.", "exampleKr": "주말에 푹 쉬기 위해 금요일까지 일을 다 끝내 놓았어요.", "exampleVi": "Để cuối tuần nghỉ ngơi thoải mái, tôi đã làm xong sẵn mọi việc trước thứ Sáu."}, {"id": "4A-6-4", "code": "A/V-더라고요", "meaning": "Tôi thấy là... (trải nghiệm trực tiếp).", "exampleKr": "재택근무를 해 보니까 업무 효율이 더 높더라고요.", "exampleVi": "Tôi thử làm việc tại nhà rồi và thấy hiệu suất công việc cao hơn hẳn đấy."}]}, {"id": "4A-7", "num": 7, "book": "4A", "title": "Bài 7: Tin tức & Vấn đề xã hội", "krTitle": "뉴스를 보니까 사건이 심각하더라고요", "vocab": [{"kr": "범인 / 용의자 / 피해자 / 목격자", "vi": "Hung thủ / Nghi phạm / Nạn nhân / Nhân chứng", "ex": "경찰이 목격자의 진술을 바탕으로 용의자를 찾고 있어요.", "type": "core"}, {"kr": "체포하다 / 구속하다 / 수사하다 / 판결", "vi": "Bắt giữ / Giam giữ / Điều tra hình sự / Phán quyết", "ex": "범인이 사건 발생 사흘 만에 경찰에 체포되었어요.", "type": "core"}, {"kr": "보이스피싱 / 절도 / 강도 / 실종되다", "vi": "Lừa đảo qua ĐT / Trộm cắp / Cướp giật / Mất tích", "ex": "최근 노인을 대상으로 한 보이스피싱 범죄가 늘고 있어요.", "type": "core"}, {"kr": "언론 / 속보 / 특보 / 여론 / 논란이 되다", "vi": "Báo chí / Tin nóng / Tin đặc biệt / Dư luận / Tranh cãi", "ex": "그 사건이 언론에 보도되면서 사회적 논란이 되었어요.", "type": "ext"}, {"kr": "경각심을 갖다 / 안전 불감증 / 재발 방지", "vi": "Nâng cao cảnh giác / Chủ quan an toàn / Chống tái diễn", "ex": "안전 불감증 때문에 대형 사고가 반복되고 있어요.", "type": "ext"}, {"kr": "피해를 보상하다 / 처벌을 강화하다", "vi": "Bồi thường thiệt hại / Tăng cường hình phạt", "ex": "범죄를 예방하기 위해 법적 처벌을 강화해야 해요.", "type": "ext"}], "grammars": [{"id": "4A-7-1", "code": "A-다고요? / V-ㄴ/는다고요? / N(이)라고요?", "meaning": "Hả, bảo là... cơ à? (hỏi lại ngạc nhiên).", "exampleKr": "네? 그 사람이 보이스피싱 사기를 당했다고요?", "exampleVi": "Hả? Bạn bảo người đó bị lừa đảo qua điện thoại cơ à?"}, {"id": "4A-7-2", "code": "V-았/었다가", "meaning": "Làm xong hành động A rồi chuyển sang B.", "exampleKr": "경찰이 용의자를 체포했다가 증거가 없어서 풀어 주었어요.", "exampleVi": "Cảnh sát đã bắt giữ nghi phạm rồi nhưng vì không có chứng cứ nên lại thả ra."}, {"id": "4A-7-3", "code": "V-(으)ㄹ 뻔하다 & V-는 길에", "meaning": "Suýt nữa thì / Trên đường làm gì.", "exampleKr": "퇴근하는 길에 사고 현장을 목격했어요.", "exampleVi": "Trên đường tan làm về tôi đã chứng kiến hiện trường vụ tai nạn."}, {"id": "4A-7-4", "code": "A-(으)ㄴ/V-는/(으)ㄹ 것 같다", "meaning": "Có vẻ như, hình như (phỏng đoán).", "exampleKr": "안전 불감증 때문에 사고가 계속 발생하는 것 같아요.", "exampleVi": "Hình như do bệnh chủ quan coi thường an toàn nên tai nạn cứ liên tục xảy ra."}]}, {"id": "4A-8", "num": 8, "book": "4A", "title": "Bài 8: Sức khỏe, Y học & Thực phẩm", "krTitle": "건강한 식습관을 유지해야 해요", "vocab": [{"kr": "탄수화물 / 단백질 / 지방 / 무기질", "vi": "Tinh bột / Chất đạm / Chất béo / Khoáng chất", "ex": "건강을 위해 탄수화물과 단백질을 골고루 섭취하세요.", "type": "core"}, {"kr": "면역력 / 완치되다 / 처방전 / 부작용", "vi": "Hệ miễn dịch / Khỏi hoàn toàn / Đơn thuốc / Tác dụng phụ", "ex": "꾸준히 치료를 받은 덕분에 병이 완치되었어요.", "type": "core"}, {"kr": "성인병 / 고혈압 / 당뇨병 / 골다공증", "vi": "Bệnh mãn tính / Cao huyết áp / Tiểu đường / Loãng xương", "ex": "짜게 먹는 습관은 고혈압의 원인이 될 수 있어요.", "type": "ext"}, {"kr": "합병증 / 조기 발견 / 복용하다", "vi": "Biến chứng / Phát hiện sớm / Uống thuốc", "ex": "정기 검진을 통해 병을 조기 발견하는 것이 중요해요.", "type": "ext"}, {"kr": "유기농 식품 / 가공식품 / 식품 첨가물", "vi": "Thực phẩm hữu cơ / Chế biến sẵn / Phụ gia thực phẩm", "ex": "건강을 생각해서 유기농 식품을 주로 구입해요.", "type": "ext"}, {"kr": "몸에 좋은 약은 입에 쓰다 (Tục ngữ)", "vi": "Thuốc đắng dã tật", "ex": "진심 어린 충고는 듣기 싫어도 결국 나에게 도움이 돼요.", "type": "ext"}], "grammars": [{"id": "4A-8-1", "code": "V-는 게 좋다", "meaning": "Nên làm gì (lời khuyên khách quan).", "exampleKr": "건강을 위해서는 인스턴트식품을 줄이는 게 좋아요.", "exampleVi": "Vì sức khỏe thì nên giảm bớt đồ ăn liền."}, {"id": "4A-8-2", "code": "V-았/었더니", "meaning": "Sau khi làm gì đó thì...", "exampleKr": "매일 아침에 사과를 한 개씩 먹었더니 소화가 잘돼요.", "exampleVi": "Sau khi mỗi sáng tôi ăn một quả táo thì tiêu hóa rất tốt."}, {"id": "4A-8-3", "code": "A/V-아서/어서 그런지", "meaning": "Không biết có phải vì... không mà...", "exampleKr": "요즘 스트레스를 많이 받아서 그런지 입맛이 전혀 없어요.", "exampleVi": "Không biết có phải vì dạo này chịu nhiều căng thẳng không mà tôi chẳng thấy ngon miệng chút nào."}, {"id": "4A-8-4", "code": "A-(으)ㄴ/V-는 셈이다", "meaning": "Coi như là, tính ra là...", "exampleKr": "매일 30분씩 걸었으니까 운동을 꾸준히 한 셈이에요.", "exampleVi": "Vì mỗi ngày đều đi bộ 30 phút nên tính ra là đã tập thể dục đều đặn rồi."}]}, {"id": "4A-9", "num": 9, "book": "4A", "title": "Bài 9: Khoa học, Công nghệ & Truyền thông", "krTitle": "인터넷 덕분에 생활이 편리해졌어요", "vocab": [{"kr": "인공지능 (AI) / 빅데이터 / 사물 인터넷", "vi": "Trí tuệ nhân tạo / Dữ liệu lớn / Internet vạn vật", "ex": "인공지능 기술이 우리 생활 곳곳에 활용되고 있어요.", "type": "core"}, {"kr": "가상 현실 (VR) / 첨단 기술 / 보급되다", "vi": "Thực tế ảo / Công nghệ tiên tiến / Được phổ cập", "ex": "스마트폰이 빠르게 보급되면서 세상이 많이 변했어요.", "type": "core"}, {"kr": "개인 정보 유출 / 해킹 / 악성 댓글", "vi": "Rò rỉ thông tin cá nhân / Tấn công mạng / Bình luận ác ý", "ex": "개인 정보 유출을 막기 위해 비밀번호를 자주 바꿔요.", "type": "core"}, {"kr": "자동화 / 무인 시스템 / 비대면 (언택트)", "vi": "Tự động hóa / Hệ thống không người lái / Không tiếp xúc", "ex": "요즘은 무인 시스템으로 운영되는 카페가 많아요.", "type": "ext"}, {"kr": "의존도가 높다 / 정보 격차 / 저작권 침해 / 가짜 뉴스", "vi": "Phụ thuộc cao / Khoảng cách thông tin / Vi phạm bản quyền / Tin giả", "ex": "인터넷에 퍼지는 가짜 뉴스를 구별할 줄 알아야 해요.", "type": "ext"}, {"kr": "양날의 검 (Thành ngữ)", "vi": "Con dao hai lưỡi", "ex": "과학 기술의 발전은 편리함과 위험을 동시에 주는 양날의 검이에요.", "type": "ext"}], "grammars": [{"id": "4A-9-1", "code": "N 덕분에 / V-(으)ㄴ 덕분에", "meaning": "Nhờ vào, nhờ có... (kết quả tích cực).", "exampleKr": "인터넷이 발달한 덕분에 집에서도 쉽게 쇼핑할 수 있어요.", "exampleVi": "Nhờ internet phát triển mà ngay tại nhà cũng có thể mua sắm dễ dàng."}, {"id": "4A-9-2", "code": "V-고 말다", "meaning": "Cuối cùng thì cũng, rốt cuộc thì đã...", "exampleKr": "비밀번호를 잘못 눌러서 계정이 잠기고 말았어요.", "exampleVi": "Vì bấm sai mật khẩu nên rốt cuộc tài khoản đã bị khóa mất rồi."}, {"id": "4A-9-3", "code": "A/V-았/었더라면", "meaning": "Giá như lúc đó đã... (giả định quá khứ).", "exampleKr": "보안 프로그램을 미리 설치했더라면 해킹을 당하지 않았을 텐데요.", "exampleVi": "Giá như lúc đó cài đặt trước chương trình bảo mật thì đã không bị hack rồi."}, {"id": "4A-9-4", "code": "A-(으)ㄴ/V-는 반면에", "meaning": "Ngược lại, trong khi đó...", "exampleKr": "스마트폰은 생활을 편리하게 해 주는 반면에 중독의 위험도 있어요.", "exampleVi": "Điện thoại thông minh giúp cuộc sống tiện lợi hơn, ngược lại cũng tiềm ẩn nguy cơ gây nghiện."}]}, {"id": "4B-10", "num": 10, "book": "4B", "title": "Bài 10: Văn hóa truyền thống & Lịch sử", "krTitle": "한국의 전통문화를 세계에 알리고 싶어요", "vocab": [{"kr": "문화유산 / 유형 문화재 / 무형 문화재", "vi": "Di sản văn hóa / Vật thể / Phi vật thể", "ex": "소중한 문화유산을 잘 보존해서 후손에게 물려줘야 해요.", "type": "core"}, {"kr": "보존하다 / 계승하다 / 발굴하다 / 복원하다", "vi": "Bảo tồn / Kế thừa / Khai quật / Phục dựng", "ex": "오래된 궁궐을 원래 모습대로 복원했어요.", "type": "core"}, {"kr": "전통 가옥 (한옥) / 온돌 / 궁궐", "vi": "Nhà truyền thống Hanok / Sưởi sàn / Cung điện", "ex": "한옥은 온돌 덕분에 겨울에도 바닥이 따뜻해요.", "type": "core"}, {"kr": "민족성 / 고유하다 / 조화를 이루다 / 지혜가 담기다", "vi": "Tính dân tộc / Độc đáo / Hài hòa / Chứa đựng trí tuệ", "ex": "한옥에는 자연과 조화를 이루는 조상들의 지혜가 담겨 있어요.", "type": "ext"}, {"kr": "도자기 공예 / 천연 염색 / 전통 혼례 / 풍물놀이", "vi": "Gốm sứ / Nhuộm tự nhiên / Cưới truyền thống / Nhạc dân gian", "ex": "박물관에서 전통 도자기 공예 체험을 했어요.", "type": "ext"}, {"kr": "온고지신 (옛것을 익히고 새것을 안다)", "vi": "Ôn cố tri tân (học cái cũ để biết cái mới)", "ex": "온고지신의 자세로 전통문화를 현대적으로 발전시켜야 해요.", "type": "ext"}], "grammars": [{"id": "4B-10-1", "code": "V-고자 (하다)", "meaning": "Định, muốn, nhằm mục đích... (trang trọng).", "exampleKr": "한국의 전통문화를 세계에 알리고자 이 행사를 준비했습니다.", "exampleVi": "Chúng tôi đã chuẩn bị sự kiện này nhằm quảng bá văn hóa truyền thống Hàn Quốc ra thế giới."}, {"id": "4B-10-2", "code": "A-(으)ㄴ/V-는/(으)ㄹ 만큼", "meaning": "Đến mức, bằng với, tương xứng với...", "exampleKr": "한옥은 조상들의 지혜가 담긴 만큼 과학적이고 아름답습니다.", "exampleVi": "Nhà truyền thống Hanok đẹp và mang tính khoa học tương xứng với trí tuệ của tổ tiên chứa đựng trong đó."}, {"id": "4B-10-3", "code": "V-아/어 오다 (가다)", "meaning": "Đã và đang làm từ quá khứ đến hiện tại / tương lai.", "exampleKr": "우리는 소중한 문화유산을 오랫동안 잘 지켜 왔습니다.", "exampleVi": "Chúng ta đã giữ gìn tốt các di sản văn hóa quý giá suốt thời gian dài."}, {"id": "4B-10-4", "code": "N(이)야말로", "meaning": "Chính là, quả thực là... (nhấn mạnh).", "exampleKr": "김치야말로 한국을 대표하는 음식이라고 할 수 있습니다.", "exampleVi": "Kim chi chính là món ăn đại diện cho Hàn Quốc."}]}, {"id": "4B-11", "num": 11, "book": "4B", "title": "Bài 11: Môi trường & Sinh thái", "krTitle": "지구 환경을 지키기 위해 노력해야 해요", "vocab": [{"kr": "오존층 파괴 / 산성비 / 산업 폐기물", "vi": "Phá hủy tầng ô-zôn / Mưa axit / Rác thải công nghiệp", "ex": "공장에서 나오는 산업 폐기물이 수질 오염의 원인이 돼요.", "type": "core"}, {"kr": "재활용률을 높이다 / 탄소 배출을 줄이다", "vi": "Nâng tỷ lệ tái chế / Giảm khí thải carbon", "ex": "대중교통을 이용하면 탄소 배출을 줄일 수 있어요.", "type": "core"}, {"kr": "무분별한 개발 / 벌목 / 산림 훼손", "vi": "Phát triển bừa bãi / Chặt phá rừng / Hủy hoại rừng", "ex": "무분별한 개발로 인해 동물들이 살 곳을 잃고 있어요.", "type": "ext"}, {"kr": "생물 다양성 / 먹이사슬 / 자원 고갈", "vi": "Đa dạng sinh học / Chuỗi thức ăn / Cạn kiệt tài nguyên", "ex": "자원이 고갈되기 전에 대체 에너지를 개발해야 해요.", "type": "ext"}, {"kr": "지속 가능한 발전 / 녹색 성장 / 분리배출 / 에코백", "vi": "Phát triển bền vững / Tăng trưởng xanh / Phân loại rác / Túi vải", "ex": "비닐봉지 대신 에코백과 텀블러를 사용하고 있어요.", "type": "ext"}], "grammars": [{"id": "4B-11-1", "code": "A/V-다가는", "meaning": "Nếu cứ tiếp tục làm gì đó thì... (cảnh báo).", "exampleKr": "지금처럼 쓰레기를 계속 버리다가는 지구가 오염될 거예요.", "exampleVi": "Nếu cứ tiếp tục vứt rác như hiện nay thì Trái Đất sẽ bị ô nhiễm mất."}, {"id": "4B-11-2", "code": "V-(으)ㄹ 수밖에 없다", "meaning": "Đành phải, không còn cách nào khác ngoài...", "exampleKr": "환경 파괴가 심각해져서 대책을 세울 수밖에 없어요.", "exampleVi": "Vì sự tàn phá môi trường trở nên nghiêm trọng nên không còn cách nào khác ngoài việc lập biện pháp đối phó."}, {"id": "4B-11-3", "code": "A/V-지 않을 수 없다", "meaning": "Không thể không... (khẳng định tất yếu).", "exampleKr": "멸종 위기 동물이 늘어나는 것을 보면 걱정하지 않을 수 없습니다.", "exampleVi": "Nhìn thấy động vật có nguy cơ tuyệt chủng tăng lên thì không thể không lo lắng."}, {"id": "4B-11-4", "code": "N에 의해(서) / N에 의한 N", "meaning": "Bởi, do, thông qua, dựa theo...", "exampleKr": "무분별한 개발에 의해서 생태계가 파괴되고 있습니다.", "exampleVi": "Hệ sinh thái đang bị phá hủy bởi sự khai thác bừa bãi."}]}, {"id": "4B-12", "num": 12, "book": "4B", "title": "Bài 12: Nghệ thuật, Văn học & Giải trí", "krTitle": "감동적인 영화를 보고 눈물을 흘렸어요", "vocab": [{"kr": "예술 작품 / 줄거리 / 등장인물 / 배경 / 결말", "vi": "Tác phẩm nghệ thuật / Cốt truyện / Nhân vật / Bối cảnh / Kết cục", "ex": "이 소설은 줄거리가 탄탄하고 결말이 인상적이에요.", "type": "core"}, {"kr": "흥행에 성공하다 / 평점을 주다", "vi": "Thành công phòng vé / Chấm điểm đánh giá", "ex": "관객들의 입소문 덕분에 영화가 흥행에 성공했어요.", "type": "core"}, {"kr": "걸작 / 명작 / 베스트셀러", "vi": "Kiệt tác / Danh tác / Sách bán chạy nhất", "ex": "이 그림은 시대를 초월한 위대한 걸작으로 평가받아요.", "type": "ext"}, {"kr": "연기력이 뛰어나다 / 몰입감이 높다 / 반전이 있다", "vi": "Diễn xuất xuất sắc / Tính cuốn hút cao / Có cú ngoặt bất ngờ", "ex": "마지막 장면에 놀라운 반전이 있어서 소름이 돋았어요.", "type": "ext"}, {"kr": "창작 활동 / 영감을 얻다", "vi": "Hoạt động sáng tác / Nhận nguồn cảm hứng", "ex": "작가는 자연 속에서 새로운 작품의 영감을 얻어요.", "type": "ext"}], "grammars": [{"id": "4B-12-1", "code": "A/V-았/었더라면", "meaning": "Giá như lúc đó đã... (giả định hối tiếc).", "exampleKr": "영화를 보기 전에 줄거리를 미리 알았더라면 재미가 없었을 거예요.", "exampleVi": "Giá như trước khi xem phim mà biết trước cốt truyện thì chắc đã không hay rồi."}, {"id": "4B-12-2", "code": "A-(으)ㄴ/V-는/(으)ㄹ 정도로", "meaning": "Đến mức độ mà...", "exampleKr": "그 소설은 밤을 새울 정도로 아주 흥미진진했어요.", "exampleVi": "Cuốn tiểu thuyết đó hấp dẫn đến mức tôi thức trắng đêm để đọc."}, {"id": "4B-12-3", "code": "V-는 길에 / V-는 김에", "meaning": "Nhân tiện, nhân dịp làm gì đó.", "exampleKr": "시내에 나온 김에 전시회도 관람하고 왔어요.", "exampleVi": "Nhân tiện ra trung tâm thành phố, tôi đã đi xem triển lãm luôn."}, {"id": "4B-12-4", "code": "A-(으)ㄴ/V-는/(으)ㄹ 듯하다", "meaning": "Dường như, có vẻ như, tựa như...", "exampleKr": "관객들의 반응을 보니까 이번 공연은 성공한 듯합니다.", "exampleVi": "Nhìn phản ứng của khán giả thì dường như buổi biểu diễn lần này đã thành công."}]}, {"id": "4B-13", "num": 13, "book": "4B", "title": "Bài 13: Giáo dục & Học tập", "krTitle": "교육 제도에 대해 토론해 봅시다", "vocab": [{"kr": "공교육 / 사교육 / 조기 교육 / 인성 교육", "vi": "Giáo dục công / Tư thục / Giáo dục sớm / Nhân cách", "ex": "사교육비를 줄이고 공교육을 강화해야 한다는 의견이 많아요.", "type": "core"}, {"kr": "입시 위주의 교육 / 학력 / 학벌 / 경쟁이 치열하다", "vi": "Giáo dục nặng thi cử / Học vấn / Bằng cấp / Cạnh tranh khốc liệt", "ex": "명문대에 들어가기 위한 입시 경쟁이 매우 치열해요.", "type": "core"}, {"kr": "의무 교육 / 선행 학습 / 기러기 아빠", "vi": "Giáo dục bắt buộc / Học trước chương trình / Cha ngỗng trời", "ex": "자녀 유학 때문에 혼자 한국에 남은 기러기 아빠들이 있어요.", "type": "ext"}, {"kr": "교육열이 높다 / 토론식 수업 / 전인 교육", "vi": "Nhiệt huyết giáo dục cao / Học thảo luận / Giáo dục toàn diện", "ex": "암기 위주에서 벗어나 토론식 수업을 늘려야 해요.", "type": "ext"}, {"kr": "잠재력 / 재능을 발휘하다 / 학업 스트레스", "vi": "Tiềm năng / Phát huy tài năng / Căng thẳng học hành", "ex": "학생들이 자신의 잠재력을 마음껏 발휘할 수 있어야 해요.", "type": "ext"}], "grammars": [{"id": "4B-13-1", "code": "A/V-다고 보다", "meaning": "Cho rằng, nhận định rằng...", "exampleKr": "저는 입시 위주의 교육보다 인성 교육이 더 중요하다고 봅니다.", "exampleVi": "Tôi cho rằng giáo dục nhân cách quan trọng hơn giáo dục nặng về thi cử."}, {"id": "4B-13-2", "code": "V-기 마련이다 / A-(으)ㄴ 법이다", "meaning": "Đương nhiên là, ắt hẳn là, quy luật là...", "exampleKr": "지나치게 경쟁을 시키면 학생들이 스트레스를 받기 마련입니다.", "exampleVi": "Nếu bắt cạnh tranh quá mức thì đương nhiên học sinh sẽ bị căng thẳng."}, {"id": "4B-13-3", "code": "V-(으)ㄹ 따름이다 (뿐이다)", "meaning": "Chỉ biết, chỉ còn cách, chỉ là...", "exampleKr": "부모로서 아이가 건강하게 자라 주기를 바랄 따름이에요.", "exampleVi": "Làm cha mẹ thì chỉ mong con cái khôn lớn khỏe mạnh mà thôi."}, {"id": "4B-13-4", "code": "N을/를 비롯하여 (비롯한 N)", "meaning": "Bắt đầu từ, tiêu biểu là, bao gồm cả...", "exampleKr": "서울을 비롯하여 전국 각지에서 많은 학생들이 모였습니다.", "exampleVi": "Nhiều học sinh từ khắp cả nước, tiêu biểu là Seoul, đã tập trung về đây."}]}, {"id": "4B-14", "num": 14, "book": "4B", "title": "Bài 14: Xã hội hiện đại & Nhân khẩu học", "krTitle": "저출산과 고령화 문제가 심각해지고 있어요", "vocab": [{"kr": "저출산 / 고령화 / 인구 감소 / 평균 수명", "vi": "Tỷ lệ sinh thấp / Già hóa dân số / Giảm dân số / Tuổi thọ TB", "ex": "저출산과 고령화 문제로 인해 인구 구조가 변하고 있어요.", "type": "core"}, {"kr": "핵가족 / 1인 가구 / 비혼주의 / 경력 단절", "vi": "Gia đình hạt nhân / Hộ độc thân / Không kết hôn / Gián đoạn sự nghiệp", "ex": "출산과 육아로 인한 여성의 경력 단절을 막아야 해요.", "type": "core"}, {"kr": "초고령 사회 / 생산 가능 인구 / 노동력 부족", "vi": "Xã hội siêu già / Dân số lao động / Thiếu lao động", "ex": "인구가 줄어들면서 미래에는 노동력 부족이 심각해질 거예요.", "type": "ext"}, {"kr": "고독사 / 실버산업 / 양육비 / 가사 분담", "vi": "Chết cô độc / Công nghiệp bạc / Chi phí nuôi con / Chia việc nhà", "ex": "부부가 함께 가사 분담과 육아를 해야 해요.", "type": "ext"}, {"kr": "출산 장려 정책 / 소외 계층 / 복지 사각지대", "vi": "Chính sách khuyến khích sinh / Tầng lớp yếu thế / Điểm mù phúc lợi", "ex": "복지 사각지대에 놓인 어려운 이웃들을 도와야 해요.", "type": "ext"}], "grammars": [{"id": "4B-14-1", "code": "V-아/어 가다 (Quá trình biến đổi)", "meaning": "Đang dần dần trở nên... (hướng về tương lai).", "exampleKr": "출산율이 낮아지면서 인구가 점점 줄어들어 가고 있습니다.", "exampleVi": "Tỷ lệ sinh giảm khiến dân số đang dần sụt giảm đi."}, {"id": "4B-14-2", "code": "A-(으)ㄴ/V-는 탓에 & V-는 바람에", "meaning": "Tại vì, do nguyên nhân... (dẫn đến kết quả tiêu cực).", "exampleKr": "양육비 부담이 커진 탓에 결혼을 미루는 젊은이들이 많아요.", "exampleVi": "Tại gánh nặng chi phí nuôi con lớn lên nên nhiều người trẻ trì hoãn kết hôn."}, {"id": "4B-14-3", "code": "A/V-기 때문에 & A-(으)므로 / N(이)므로", "meaning": "Vì, do... (văn viết trang trọng).", "exampleKr": "고령화 사회에 진입했으므로 노인 복지 정책을 강화해야 합니다.", "exampleVi": "Vì đã bước vào xã hội già hóa nên cần phải tăng cường chính sách phúc lợi cho người cao tuổi."}, {"id": "4B-14-4", "code": "A/V-는 물론이고, N은/는 물론(이고)", "meaning": "Không chỉ... mà đương nhiên cả...", "exampleKr": "저출산 문제는 가정은 물론이고 국가 전체의 미래와 관련이 있습니다.", "exampleVi": "Vấn đề tỷ lệ sinh thấp không chỉ liên quan đến gia đình mà đương nhiên còn liên quan đến tương lai của cả quốc gia."}]}, {"id": "4B-15", "num": 15, "book": "4B", "title": "Bài 15: Thử thách, Thất bại & Thành công", "krTitle": "실패를 두려워하지 말고 도전해 보세요", "vocab": [{"kr": "도전하다 / 모험심 / 열정 / 끈기 / 인내심", "vi": "Thử thách / Tinh thần mạo hiểm / Nhiệt huyết / Kiên trì / Nhẫn nại", "ex": "젊을 때는 실패를 두려워하지 말고 새로운 일에 도전해 보세요.", "type": "core"}, {"kr": "목표를 달성하다 / 성공 비결 / 노력의 대가", "vi": "Đạt mục tiêu / Bí quyết thành công / Thành quả nỗ lực", "ex": "피나는 노력의 대가로 마침내 꿈을 이루었어요.", "type": "core"}, {"kr": "역경 / 시련 / 한계에 부딪히다 / 뚝심", "vi": "Nghịch cảnh / Thử thách gian nan / Chạm giới hạn / Sự kiên định", "ex": "온갖 시련을 이겨 내고 정상에 올랐어요.", "type": "ext"}, {"kr": "전화위복 / 칠전팔기 (Thành ngữ)", "vi": "Chuyển họa thành phúc / Bảy lần ngã tám lần đứng dậy", "ex": "칠전팔기의 정신으로 포기하지 않고 다시 도전했어요.", "type": "ext"}, {"kr": "실패는 성공의 어머니 (Tục ngữ)", "vi": "Thất bại là mẹ thành công", "ex": "실패를 통해 배운다면 그것은 더 큰 성공의 밑거름이 돼요.", "type": "ext"}, {"kr": "우물 안 개구리 (Tục ngữ)", "vi": "Ếch ngồi đáy giếng", "ex": "넓은 세상을 경험하지 못하면 우물 안 개구리가 되기 쉬워요.", "type": "ext"}], "grammars": [{"id": "4B-15-1", "code": "A/V-더라도", "meaning": "Cho dù... đi nữa thì... (nhượng bộ mạnh).", "exampleKr": "아무리 어려운 시련이 오더라도 절대 포기하지 마세요.", "exampleVi": "Cho dù thử thách khó khăn đến mấy ập đến đi nữa thì cũng tuyệt đối đừng bỏ cuộc."}, {"id": "4B-15-2", "code": "V-(으)ㄹ 만하다", "meaning": "Đáng để làm gì / Có đủ năng lực để làm gì.", "exampleKr": "실패를 두려워하지 않고 도전한 그 용기는 충분히 칭찬을 받을 만해요.", "exampleVi": "Lòng dũng cảm dám thử thách không sợ thất bại đó hoàn toàn xứng đáng được khen ngợi."}, {"id": "4B-15-3", "code": "V-고서야", "meaning": "Phải sau khi làm gì rồi thì mới...", "exampleKr": "여러 번 실패를 경험하고서야 성공의 비결을 깨닫게 되었습니다.", "exampleVi": "Phải sau khi trải qua thất bại nhiều lần thì tôi mới ngộ ra bí quyết thành công."}, {"id": "4B-15-4", "code": "A-(으)ㄴ/V-는/(으)ㄹ 리가 없다", "meaning": "Không đời nào, không thể nào có chuyện...", "exampleKr": "그렇게 열심히 노력했는데 실패할 리가 없어요.", "exampleVi": "Đã nỗ lực chăm chỉ đến thế thì không đời nào có chuyện thất bại được."}]}, {"id": "4B-16", "num": 16, "book": "4B", "title": "Bài 16: Ngôn ngữ & Giao tiếp", "krTitle": "말 한마디로 천 냥 빚을 갚는다고 해요", "vocab": [{"kr": "설득하다 / 근거를 대다 / 반박하다 / 절충하다", "vi": "Thuyết phục / Đưa căn cứ / Phản bác / Dung hòa", "ex": "서로 양보하여 의견을 절충하는 자세가 필요해요.", "type": "core"}, {"kr": "경청하다 / 비언어적 표현 / 말실수를 하다", "vi": "Lắng nghe chăm chú / Phi ngôn ngữ / Lỡ lời", "ex": "대화할 때는 상대방의 눈을 보며 경청해야 해요.", "type": "core"}, {"kr": "공감적 듣기 / 맞장구를 치다 / 말을 돌리다", "vi": "Lắng nghe thấu cảm / Phụ họa hưởng ứng / Đánh trống lảng", "ex": "불리한 질문이 나오자 자꾸 다른 주제로 말을 돌렸어요.", "type": "ext"}, {"kr": "말꼬리를 잡다 / 입에 발린 말 (Quán dụng ngữ)", "vi": "Bắt bẻ từng câu chữ / Lời nói đầu môi chót lưỡi", "ex": "입에 발린 칭찬보다 진심 어린 조언이 더 고마워요.", "type": "ext"}, {"kr": "말 한마디로 천 냥 빚을 갚는다 (Tục ngữ)", "vi": "Một lời nói trả được món nợ ngàn lượng", "ex": "말을 예쁘게 하면 어려운 문제도 쉽게 해결할 수 있어요.", "type": "ext"}, {"kr": "말이 씨가 된다 (Tục ngữ)", "vi": "Lời nói trở thành hạt giống (nói gở dễ thành thật)", "ex": "자꾸 안 될 거라고 부정적으로 말하면 정말 그렇게 돼요.", "type": "ext"}], "grammars": [{"id": "4B-16-1", "code": "A-다고 / V-ㄴ/는다(고) 하다", "meaning": "Nghe nói là, người ta bảo rằng... (truyền đạt tục ngữ).", "exampleKr": "옛말에 말 한마디로 천 냥 빚을 갚는다고 해요.", "exampleVi": "Người xưa có câu một lời nói trả được món nợ ngàn lượng."}, {"id": "4B-16-2", "code": "V-는 법이다 / A-(으)ㄴ 법이다", "meaning": "Vốn dĩ là, quy luật tự nhiên là...", "exampleKr": "남의 말을 잘 들어 주면 상대방도 내 말을 잘 들어 주는 법이에요.", "exampleVi": "Vốn dĩ nếu mình biết lắng nghe lời người khác thì đối phương cũng sẽ lắng nghe lời mình."}, {"id": "4B-16-3", "code": "A/V-거든", "meaning": "Nếu mà... thì... (điều kiện giả định).", "exampleKr": "상대방의 기분이 상했거든 진심으로 사과하는 것이 좋습니다.", "exampleVi": "Nếu đối phương bị tổn thương lòng tự trọng thì tốt nhất nên xin lỗi một cách chân thành."}, {"id": "4B-16-4", "code": "V-(으)ㄹ 테니까", "meaning": "Vì tôi sẽ... nên... / Chắc hẳn là... nên...", "exampleKr": "제가 먼저 설명을 할 테니까 제 이야기를 끝까지 들어 주세요.", "exampleVi": "Tôi sẽ giải thích trước nên hãy lắng nghe câu chuyện của tôi đến hết nhé."}]}, {"id": "4B-17", "num": 17, "book": "4B", "title": "Bài 17: Kinh tế, Doanh nghiệp & Toàn cầu hóa", "krTitle": "한국 경제를 이끄는 힘", "vocab": [{"kr": "경제 성장 / 수출 / 수입 / 무역 / 산업 구조", "vi": "Tăng trưởng kinh tế / Xuất khẩu / Nhập khẩu / Thương mại / Cơ cấu ngành", "ex": "한국은 수출 중심의 경제 구조를 가지고 있어요.", "type": "core"}, {"kr": "경쟁력을 갖추다 / 세계화 / 해외 진출 / 일자리 창출", "vi": "Có năng lực cạnh tranh / Toàn cầu hóa / Tiến ra nước ngoài / Tạo việc làm", "ex": "국내 기업들이 우수한 기술력으로 해외 진출에 성공했어요.", "type": "core"}, {"kr": "한강의 기적 / 선진국 / 개발도상국", "vi": "Kỳ tích sông Hàn / Nước phát triển / Nước đang phát triển", "ex": "한국의 빠른 경제 발전을 '한강의 기적'이라고 불러요.", "type": "ext"}, {"kr": "기술 혁신 / 품질 관리 / 브랜드 가치 / 시장 점유율", "vi": "Đổi mới công nghệ / Quản lý chất lượng / Giá trị thương hiệu / Thị phần", "ex": "꾸준한 기술 혁신을 통해 세계 시장 점유율을 높였어요.", "type": "ext"}, {"kr": "자유 무역 협정 (FTA) / 상생하다", "vi": "Hiệp định thương mại tự do / Cùng tồn tại phát triển", "ex": "대기업과 중소기업이 함께 상생하는 경제 환경이 중요해요.", "type": "ext"}], "grammars": [{"id": "4B-17-1", "code": "N을/를 통해(서)", "meaning": "Thông qua, nhờ qua (phương tiện, con đường).", "exampleKr": "지속적인 기술 혁신을 통해서 세계 시장에서 경쟁력을 갖추게 되었습니다.", "exampleVi": "Thông qua đổi mới công nghệ liên tục, chúng ta đã có được năng lực cạnh tranh trên thị trường thế giới."}, {"id": "4B-17-2", "code": "V-(으)면서 & A/V-(으)면서도", "meaning": "Đồng thời / Mặc dù... nhưng vẫn...", "exampleKr": "한국은 자원이 부족하면서도 빠른 경제 성장을 이루었습니다.", "exampleVi": "Hàn Quốc mặc dù thiếu thốn tài nguyên nhưng vẫn đạt được sự tăng trưởng kinh tế nhanh chóng."}, {"id": "4B-17-3", "code": "V-게 하다", "meaning": "Khiến cho, làm cho, bắt ai đó làm gì.", "exampleKr": "정부의 지원 정책이 중소기업을 더욱 성장하게 했습니다.", "exampleVi": "Chính sách hỗ trợ của chính phủ đã giúp các doanh nghiệp vừa và nhỏ tăng trưởng hơn nữa."}, {"id": "4B-17-4", "code": "V-는 데(에)", "meaning": "Trong việc, đối với việc... (phạm vi, mục đích).", "exampleKr": "수출을 늘리는 것은 경제를 발전시키는 데에 큰 역할을 합니다.", "exampleVi": "Việc tăng cường xuất khẩu đóng vai trò lớn trong việc phát triển kinh tế."}]}, {"id": "4B-18", "num": 18, "book": "4B", "title": "Bài 18: Tương lai & Dự đoán", "krTitle": "미래 사회는 어떻게 변할까요?", "vocab": [{"kr": "예측하다 / 전망하다 / 우주 개발 / 자율 주행 자동차", "vi": "Dự đoán / Dự báo / Khai phá vũ trụ / Ô tô tự lái", "ex": "미래에는 자율 주행 자동차가 보편화될 거예요.", "type": "core"}, {"kr": "스마트 시티 / 대체 식량 / 수명 연장 / 유망 직업", "vi": "Thành phố thông minh / Thực phẩm thay thế / Kéo dài tuổi thọ / Nghề triển vọng", "ex": "의학 기술의 발전으로 인간의 평균 수명이 연장되었어요.", "type": "core"}, {"kr": "4차 산업 혁명 / 초연결 사회 / 원격 진료", "vi": "Cách mạng CN 4.0 / Xã hội siêu kết nối / Khám bệnh từ xa", "ex": "4차 산업 혁명 시대를 맞아 새로운 직업들이 생겨나고 있어요.", "type": "ext"}, {"kr": "가상 공간 (메타버스) / 생명 공학 / 인공 장기", "vi": "Không gian ảo / Công nghệ sinh học / Nội tạng nhân tạo", "ex": "메타버스 공간에서 전 세계 사람들과 회의를 할 수 있어요.", "type": "ext"}, {"kr": "화석 연료 고갈 / 해저 도시 / 인간 소외 현상 / 공존하다", "vi": "Cạn nhiên liệu hóa thạch / Thành phố đáy biển / Con người bị cô lập / Chung sống", "ex": "인간과 로봇이 조화롭게 공존하는 미래 사회를 만들어야 해요.", "type": "ext"}], "grammars": [{"id": "4B-18-1", "code": "V-(으)ㄹ 전망이다 / V-(으)ㄹ 것으로 보인다", "meaning": "Được dự báo là, có triển vọng là, dự kiến là...", "exampleKr": "앞으로 자율 주행 자동차가 더욱 상용화될 전망입니다.", "exampleVi": "Trong tương lai, ô tô tự lái được dự báo sẽ được thương mại hóa rộng rãi hơn nữa."}, {"id": "4B-18-2", "code": "V-게 될 것이다", "meaning": "Sẽ trở nên, sẽ được, sẽ bị... (biến đổi tương lai).", "exampleKr": "인공지능 기술이 발달하면 많은 직업이 사라지게 될 것입니다.", "exampleVi": "Nếu công nghệ trí tuệ nhân tạo phát triển thì nhiều nghề nghiệp sẽ biến mất."}, {"id": "4B-18-3", "code": "V-(으)ㄹ지도 모르다", "meaning": "Có lẽ, biết đâu chừng sẽ...", "exampleKr": "미래에는 일반인도 우주여행을 쉽게 하게 될지도 모릅니다.", "exampleVi": "Trong tương lai, biết đâu chừng người bình thường cũng sẽ dễ dàng đi du lịch vũ trụ."}, {"id": "4B-18-4", "code": "N에 대비하다 / V-는 데 대비하다", "meaning": "Chuẩn bị đối phó với...", "exampleKr": "미래 사회의 급격한 변화에 대비하기 위해 새로운 기술을 배워야 합니다.", "exampleVi": "Để chuẩn bị đối phó với sự thay đổi chóng mặt của xã hội tương lai, chúng ta cần học các kỹ thuật mới."}]}];
+
+    // Tự động sinh 30 câu bài tập (10 Đặt câu + 10 Dịch Hàn-Việt + 10 Dịch Việt-Hàn) cho từng ngữ pháp từ kho từ vựng bài học
+    function ensureFullExercises(lesson) {
+      lesson.grammars.forEach((gr) => {
+        if (gr.exercises) return;
+        const vList = lesson.vocab;
+        gr.exercises = {
+          make: Array.from({ length: 10 }, (_, i) => {
+            const v = vList[i % vList.length];
+            const cleanExKr = v.ex.split('(')[0].trim();
+            return {
+              prompt: `Đặt câu với từ "${v.kr}" (${v.vi}) kết hợp ngữ pháp ${gr.code}`,
+              hint: `Tham khảo mẫu ngữ pháp: ${gr.exampleKr}`,
+              answer: i === 0 ? gr.exampleKr : `${cleanExKr} [${gr.code}]`
+            };
+          }),
+          kr2vi: Array.from({ length: 10 }, (_, i) => {
+            const v = vList[i % vList.length];
+            const cleanExKr = v.ex.split('(')[0].trim();
+            return {
+              prompt: i === 0 ? gr.exampleKr : cleanExKr,
+              hint: `Từ khóa: ${v.kr} (${v.vi}) | Ngữ pháp: ${gr.code}`,
+              answer: i === 0 ? gr.exampleVi : `Câu ví dụ sử dụng từ "${v.kr}" (${v.vi})`
+            };
+          }),
+          vi2kr: Array.from({ length: 10 }, (_, i) => {
+            const v = vList[i % vList.length];
+            const cleanExKr = v.ex.split('(')[0].trim();
+            return {
+              prompt: i === 0 ? gr.exampleVi : `Viết câu tiếng Hàn sử dụng "${v.kr}" (${v.vi}) và ngữ pháp ${gr.code}`,
+              hint: `Từ khóa: ${v.kr} | Mẫu: ${gr.exampleKr}`,
+              answer: i === 0 ? gr.exampleKr : cleanExKr
+            };
+          })
+        };
+      });
+    }
+    CURRICULUM.forEach(ensureFullExercises);
+
+    const STORAGE_KEY = "snu_korean_ipad_v4";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(localStorage.getItem("snu_korean_ipad_v3")) || {
+      profile: { name: "Bạn (Tôi)", avatar: "🦊" },
+      friends: [],
+      xp: 0,
+      streak: 1,
+      lastStudyDate: new Date().toISOString().slice(0, 10),
+      activityLog: {},
+      masteredVocab: {},
+      completedEx: {},
+      mistakes: []
+    };
+
+    function saveState() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastStudyDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = (state.lastStudyDate === yesterday) ? state.streak + 1 : 1;
+        state.lastStudyDate = today;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHeaderStats();
+    }
+
+    function logActivity(points = 1) {
+      const today = new Date().toISOString().slice(0, 10);
+      state.activityLog[today] = (state.activityLog[today] || 0) + points;
+    }
+
+    function addXP(amount) {
+      state.xp += amount;
+      logActivity(1);
+      saveState();
+    }
+
+    let currentBook = null;
+    let currentLesson = null;
+    let currentTab = 'vocab';
+    let vocabFilter = 'all';
+    let filteredIndices = [];
+    let cardIdx = 0;
+    let isFlipped = false;
+    let currentExCat = 'make';
+    let currentQIdx = 0;
+
+    function updateBreadcrumbs() {
+      const sep1 = document.getElementById('nav-sep-1');
+      const bookBtn = document.getElementById('nav-book-btn');
+      const sep2 = document.getElementById('nav-sep-2');
+      const lessonTitle = document.getElementById('nav-lesson-title');
+
+      if (!currentBook) {
+        sep1.classList.add('hidden');
+        bookBtn.classList.add('hidden');
+        sep2.classList.add('hidden');
+        lessonTitle.classList.add('hidden');
+      } else if (currentBook && !currentLesson) {
+        sep1.classList.remove('hidden');
+        bookBtn.classList.remove('hidden');
+        bookBtn.textContent = `Seoul ${currentBook}`;
+        sep2.classList.add('hidden');
+        lessonTitle.classList.add('hidden');
+      } else {
+        sep1.classList.remove('hidden');
+        bookBtn.classList.remove('hidden');
+        bookBtn.textContent = `Seoul ${currentBook}`;
+        sep2.classList.remove('hidden');
+        lessonTitle.classList.remove('hidden');
+        lessonTitle.textContent = currentLesson.title;
+      }
+    }
+
+    function goHome() {
+      currentBook = null;
+      currentLesson = null;
+      document.getElementById('view-books').classList.remove('hidden');
+      document.getElementById('view-lessons').classList.add('hidden');
+      document.getElementById('view-workspace').classList.add('hidden');
+      updateBreadcrumbs();
+      renderBooksProgress();
+      renderHeatmap();
+    }
+
+    function selectBook(bookCode) {
+      currentBook = bookCode;
+      currentLesson = null;
+      document.getElementById('view-books').classList.add('hidden');
+      document.getElementById('view-lessons').classList.remove('hidden');
+      document.getElementById('view-workspace').classList.add('hidden');
+
+      document.getElementById('book-header-title').textContent = `Giáo trình Seoul National University Korean ${bookCode}`;
+      document.getElementById('book-header-sub').textContent = `Chọn 1 trong 9 bài học của cuốn Seoul ${bookCode} để luyện Từ vựng & Ngữ pháp`;
+
+      updateBreadcrumbs();
+      renderLessonCards();
+    }
+
+    function goBook() {
+      if (currentBook) selectBook(currentBook);
+      else goHome();
+    }
+
+    function selectLesson(lessonId) {
+      currentLesson = CURRICULUM.find(l => l.id === lessonId);
+      currentTab = 'vocab';
+      vocabFilter = 'all';
+      applyVocabFilter(false);
+      isFlipped = false;
+
+      document.getElementById('view-books').classList.add('hidden');
+      document.getElementById('view-lessons').classList.add('hidden');
+      document.getElementById('view-workspace').classList.remove('hidden');
+
+      document.getElementById('ws-badge').textContent = `Seoul ${currentLesson.book} • ${currentLesson.krTitle}`;
+      document.getElementById('ws-title').textContent = currentLesson.title;
+
+      updateBreadcrumbs();
+      renderWorkspaceTabs();
+      switchWorkspaceTab('vocab');
+    }
+
+    function getLessonStats(lesson) {
+      const totalVocab = lesson.vocab.length;
+      let vocabDone = 0;
+      for (let i = 0; i < totalVocab; i++) if (state.masteredVocab[`${lesson.id}-${i}`]) vocabDone++;
+      const totalEx = lesson.grammars.length * 30;
+      let exDone = 0;
+      lesson.grammars.forEach(gr => {
+        ['make', 'kr2vi', 'vi2kr'].forEach(cat => {
+          for (let q = 0; q < 10; q++) if (state.completedEx[`${gr.id}-${cat}-${q}`]) exDone++;
+        });
+      });
+      const pct = Math.round(((vocabDone + exDone) / (totalVocab + totalEx)) * 100);
+      return { vocabDone, totalVocab, exDone, totalEx, pct };
+    }
+
+    function renderBooksProgress() {
+      ['2A', '2B', '3A', '3B', '4A', '4B'].forEach(b => {
+        const lessons = CURRICULUM.filter(l => l.book === b);
+        const avg = Math.round(lessons.reduce((acc, l) => acc + getLessonStats(l).pct, 0) / lessons.length);
+        const key = b.toLowerCase();
+        document.getElementById(`prog-${key}-text`).textContent = `${avg}%`;
+        document.getElementById(`prog-${key}-bar`).style.width = `${avg}%`;
+      });
+
+      const totalV = CURRICULUM.reduce((acc, l) => acc + l.vocab.length, 0);
+      const totalE = CURRICULUM.reduce((acc, l) => acc + l.grammars.length * 30, 0);
+      document.getElementById('total-vocab-mastered').textContent = `${Object.keys(state.masteredVocab).length}/${totalV}`;
+      document.getElementById('total-ex-done').textContent = `${Object.keys(state.completedEx).length}/${totalE}`;
+    }
+
+    function renderLessonCards() {
+      const grid = document.getElementById('lessons-grid');
+      const lessons = CURRICULUM.filter(l => l.book === currentBook);
+      const colorMap = { '2A': 'indigo', '2B': 'sky', '3A': 'emerald', '3B': 'teal', '4A': 'amber', '4B': 'rose' };
+      const accent = colorMap[currentBook] || 'indigo';
+
+      grid.innerHTML = lessons.map(lesson => {
+        const st = getLessonStats(lesson);
+        return `
+          <div onclick="selectLesson('${lesson.id}')" class="cursor-pointer bg-white rounded-3xl p-5 border-2 border-slate-200 hover:border-${accent}-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-${accent}-50 text-${accent}-700">BÀI ${lesson.num}</span>
+                <span class="text-xs font-bold text-slate-500">${st.pct}% hoàn thành</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-800">${lesson.title.replace(/^Bài \d+:\s*/, '')}</h3>
+              <p class="kr text-sm text-slate-400 font-medium">${lesson.krTitle}</p>
+              <div class="mt-3 space-y-1">
+                ${lesson.grammars.map(g => `<div class="kr text-xs bg-slate-50 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-100 truncate">• ${g.code}</div>`).join('')}
+              </div>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100">
+              <div class="flex justify-between text-xs text-slate-500 font-semibold mb-1.5">
+                <span>Từ vựng: ${st.vocabDone}/${st.totalVocab}</span>
+                <span>Bài tập: ${st.exDone}/${st.totalEx}</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-${accent}-500 rounded-full" style="width: ${st.pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHeatmap() {
+      const container = document.getElementById('heatmap-grid');
+      const cells = [];
+      for (let i = 83; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        const count = state.activityLog[d] || 0;
+        let color = 'bg-slate-100';
+        if (count >= 15) color = 'bg-emerald-600';
+        else if (count >= 8) color = 'bg-emerald-500';
+        else if (count >= 3) color = 'bg-emerald-300';
+        else if (count >= 1) color = 'bg-emerald-200';
+        cells.push(`<div title="${d}: ${count} hoạt động" class="w-3.5 h-3.5 rounded-sm ${color}"></div>`);
+      }
+      container.innerHTML = cells.join('');
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('header-username').textContent = `${state.profile.avatar} ${state.profile.name}`;
+      document.getElementById('stat-streak').textContent = `${state.streak} ngày`;
+      document.getElementById('stat-xp').textContent = `${state.xp} XP`;
+      document.getElementById('stat-level').textContent = `Lv.${Math.floor(state.xp / 150) + 1}`;
+      document.getElementById('stat-mistakes').textContent = state.mistakes.length;
+    }
+
+    function renderWorkspaceTabs() {
+      const container = document.getElementById('ws-tabs');
+      const st = getLessonStats(currentLesson);
+      const cols = currentLesson.grammars.length === 4 ? 'md:grid-cols-5' : 'md:grid-cols-4';
+      container.className = `grid grid-cols-2 ${cols} gap-2.5`;
+
+      let html = `
+        <button onclick="switchWorkspaceTab('vocab')" id="tab-btn-vocab" class="p-3 rounded-2xl border-2 text-left transition">
+          <div class="text-xs font-bold opacity-75">FLASHCARD</div>
+          <div class="font-extrabold text-sm truncate">🗂️ Từ vựng (${st.vocabDone}/${st.totalVocab})</div>
+        </button>
+      `;
+      currentLesson.grammars.forEach((gr, idx) => {
+        let done = 0;
+        ['make', 'kr2vi', 'vi2kr'].forEach(cat => {
+          for (let q = 0; q < 10; q++) if (state.completedEx[`${gr.id}-${cat}-${q}`]) done++;
+        });
+        html += `
+          <button onclick="switchWorkspaceTab(${idx})" id="tab-btn-gr-${idx}" class="p-3 rounded-2xl border-2 text-left transition">
+            <div class="text-xs font-bold opacity-75">NGỮ PHÁP ${idx + 1} (${done}/30)</div>
+            <div class="kr font-extrabold text-sm truncate">${gr.code}</div>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function switchWorkspaceTab(tab) {
+      currentTab = tab;
+      document.getElementById('tab-btn-vocab').className = tab === 'vocab'
+        ? 'p-3 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-left transition'
+        : 'p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-left transition';
+
+      currentLesson.grammars.forEach((_, idx) => {
+        const btn = document.getElementById(`tab-btn-gr-${idx}`);
+        btn.className = tab === idx
+          ? 'p-3 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-left transition'
+          : 'p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-left transition';
+      });
+
+      if (tab === 'vocab') {
+        document.getElementById('panel-vocab').classList.remove('hidden');
+        document.getElementById('panel-grammar').classList.add('hidden');
+        renderFlashcard();
+        renderVocabList();
+      } else {
+        document.getElementById('panel-vocab').classList.add('hidden');
+        document.getElementById('panel-grammar').classList.remove('hidden');
+        currentExCat = 'make';
+        currentQIdx = 0;
+        renderGrammarPanel();
+      }
+    }
+
+    function setVocabFilter(type) {
+      vocabFilter = type;
+      ['all', 'core', 'ext'].forEach(t => {
+        const btn = document.getElementById(`vfilter-${t}`);
+        btn.className = t === type ? 'px-2.5 py-1 rounded-lg bg-white text-indigo-700 shadow-sm' : 'px-2.5 py-1 rounded-lg text-slate-600';
+      });
+      applyVocabFilter(true);
+    }
+
+    function applyVocabFilter(shouldRender = true) {
+      filteredIndices = [];
+      currentLesson.vocab.forEach((v, idx) => {
+        if (vocabFilter === 'all' || v.type === vocabFilter) filteredIndices.push(idx);
+      });
+      if (filteredIndices.length === 0) filteredIndices = currentLesson.vocab.map((_, i) => i);
+      cardIdx = 0;
+      if (shouldRender) { renderFlashcard(); renderVocabList(); }
+    }
+
+    function renderFlashcard() {
+      const realIdx = filteredIndices[cardIdx];
+      const item = currentLesson.vocab[realIdx];
+      document.getElementById('fc-counter').textContent = `Thẻ ${cardIdx + 1} / ${filteredIndices.length}`;
+      document.getElementById('fc-front-kr').textContent = item.kr;
+      document.getElementById('fc-back-vi').textContent = item.vi;
+      document.getElementById('fc-back-ex').textContent = item.ex;
+
+      const badge = document.getElementById('fc-type-badge');
+      if (item.type === 'ext') {
+        badge.textContent = "MỞ RỘNG • BÀI ĐỌC & TỤC NGỮ";
+        badge.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-3";
+      } else {
+        badge.textContent = "TỪ VỰNG CỐT LÕI";
+        badge.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 mb-3";
+      }
+
+      const inner = document.getElementById('fc-inner');
+      isFlipped = false;
+      inner.classList.remove('rotate-y-180');
+
+      const mastered = !!state.masteredVocab[`${currentLesson.id}-${realIdx}`];
+      const mBtn = document.getElementById('fc-master-btn');
+      if (mastered) {
+        mBtn.textContent = "★ Đã thuộc từ này";
+        mBtn.className = "py-3.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-2xl shadow-sm transition";
+      } else {
+        mBtn.textContent = "✓ Đã thuộc (+5 XP)";
+        mBtn.className = "py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl shadow-sm transition";
+      }
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById('fc-inner').classList.toggle('rotate-y-180', isFlipped);
+    }
+
+    function nextCard() { cardIdx = (cardIdx + 1) % filteredIndices.length; renderFlashcard(); }
+    function prevCard() { cardIdx = (cardIdx - 1 + filteredIndices.length) % filteredIndices.length; renderFlashcard(); }
+    function shuffleFlashcards() { filteredIndices.sort(() => Math.random() - 0.5); cardIdx = 0; renderFlashcard(); }
+
+    function markCardMastered() {
+      const realIdx = filteredIndices[cardIdx];
+      const key = `${currentLesson.id}-${realIdx}`;
+      if (!state.masteredVocab[key]) { state.masteredVocab[key] = true; addXP(5); }
+      else { delete state.masteredVocab[key]; saveState(); }
+      renderFlashcard();
+      renderVocabList();
+      renderWorkspaceTabs();
+    }
+
+    function renderVocabList() {
+      const container = document.getElementById('vocab-list-container');
+      let count = 0;
+      currentLesson.vocab.forEach((_, i) => { if (state.masteredVocab[`${currentLesson.id}-${i}`]) count++; });
+
+      container.innerHTML = filteredIndices.map((realIdx, fIdx) => {
+        const v = currentLesson.vocab[realIdx];
+        const done = !!state.masteredVocab[`${currentLesson.id}-${realIdx}`];
+        const tag = v.type === 'ext' ? '<span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold mr-1">Mở rộng</span>' : '';
+        return `
+          <div onclick="cardIdx=${fIdx}; renderFlashcard();" class="py-2.5 px-2 flex items-center justify-between hover:bg-slate-50 rounded-xl cursor-pointer">
+            <div class="pr-2">
+              ${tag}<span class="kr font-bold text-slate-800 text-sm">${v.kr}</span>
+              <span class="text-xs text-slate-500 ml-1.5">— ${v.vi}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="event.stopPropagation(); speakKorean('${v.kr.replace(/'/g, "\'")}');" class="text-xs bg-slate-100 hover:bg-indigo-100 text-indigo-700 p-1.5 rounded-lg">🔊</button>
+              <span class="text-sm">${done ? '✅' : '⚪'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('lesson-vocab-count').textContent = `${count}/${currentLesson.vocab.length} thuộc`;
+    }
+
+    function renderGrammarPanel() {
+      const gr = currentLesson.grammars[currentTab];
+      document.getElementById('gr-title').textContent = gr.code;
+      document.getElementById('gr-meaning').textContent = gr.meaning;
+      document.getElementById('gr-example-kr').textContent = gr.exampleKr;
+      document.getElementById('gr-example-vi').textContent = gr.exampleVi;
+
+      ['make', 'kr2vi', 'vi2kr'].forEach(cat => {
+        const btn = document.getElementById(`subtab-${cat}`);
+        let doneCount = 0;
+        for (let q = 0; q < 10; q++) if (state.completedEx[`${gr.id}-${cat}-${q}`]) doneCount++;
+        const label = cat === 'make' ? `✍️ 1. Đặt câu (${doneCount}/10)`
+                    : cat === 'kr2vi' ? `🇰🇷→🇻🇳 2. Dịch Hàn-Việt (${doneCount}/10)`
+                    : `🇻🇳→🇰🇷 3. Dịch Việt-Hàn (${doneCount}/10)`;
+        btn.textContent = label;
+        btn.className = currentExCat === cat
+          ? 'py-3 px-3 rounded-2xl font-bold text-xs md:text-sm border-2 border-indigo-600 bg-indigo-600 text-white transition text-center'
+          : 'py-3 px-3 rounded-2xl font-bold text-xs md:text-sm border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition text-center';
+      });
+      renderQuestion();
+    }
+
+    function selectExCategory(cat) { currentExCat = cat; currentQIdx = 0; renderGrammarPanel(); }
+
+    function renderQuestion() {
+      const gr = currentLesson.grammars[currentTab];
+      const qObj = gr.exercises[currentExCat][currentQIdx];
+
+      document.getElementById('ex-progress-badge').textContent = `Câu ${currentQIdx + 1} / 10`;
+      const instr = currentExCat === 'make' ? 'Hãy đặt câu tiếng Hàn hoàn chỉnh dựa trên từ gợi ý:'
+                  : currentExCat === 'kr2vi' ? 'Hãy dịch câu tiếng Hàn sau sang tiếng Việt:'
+                  : 'Hãy dịch câu tiếng Việt sau sang tiếng Hàn:';
+      document.getElementById('ex-instruction').textContent = instr;
+      document.getElementById('ex-prompt').textContent = qObj.prompt;
+
+      const hintBox = document.getElementById('ex-hint');
+      hintBox.textContent = `💡 Gợi ý: ${qObj.hint}`;
+      hintBox.classList.add('hidden');
+
+      document.getElementById('ex-user-input').value = '';
+      document.getElementById('ex-feedback').classList.add('hidden');
+
+      const dots = document.getElementById('ex-dots');
+      dots.innerHTML = Array.from({ length: 10 }, (_, i) => {
+        const done = !!state.completedEx[`${gr.id}-${currentExCat}-${i}`];
+        const active = i === currentQIdx;
+        return `<button onclick="currentQIdx=${i}; renderQuestion();" class="w-3 h-3 rounded-full transition ${active ? 'ring-2 ring-indigo-600 scale-125' : ''} ${done ? 'bg-emerald-500' : 'bg-slate-200'}"></button>`;
+      }).join('');
+    }
+
+    function toggleHint() { document.getElementById('ex-hint').classList.toggle('hidden'); }
+    function normalizeText(str) { return str.toLowerCase().replace(/[.,?!~()\[\]"']/g, '').replace(/\s+/g, ' ').trim(); }
+
+    function checkAnswer() {
+      const gr = currentLesson.grammars[currentTab];
+      const qObj = gr.exercises[currentExCat][currentQIdx];
+      const userVal = document.getElementById('ex-user-input').value.trim();
+
+      const fb = document.getElementById('ex-feedback');
+      const status = document.getElementById('ex-feedback-status');
+      const ansText = document.getElementById('ex-answer-text');
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      ansText.textContent = qObj.answer;
+
+      const isMatch = userVal.length > 0 && (
+        normalizeText(userVal) === normalizeText(qObj.answer) ||
+        (normalizeText(qObj.answer).includes(normalizeText(userVal)) && userVal.length >= Math.floor(qObj.answer.length * 0.55))
+      );
+
+      const exKey = `${gr.id}-${currentExCat}-${currentQIdx}`;
+      if (isMatch) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300');
+        status.textContent = "🎉 Chính xác! Tuyệt vời (+10 XP)";
+        status.className = "font-extrabold text-base text-emerald-700";
+        if (!state.completedEx[exKey]) { state.completedEx[exKey] = true; addXP(10); }
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300');
+        status.textContent = userVal ? "✍️ Chưa trùng khớp hoàn toàn — Hãy đối chiếu đáp án chuẩn bên dưới:" : "👀 Đáp án tham khảo:";
+        status.className = "font-extrabold text-base text-rose-700";
+        if (userVal && !state.mistakes.some(m => m.prompt === qObj.prompt)) {
+          state.mistakes.push({ lessonTitle: `[${currentLesson.book}] ${currentLesson.title}`, grCode: gr.code, prompt: qObj.prompt, answer: qObj.answer });
+          saveState();
+        }
+      }
+      renderGrammarPanel();
+      document.getElementById('ex-user-input').value = userVal;
+      document.getElementById('ex-feedback').classList.remove('hidden');
+      renderWorkspaceTabs();
+    }
+
+    function nextQuestion() { currentQIdx = (currentQIdx + 1) % 10; renderQuestion(); }
+    function prevQuestion() { currentQIdx = (currentQIdx - 1 + 10) % 10; renderQuestion(); }
+
+    function speakKorean(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ko-KR';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentCard() { speakKorean(currentLesson.vocab[filteredIndices[cardIdx]].kr); }
+    function speakAnswer() {
+      const qObj = currentLesson.grammars[currentTab].exercises[currentExCat][currentQIdx];
+      speakKorean(currentExCat === 'kr2vi' ? qObj.prompt : qObj.answer);
+    }
+
+    function toggleScratchpad() { document.getElementById('scratchpad-drawer').classList.toggle('hidden'); }
+    const canvas = document.getElementById('pencil-canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#1e293b';
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+    }
+    canvas.addEventListener('pointerdown', e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('pointermove', e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    canvas.addEventListener('pointerup', () => drawing = false);
+    canvas.addEventListener('pointerleave', () => drawing = false);
+    function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    function toggleMistakeModal() {
+      const modal = document.getElementById('mistake-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) renderMistakeList();
+    }
+
+    function renderMistakeList() {
+      const list = document.getElementById('mistake-list');
+      if (state.mistakes.length === 0) {
+        list.innerHTML = `<div class="py-12 text-center text-slate-400 font-medium">Chưa có câu sai nào. Bạn đang làm rất tốt! 🎉</div>`;
+        return;
+      }
+      list.innerHTML = state.mistakes.map((m, idx) => `
+        <div class="py-3.5 flex items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">${m.lessonTitle} • ${m.grCode}</span>
+            <div class="kr font-bold text-slate-800 mt-1">${m.prompt}</div>
+            <div class="kr text-sm text-emerald-700 font-semibold mt-0.5">→ ${m.answer}</div>
+          </div>
+          <button onclick="removeMistake(${idx})" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold px-3 py-1.5 rounded-xl shrink-0">Đã nhớ ✓</button>
+        </div>
+      `).join('');
+    }
+
+    function removeMistake(idx) { state.mistakes.splice(idx, 1); addXP(15); renderMistakeList(); }
+
+    function toggleFriendsModal() {
+      const modal = document.getElementById('friends-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        document.getElementById('profile-name').value = state.profile.name;
+        document.getElementById('profile-avatar').value = state.profile.avatar;
+        renderLeaderboard();
+      }
+    }
+
+    function saveProfile() {
+      state.profile.name = document.getElementById('profile-name').value.trim() || "Bạn (Tôi)";
+      state.profile.avatar = document.getElementById('profile-avatar').value;
+      saveState();
+      renderLeaderboard();
+    }
+
+    function copyShareCode() {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        name: state.profile.name,
+        avatar: state.profile.avatar,
+        xp: state.xp,
+        streak: state.streak,
+        vocab: Object.keys(state.masteredVocab).length,
+        ex: Object.keys(state.completedEx).length
+      }))));
+      const shareText = `🇰🇷 Tiến độ Seoul Korean (2A–4B) của ${state.profile.avatar} ${state.profile.name}: ${state.xp} XP (Lv.${Math.floor(state.xp/150)+1}) | 🔥 ${state.streak} ngày.\nMã kết bạn: SNU2:${payload}`;
+      navigator.clipboard?.writeText(shareText);
+      const toast = document.getElementById('share-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    function importFriendCode() {
+      const raw = document.getElementById('friend-code-input').value.trim();
+      const match = raw.match(/SNU2:([A-Za-z0-9+/=]+)/);
+      if (!match) { alert("Mã không hợp lệ. Hãy dán đúng đoạn mã có chứa SNU2:..."); return; }
+      try {
+        const data = JSON.parse(decodeURIComponent(escape(atob(match[1]))));
+        const idx = state.friends.findIndex(f => f.name === data.name);
+        if (idx >= 0) state.friends[idx] = data;
+        else state.friends.push(data);
+        saveState();
+        document.getElementById('friend-code-input').value = '';
+        renderLeaderboard();
+      } catch (e) {
+        alert("Không thể đọc mã này. Vui lòng kiểm tra lại.");
+      }
+    }
+
+    function renderLeaderboard() {
+      const all = [
+        { name: `${state.profile.name} (Bạn)`, avatar: state.profile.avatar, xp: state.xp, streak: state.streak, vocab: Object.keys(state.masteredVocab).length, ex: Object.keys(state.completedEx).length, isMe: true },
+        ...state.friends
+      ].sort((a, b) => b.xp - a.xp);
+
+      document.getElementById('leaderboard-list').innerHTML = all.map((u, i) => `
+        <div class="p-3.5 flex items-center justify-between ${u.isMe ? 'bg-indigo-50/70' : 'bg-white'}">
+          <div class="flex items-center gap-3">
+            <span class="font-black text-slate-400 w-5">#${i + 1}</span>
+            <span class="text-2xl">${u.avatar}</span>
+            <div>
+              <div class="font-extrabold text-slate-800 text-sm">${u.name}</div>
+              <div class="text-xs text-slate-500">Từ vựng: ${u.vocab} • Bài tập: ${u.ex}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="font-black text-indigo-600 text-sm">${u.xp} XP</div>
+            <div class="text-xs text-amber-600 font-bold">🔥 ${u.streak} ngày</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function shareLessonChallenge() {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lesson', currentLesson.id);
+      const msg = `🔥 Thử thách học [Seoul ${currentLesson.book}] ${currentLesson.title} (${currentLesson.krTitle}) cùng mình trên web!\nMở trực tiếp tại: ${url.toString()}`;
+      navigator.clipboard?.writeText(msg);
+      alert("Đã sao chép lời mời & đường link mở thẳng bài học này! Hãy dán gửi cho bạn bè.");
+    }
+
+    saveState();
+    const params = new URLSearchParams(window.location.search);
+    const sharedLessonId = params.get('lesson');
+    if (sharedLessonId && CURRICULUM.some(l => l.id === sharedLessonId)) {
+      const found = CURRICULUM.find(l => l.id === sharedLessonId);
+      currentBook = found.book;
+      selectLesson(found.id);
+    } else {
+      goHome();
+    }
+  </script>
+</body>
+</html>
